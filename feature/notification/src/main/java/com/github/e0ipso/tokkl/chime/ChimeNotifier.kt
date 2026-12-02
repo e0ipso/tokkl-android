@@ -22,7 +22,7 @@ import com.github.e0ipso.tokkl.core.ui.R as UiR
  * decide whether it is heard. A channel's sound is fixed when Android creates the channel, so a
  * new sound needs a new channel id.
  */
-class ChimeNotifier(context: Context) {
+class ChimeNotifier(context: Context) : ChimeNotice {
     private val context = context.applicationContext
     private val manager = this.context.getSystemService(NotificationManager::class.java)
 
@@ -34,12 +34,12 @@ class ChimeNotifier(context: Context) {
      * Shows the chime for a timer at [seconds] of displayed time. It replaces the previous chime
      * and times out by itself. Without notification permission it posts nothing.
      */
-    fun post(seconds: Long) {
+    override fun post(seconds: Long) {
         if (!manager.areNotificationsEnabled()) return
         manager.notify(NOTIFICATION_ID, build(seconds))
     }
 
-    fun remove() = manager.cancel(NOTIFICATION_ID)
+    override fun remove() = manager.cancel(NOTIFICATION_ID)
 
     private fun channel(): NotificationChannel = NotificationChannel(
         ChimeChannel.ID,

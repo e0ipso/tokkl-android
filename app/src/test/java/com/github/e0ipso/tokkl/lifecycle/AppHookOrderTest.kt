@@ -25,6 +25,7 @@ class AppHookOrderTest {
                 "PomodoroAlarmHook",
                 "PomodoroNotificationHook",
                 "ReminderHook",
+                "ChimeHook",
                 "TimerWidgetHook",
                 "PomodoroWidgetHook",
                 "FavoriteShortcutsHook",

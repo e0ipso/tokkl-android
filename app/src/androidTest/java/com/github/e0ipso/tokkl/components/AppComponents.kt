@@ -24,6 +24,7 @@ import com.github.e0ipso.tokkl.cache.ChangeSender
 import com.github.e0ipso.tokkl.cache.DeleteUndoer
 import com.github.e0ipso.tokkl.cache.RunningCheck
 import com.github.e0ipso.tokkl.capabilities.CapabilitiesSource
+import com.github.e0ipso.tokkl.chime.ChimeSync
 import com.github.e0ipso.tokkl.navhost.NavigationStores
 import com.github.e0ipso.tokkl.navigation.Route
 import com.github.e0ipso.tokkl.platform.DefaultNetwork
@@ -93,6 +94,7 @@ val TokklApplication.timerView: TimerViewSetting get() = component()
 val TokklApplication.pomodoroDefaults: PomodoroDefaultsSetting get() = component()
 val TokklApplication.reminderSettings: ReminderSetting get() = component()
 val TokklApplication.chimeSettings: ChimeSetting get() = component()
+val TokklApplication.chime: ChimeSync get() = component()
 val TokklApplication.reminder: ReminderSync get() = component()
 val TokklApplication.runningCheck: RunningCheck get() = component()
 val TokklApplication.backgroundSendRuns: BackgroundSendRuns get() = component()

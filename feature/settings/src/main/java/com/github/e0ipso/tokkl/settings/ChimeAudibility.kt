@@ -32,7 +32,8 @@ fun platformChimeAudibility(context: Context) = ChimeAudibilityCheck {
     chimeAudibility(
         sdk = Build.VERSION.SDK_INT,
         permissionGranted = {
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         },
         notificationsEnabled = notifications::areNotificationsEnabled,
         channelImportance = { notifications.getNotificationChannel(ChimeChannel.ID)?.importance },

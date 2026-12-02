@@ -1,14 +1,19 @@
 package com.github.e0ipso.tokkl.chime
 
+import com.github.e0ipso.tokkl.cache.AccountCache
 import com.github.e0ipso.tokkl.model.EntryId
 import com.github.e0ipso.tokkl.model.TimeEntry
+import com.github.e0ipso.tokkl.platform.AppHook
 import com.github.e0ipso.tokkl.platform.collectDurably
 import com.github.e0ipso.tokkl.preferences.ChimePreferences
+import com.github.e0ipso.tokkl.preferences.ChimeSetting
 import com.github.e0ipso.tokkl.session.AccountDataOwner
 import com.github.e0ipso.tokkl.session.SignOutPhase
 import com.github.e0ipso.tokkl.storage.ValueStore
+import com.github.e0ipso.tokkl.timerstate.AccountTimerStates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -131,5 +136,27 @@ class ChimeSync(
         alarms.cancel()
         notice.remove()
         if (timers.load() != null) timers.save(null)
+    }
+}
+
+/**
+ * Follows the chime from process start. The cache's running entry, the timer controls, which
+ * change when a timer pauses, resumes or a Pomodoro session starts or ends, and the chime
+ * setting each reconcile it.
+ */
+class ChimeHook(
+    private val chime: Lazy<ChimeSync>,
+    private val setting: Lazy<ChimeSetting>,
+    private val cache: Lazy<AccountCache>,
+    private val timerStates: Lazy<AccountTimerStates>,
+    private val scope: CoroutineScope,
+    private val io: CoroutineContext,
+) : AppHook {
+    override fun processStart() {
+        chime.value.follow(
+            combine(cache.value.running, timerStates.value.controls, setting.value.loaded, ::Triple),
+            scope,
+            io,
+        )
     }
 }

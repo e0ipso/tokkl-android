@@ -149,6 +149,7 @@ class AppModulesTest {
             "Session", "AccountTimerStates", "PomodoroSignOut", "TimerSyncFollower", "BackgroundSend",
             "RunningCheck", "CallsSignOut", "AccountRefresh", "ChangeSender", "AccountCache",
             "TimerStateStore", "PomodoroWidgetFieldsStore", "ReminderSync", "ReminderSetting", "ChimeSetting",
+            "ChimeSync",
             "RunningNotificationSync", "FavoriteShortcutSync", "AccountSettingsStore", "CapabilitiesSignOut",
             "TimerViewSetting", "PomodoroDefaultsSetting", "ServerTrustStore", "SessionTrust", "LastAnswer",
             "DiscardedChanges", "ExportFilesCleanup", "SessionEntries",

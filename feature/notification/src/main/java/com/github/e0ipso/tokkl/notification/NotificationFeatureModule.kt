@@ -2,7 +2,16 @@ package com.github.e0ipso.tokkl.notification
 
 import com.github.e0ipso.tokkl.cache.AccountCache
 import com.github.e0ipso.tokkl.cache.ChangeQueue
+import com.github.e0ipso.tokkl.capabilities.CapabilitiesSource
+import com.github.e0ipso.tokkl.chime.AccountChime
+import com.github.e0ipso.tokkl.chime.ChimeAccount
+import com.github.e0ipso.tokkl.chime.ChimeAlarm
+import com.github.e0ipso.tokkl.chime.ChimeAlarms
+import com.github.e0ipso.tokkl.chime.ChimeHook
+import com.github.e0ipso.tokkl.chime.ChimeNotice
+import com.github.e0ipso.tokkl.chime.ChimeNotifier
 import com.github.e0ipso.tokkl.chime.ChimeStore
+import com.github.e0ipso.tokkl.chime.ChimeSync
 import com.github.e0ipso.tokkl.platform.AppHook
 import com.github.e0ipso.tokkl.platform.MainDispatcher
 import com.github.e0ipso.tokkl.platform.io
@@ -62,6 +71,30 @@ val notificationFeatureModule = module {
     // process start.
     single { ChimeSetting(get<ChimeStore>(), get<Session>(), get(), get(), io()) } binds
         arrayOf(AccountDataOwner::class, StartupLoad::class)
+
+    single {
+        AccountChime(
+            session = get(),
+            running = get<AccountCache>().running,
+            setting = get(),
+            timerState = get(),
+            timerApi = get<CapabilitiesSource>()::offersTimerApi,
+            clock = get(),
+        )
+    } bind ChimeAccount::class
+    single { ChimeAlarm(androidContext()) } bind ChimeAlarms::class
+    single { ChimeNotifier(androidContext()) } bind ChimeNotice::class
+    single {
+        ChimeSync(
+            account = get(),
+            currentId = get<ChangeQueue>()::currentId,
+            timers = get<ChimeStore>().timers,
+            alarms = get(),
+            notice = get(),
+        )
+    } bind AccountDataOwner::class
+    // After the reminder's hook, as HooksModule lists them.
+    single { ChimeHook(inject(), inject(), inject(), inject(), get(), io()) } bind AppHook::class
 
     singleOf(::ReminderWork) bind ReminderDelays::class
     single {

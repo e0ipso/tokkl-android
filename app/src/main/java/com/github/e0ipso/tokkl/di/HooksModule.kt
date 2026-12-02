@@ -1,6 +1,7 @@
 package com.github.e0ipso.tokkl.di
 
 import com.github.e0ipso.tokkl.cache.RunningCheckHook
+import com.github.e0ipso.tokkl.chime.ChimeHook
 import com.github.e0ipso.tokkl.lifecycle.AppHooks
 import com.github.e0ipso.tokkl.notification.RunningNotificationHook
 import com.github.e0ipso.tokkl.platform.AppHook
@@ -31,6 +32,8 @@ private fun Scope.hooksInOrder(): List<AppHook> = listOf(
     get<PomodoroNotificationHook>(),
     // The running entry's reminder, after the notifications and before the widgets.
     get<ReminderHook>(),
+    // The running timer's chime, after the reminder.
+    get<ChimeHook>(),
     get<TimerWidgetHook>(),
     // After the Timer widget's redraws.
     get<PomodoroWidgetHook>(),
