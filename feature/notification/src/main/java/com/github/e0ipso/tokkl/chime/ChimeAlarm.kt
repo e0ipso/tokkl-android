@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.util.Log
 import com.github.e0ipso.tokkl.platform.IoDispatcher
 import com.github.e0ipso.tokkl.platform.finishOnce
 import kotlinx.coroutines.CoroutineDispatcher
@@ -14,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.io.IOException
 
 /**
  * The one alarm at the next chime. It wakes the phone from idle with
@@ -90,6 +92,8 @@ class ChimeAlarmReceiver :
         scope.launch(io) {
             try {
                 chime.fire()
+            } catch (failure: IOException) {
+                logStoreFailure(failure)
             } finally {
                 finish()
             }
@@ -121,6 +125,8 @@ class ChimeRearmReceiver :
         scope.launch(io) {
             try {
                 chime.reconcile()
+            } catch (failure: IOException) {
+                logStoreFailure(failure)
             } finally {
                 finish()
             }
@@ -136,4 +142,13 @@ class ChimeRearmReceiver :
             AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED,
         )
     }
+}
+
+/**
+ * The chime could not read or write its store, as on a full disk. Nothing plays, since the chime
+ * saves its index before it plays, and the next change of the timer or the setting sets the alarm
+ * again. The failure goes to the phone's log, which stays on the phone, instead of ending the app.
+ */
+private fun logStoreFailure(failure: IOException) {
+    Log.e("Tokkl", "The running timer chime could not use its store", failure)
 }

@@ -125,9 +125,12 @@ class SettingsScreenTest {
         assertEquals("Tokkl's dark", tokklTheme(dark = true), composeRule.shownTheme(activity))
     }
 
-    /** TalkBack reads a name for each control, and each says what kind of control it is. */
+    /**
+     * TalkBack reads a name for each control, and each says what kind of control it is. The chime
+     * can sound here, so the count does not depend on the device's notification permission.
+     */
     @Test
-    fun everyControlHasATalkBackLabelAndRole() {
+    fun everyControlHasATalkBackLabelAndRole() = withChimeAudibility({ ChimeAudibility.AUDIBLE }) {
         composeRule.openSettings()
 
         val controls = composeRule.onAllNodes(hasClickAction()).fetchSemanticsNodes()
@@ -242,8 +245,9 @@ class SettingsScreenTest {
 
     @Test
     fun chimeSwitchAndMinutesValidateAndApply() {
-        composeRule.openSettings()
         val app = composeRule.activity.application as TokklApplication
+        runBlocking { app.chimeSettings.change(ChimePreferences()).join() }
+        composeRule.openSettings()
         try {
             chimeSwitch().performScrollTo().assertIsOn().performClick().assertIsOff()
             assertFalse(app.chimeSettings.state.value.enabled)
@@ -271,34 +275,44 @@ class SettingsScreenTest {
      */
     @Test
     fun chimeNoteFollowsTheSwitchAndIsCheckedAgainOnResume() {
+        var answer = ChimeAudibility.NEEDS_PERMISSION
+        val app = composeRule.activity.application as TokklApplication
+        withChimeAudibility({ answer }) {
+            try {
+                composeRule.openSettings()
+                chimeFix(R.string.chime_allow).performScrollTo().assertIsDisplayed()
+                composeRule.onNodeWithText(string(R.string.chime_needs_permission)).assertIsDisplayed()
+
+                chimeSwitch().performScrollTo().performClick().assertIsOff()
+                assertNoText(R.string.chime_needs_permission)
+                assertNoText(R.string.chime_allow)
+                chimeSwitch().performClick().assertIsOn()
+
+                answer = ChimeAudibility.MUTED
+                resumeAgain()
+                chimeFix(R.string.chime_open_settings).performScrollTo().assertIsDisplayed()
+                composeRule.onNodeWithText(string(R.string.chime_muted)).assertIsDisplayed()
+                assertNoText(R.string.chime_allow)
+
+                answer = ChimeAudibility.AUDIBLE
+                resumeAgain()
+                assertNoText(R.string.chime_muted)
+                assertNoText(R.string.chime_open_settings)
+            } finally {
+                runBlocking { app.chimeSettings.change(ChimePreferences()).join() }
+            }
+        }
+    }
+
+    /** Runs [block] while the page reads [answer] as the chime's audibility, then restores the platform's. */
+    private fun withChimeAudibility(answer: () -> ChimeAudibility, block: () -> Unit) {
         val koin = GlobalContext.get()
         val original = koin.get<ChimeAudibilityCheck>()
-        var answer = ChimeAudibility.NEEDS_PERMISSION
-        koin.declare<ChimeAudibilityCheck>(ChimeAudibilityCheck { answer }, allowOverride = true)
-        val app = composeRule.activity.application as TokklApplication
+        koin.declare<ChimeAudibilityCheck>(ChimeAudibilityCheck { answer() }, allowOverride = true)
         try {
-            composeRule.openSettings()
-            chimeFix(R.string.chime_allow).performScrollTo().assertIsDisplayed()
-            composeRule.onNodeWithText(string(R.string.chime_needs_permission)).assertIsDisplayed()
-
-            chimeSwitch().performScrollTo().performClick().assertIsOff()
-            assertNoText(R.string.chime_needs_permission)
-            assertNoText(R.string.chime_allow)
-            chimeSwitch().performClick().assertIsOn()
-
-            answer = ChimeAudibility.MUTED
-            resumeAgain()
-            chimeFix(R.string.chime_open_settings).performScrollTo().assertIsDisplayed()
-            composeRule.onNodeWithText(string(R.string.chime_muted)).assertIsDisplayed()
-            assertNoText(R.string.chime_allow)
-
-            answer = ChimeAudibility.AUDIBLE
-            resumeAgain()
-            assertNoText(R.string.chime_muted)
-            assertNoText(R.string.chime_open_settings)
+            block()
         } finally {
             koin.declare(original, allowOverride = true)
-            runBlocking { app.chimeSettings.change(ChimePreferences()).join() }
         }
     }
 

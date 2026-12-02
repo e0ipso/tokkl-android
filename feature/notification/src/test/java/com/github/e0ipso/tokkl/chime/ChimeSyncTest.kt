@@ -121,16 +121,16 @@ class ChimeSyncTest {
         }
 
         cancels("stop") {
-            show(null, TimerControls.Idle)
+            show(TimerControls.Idle)
             sync.reconcile()
         }
         cancels("pause") {
-            show(null, paused(300))
+            show(paused(300))
             sync.reconcile()
         }
         cancels("Pomodoro start") {
             pomodoro = true
-            show(timer, runningControls(timer, pausable = false))
+            show(runningControls(timer, pausable = false))
             sync.reconcile()
         }
         cancels("setting off") {
@@ -139,7 +139,7 @@ class ChimeSyncTest {
         }
         cancels("sign-out") {
             sync.forgetAccount()
-            show(null, TimerControls.Idle)
+            show(TimerControls.Idle)
         }
     }
 
@@ -149,7 +149,7 @@ class ChimeSyncTest {
         phone.at(600)
         // Another device started this timer 40 minutes ago: its clock shows 2400 s.
         val other = entry(2, START.minusSeconds(1_800))
-        phone.show(other, runningControls(other))
+        phone.show(runningControls(other))
         phone.sync.reconcile()
         assertTrue(phone.chimes.isEmpty())
         assertEquals("the next multiple of 900 s on its clock", phone.millisAt(900), phone.alarmAt)
@@ -157,12 +157,12 @@ class ChimeSyncTest {
         assertEquals(listOf(2_700L), phone.chimes)
 
         phone.at(1_200)
-        phone.show(null, paused(3_000))
+        phone.show(paused(3_000))
         phone.sync.reconcile()
         phone.at(1_800)
         // Resume makes a clone that adds its time to the chain's 3000 s.
         val clone = entry(3, START.plusSeconds(1_800))
-        phone.show(clone, runningControls(clone, accumulated = 3_000))
+        phone.show(runningControls(clone, accumulated = 3_000))
         phone.sync.reconcile()
         assertEquals(listOf(2_700L), phone.chimes)
         assertEquals("the chain's next multiple, not 15 minutes after Resume", phone.millisAt(2_400), phone.alarmAt)
@@ -194,19 +194,19 @@ class ChimeSyncTest {
     @Test fun aStaleAlarmPlaysNothingButAnAnsweredStartIsTheSameTimer() = runTest {
         val phone = Phone(this)
         val offline = entry(-1, START)
-        phone.show(offline, runningControls(offline))
+        phone.show(runningControls(offline))
         phone.startProcess().reconcile()
         phone.at(600)
         // The server answered the start made offline: the cache holds it under the server's id.
         phone.mappings[EntryId(-1)] = EntryId(1)
-        phone.show(phone.timer, runningControls(phone.timer))
+        phone.show(runningControls(phone.timer))
         phone.at(900)
         assertEquals(listOf(900L), phone.chimes)
 
         phone.at(1_000)
         // Another device switched timers while this process slept, so no reconcile ran.
         val other = entry(2, START.minusSeconds(850))
-        phone.show(other, runningControls(other))
+        phone.show(runningControls(other))
         phone.at(1_800)
         assertEquals("the alarm set for timer 1 plays nothing for timer 2", listOf(900L), phone.chimes)
         assertEquals(phone.millisAt(1_850), phone.alarmAt)
@@ -217,7 +217,7 @@ class ChimeSyncTest {
     /**
      * One phone in virtual time. Its clock reads the test scheduler, from [START]. Its one chime
      * alarm goes off when virtual time reaches it and calls the process's [sync]. Its store and
-     * its alarm outlive a process, as on Android. The account shows [running], [controls],
+     * its alarm outlive a process, as on Android. The account shows [controls],
      * [pomodoro] and [preferences].
      */
     private class Phone(private val test: TestScope) {
@@ -225,7 +225,6 @@ class ChimeSyncTest {
         private val now: Instant get() = START.plusMillis(test.testScheduler.currentTime - origin)
 
         val timer = entry(1, START)
-        private var running: TimeEntry? = timer
         private var controls: TimerControls = runningControls(timer)
         var pomodoro = false
         var preferences = ChimePreferences()
@@ -248,15 +247,14 @@ class ChimeSyncTest {
         /** The process running now. */
         lateinit var sync: ChimeSync
 
-        fun show(entry: TimeEntry?, shown: TimerControls) {
-            running = entry
+        fun show(shown: TimerControls) {
             controls = shown
         }
 
         /** A process start: a new [ChimeSync] over the same store and alarm. */
         fun startProcess(): ChimeSync = ChimeSync(
             account = object : ChimeAccount {
-                override suspend fun input() = chimeInput(running, controls, pomodoro, now, preferences)
+                override suspend fun input() = chimeInput(controls, pomodoro, now, preferences)
             },
             currentId = { mappings[it] ?: it },
             timers = valueStore(load = { stored }, save = { stored = it }),

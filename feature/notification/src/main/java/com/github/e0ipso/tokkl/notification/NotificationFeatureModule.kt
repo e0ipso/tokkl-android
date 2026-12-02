@@ -75,7 +75,6 @@ val notificationFeatureModule = module {
     single {
         AccountChime(
             session = get(),
-            running = get<AccountCache>().running,
             setting = get(),
             timerState = get(),
             timerApi = get<CapabilitiesSource>()::offersTimerApi,

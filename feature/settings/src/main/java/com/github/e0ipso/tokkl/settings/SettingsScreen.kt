@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.os.Build
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -70,13 +71,18 @@ fun SettingsScreen(model: SettingsViewModel, onOpenLicences: () -> Unit, modifie
         onPauseOrDispose {}
     }
     val context = LocalContext.current
-    // After a refusal Android may answer the next request at once without a dialog, so the next
-    // tap opens the channel's settings instead.
-    var refused by rememberSaveable { mutableStateOf(false) }
+    // Android shows the request again after one refusal. Once a refusal leaves it no longer
+    // offering one, it would answer at once without a dialog, so the button opens the channel's
+    // settings instead and says so.
+    val activity = LocalActivity.current
+    var blocked by rememberSaveable { mutableStateOf(false) }
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
-        if (!allowed) refused = true
+        blocked = !allowed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == false
         model.recheckChime()
     }
+    val requestsPermission = audibility == ChimeAudibility.NEEDS_PERMISSION && !blocked &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     SettingsContent(
         settings = state.theme,
         onModeChange = model::changeMode,
@@ -91,11 +97,10 @@ fun SettingsScreen(model: SettingsViewModel, onOpenLicences: () -> Unit, modifie
         onReminderChange = model::changeReminder,
         chime = state.chime,
         chimeAudibility = audibility,
+        chimeFixRequestsPermission = requestsPermission,
         onChimeChange = model::changeChime,
         onChimeFix = {
-            if (audibility == ChimeAudibility.NEEDS_PERMISSION && !refused &&
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-            ) {
+            if (requestsPermission) {
                 request.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else {
                 openChimeSettings(context)
@@ -123,6 +128,7 @@ fun SettingsContent(
     onReminderChange: (ReminderPreferences) -> Unit = {},
     chime: ChimePreferences = ChimePreferences(),
     chimeAudibility: ChimeAudibility = ChimeAudibility.AUDIBLE,
+    chimeFixRequestsPermission: Boolean = chimeAudibility == ChimeAudibility.NEEDS_PERMISSION,
     onChimeChange: (ChimePreferences) -> Unit = {},
     onChimeFix: () -> Unit = {},
     pomodoro: PomodoroDefaults = PomodoroDefaults.DEFAULT,
@@ -149,7 +155,7 @@ fun SettingsContent(
             PomodoroDefaultsSection(pomodoro, pomodoroSharedWithWeb, onPomodoroChange)
             Spacer(Modifier.height(TokklTheme.spacing.betweenGroups))
             ReminderSection(reminder, onReminderChange)
-            ChimeSection(chime, chimeAudibility, onChimeChange, onChimeFix)
+            ChimeSection(chime, chimeAudibility, chimeFixRequestsPermission, onChimeChange, onChimeFix)
             Spacer(Modifier.height(TokklTheme.spacing.betweenGroups))
             AccountSection(signOut, onSignOut)
             Spacer(Modifier.height(TokklTheme.spacing.betweenGroups))

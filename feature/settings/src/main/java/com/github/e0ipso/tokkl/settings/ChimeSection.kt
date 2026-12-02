@@ -32,12 +32,14 @@ import com.github.e0ipso.tokkl.ui.theme.TokklTheme
 /**
  * The running timer chime, under the long-running reminder: a whole-row switch, the interval row
  * and when the chime stays quiet. While the switch is on and [audibility] says the chime cannot
- * sound, a note says why and its one button calls [onFix].
+ * sound, a note says why and its one button calls [onFix]. The button asks for the permission
+ * when [fixRequestsPermission], and otherwise says it opens the chime's settings.
  */
 @Composable
 internal fun ColumnScope.ChimeSection(
     preferences: ChimePreferences,
     audibility: ChimeAudibility,
+    fixRequestsPermission: Boolean,
     change: (ChimePreferences) -> Unit,
     onFix: () -> Unit,
 ) {
@@ -87,7 +89,7 @@ internal fun ColumnScope.ChimeSection(
         )
         Spacer(Modifier.height(TokklTheme.spacing.inGroup))
         TokklGhostButton(onClick = onFix, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(if (permission) R.string.chime_allow else R.string.chime_open_settings))
+            Text(stringResource(if (fixRequestsPermission) R.string.chime_allow else R.string.chime_open_settings))
         }
     }
     if (editing) {
