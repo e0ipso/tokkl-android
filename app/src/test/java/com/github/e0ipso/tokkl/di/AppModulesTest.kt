@@ -148,7 +148,7 @@ class AppModulesTest {
         val SIGN_OUT_OWNERS = listOf(
             "Session", "AccountTimerStates", "PomodoroSignOut", "TimerSyncFollower", "BackgroundSend",
             "RunningCheck", "CallsSignOut", "AccountRefresh", "ChangeSender", "AccountCache",
-            "TimerStateStore", "PomodoroWidgetFieldsStore", "ReminderSync", "ReminderSetting",
+            "TimerStateStore", "PomodoroWidgetFieldsStore", "ReminderSync", "ReminderSetting", "ChimeSetting",
             "RunningNotificationSync", "FavoriteShortcutSync", "AccountSettingsStore", "CapabilitiesSignOut",
             "TimerViewSetting", "PomodoroDefaultsSetting", "ServerTrustStore", "SessionTrust", "LastAnswer",
             "DiscardedChanges", "ExportFilesCleanup", "SessionEntries",

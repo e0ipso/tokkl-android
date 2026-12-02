@@ -39,6 +39,18 @@ data class ReminderChange(@SerialName(ENABLED) val enabled: Boolean, @SerialName
     }
 }
 
+/** The running timer chime: whether it is on, and every how many minutes of displayed time. */
+@Serializable
+data class ChimeChange(@SerialName(ENABLED) val enabled: Boolean, @SerialName(MINUTES) val minutes: Int) :
+    PreferencesChange {
+
+    companion object {
+        /** Tokkl's preference keys, which a refresh reads back. */
+        const val ENABLED = "running_timer_chime_enabled"
+        const val MINUTES = "running_timer_chime_minutes"
+    }
+}
+
 /** The Timer page's List or Calendar view, as Tokkl names it: `list` or `calendar`. */
 @Serializable
 data class TimerViewChange(@SerialName(KEY) val view: String) : PreferencesChange {
@@ -104,6 +116,7 @@ class AccountApi internal constructor(private val client: ApiTransport) {
     private fun PreferencesChange.json(): JsonElement = when (this) {
         is PomodoroDefaultsChange -> json(PomodoroDefaultsChange.serializer(), this)
         is ReminderChange -> json(ReminderChange.serializer(), this)
+        is ChimeChange -> json(ChimeChange.serializer(), this)
         is TimerViewChange -> json(TimerViewChange.serializer(), this)
         is FavoritesChange -> json(FavoritesChange.serializer(), this)
     }

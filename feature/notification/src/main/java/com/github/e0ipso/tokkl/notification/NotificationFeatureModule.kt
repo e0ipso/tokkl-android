@@ -2,9 +2,11 @@ package com.github.e0ipso.tokkl.notification
 
 import com.github.e0ipso.tokkl.cache.AccountCache
 import com.github.e0ipso.tokkl.cache.ChangeQueue
+import com.github.e0ipso.tokkl.chime.ChimeStore
 import com.github.e0ipso.tokkl.platform.AppHook
 import com.github.e0ipso.tokkl.platform.MainDispatcher
 import com.github.e0ipso.tokkl.platform.io
+import com.github.e0ipso.tokkl.preferences.ChimeSetting
 import com.github.e0ipso.tokkl.preferences.ReminderSetting
 import com.github.e0ipso.tokkl.reminder.AccountReminder
 import com.github.e0ipso.tokkl.reminder.ReminderAccount
@@ -52,6 +54,13 @@ val notificationFeatureModule = module {
     // Shared reminder settings where both keys exist, account-local on older servers. They load at
     // process start.
     single { ReminderSetting(get<ReminderStore>(), get<Session>(), get(), get(), io()) } binds
+        arrayOf(AccountDataOwner::class, StartupLoad::class)
+
+    single { ChimeStore(androidContext(), io()) }
+
+    // Shared chime settings where both keys exist, account-local on older servers. They load at
+    // process start.
+    single { ChimeSetting(get<ChimeStore>(), get<Session>(), get(), get(), io()) } binds
         arrayOf(AccountDataOwner::class, StartupLoad::class)
 
     singleOf(::ReminderWork) bind ReminderDelays::class

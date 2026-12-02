@@ -1,0 +1,35 @@
+Where res/raw/running_timer_chime.wav comes from
+
+Purpose: the sound of the "Running timer chime" notification channel
+(running_timer_chime). It plays every N minutes of a running timer's
+displayed time, so the user notices a timer they forgot to pause or stop.
+It is short and soft, and clearly gentler than the Pomodoro alarms.
+
+Tokkl for Android generated it with FFmpeg and records no outside audio,
+so it is under the project's licence.
+
+Sound: two soft falling notes, A5 (880 Hz) then E5 (659 Hz) 0.25 seconds
+later. Each note is a sine wave with a quieter octave above it, a 5 ms
+attack and an exponential decay. The sound ends with a 20 ms fade to
+silence at 1.4 seconds. Peak -16.1 dB and mean -29.9 dB (FFmpeg
+volumedetect). The Pomodoro alarms peak at -5.1 to -5.4 dB.
+
+Format: 16-bit mono PCM WAV at 22,050 Hz, 30,870 samples (1.4 seconds),
+with the PCM data straight after the 44-byte header.
+
+Recipe, run from the repository root. The bitexact flags leave out encoder
+versions and metadata, so the same FFmpeg build writes the same file every
+time. FFmpeg 6.1.1 (Ubuntu build 6.1.1-3ubuntu5) wrote the committed file.
+The command is a source record, not a build step.
+
+ffmpeg -hide_banner -loglevel error -y -f lavfi \
+  -i "aevalsrc='st(0,t-0.25);0.11*min((1.4-t)/0.02,1)*(min(t/0.005,1)*exp(-4.5*t)*(sin(2*PI*880*t)+0.3*sin(4*PI*880*t))+gte(ld(0),0)*min(ld(0)/0.005,1)*exp(-4.5*ld(0))*(sin(2*PI*659*ld(0))+0.3*sin(4*PI*659*ld(0))))':s=22050:d=1.4" \
+  -ac 1 -c:a pcm_s16le -map_metadata -1 -fflags +bitexact -flags:a +bitexact \
+  feature/notification/src/main/res/raw/running_timer_chime.wav
+
+Size: 61,784 bytes
+SHA-256: 4cb0b3fd1626f0a21e596abbf5e6829fb15f5e06eb8c25324079a484ac47b3da
+
+The channel's sound is fixed when Android creates the channel. A new sound
+does not reach phones that already have the channel, so a changed file
+needs a new channel id.

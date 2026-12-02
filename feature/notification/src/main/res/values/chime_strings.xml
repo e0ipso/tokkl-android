@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chime_channel">Running timer chime</string>
+    <!-- %1$s is the timer's displayed time as h:mm, such as 0:15. -->
+    <string name="chime_text">Timer still running: %1$s</string>
+</resources>
