@@ -1,5 +1,6 @@
 package com.github.e0ipso.tokkl.settings
 
+import android.os.Build
 import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -272,20 +273,26 @@ class SettingsScreenTest {
     /**
      * With the chime on and the platform saying it cannot sound, a note with one fix button shows.
      * Turning the chime off hides it, and the page reads the platform again when it resumes.
+     * Before Android 13 there is no permission to request, so the button opens the chime's settings.
      */
     @Test
     fun chimeNoteFollowsTheSwitchAndIsCheckedAgainOnResume() {
         var answer = ChimeAudibility.NEEDS_PERMISSION
+        val permissionFix = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            R.string.chime_allow
+        } else {
+            R.string.chime_open_settings
+        }
         val app = composeRule.activity.application as TokklApplication
         withChimeAudibility({ answer }) {
             try {
                 composeRule.openSettings()
-                chimeFix(R.string.chime_allow).performScrollTo().assertIsDisplayed()
+                chimeFix(permissionFix).performScrollTo().assertIsDisplayed()
                 composeRule.onNodeWithText(string(R.string.chime_needs_permission)).assertIsDisplayed()
 
                 chimeSwitch().performScrollTo().performClick().assertIsOff()
                 assertNoText(R.string.chime_needs_permission)
-                assertNoText(R.string.chime_allow)
+                assertNoText(permissionFix)
                 chimeSwitch().performClick().assertIsOn()
 
                 answer = ChimeAudibility.MUTED
