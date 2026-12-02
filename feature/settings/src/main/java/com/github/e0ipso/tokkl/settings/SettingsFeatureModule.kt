@@ -25,11 +25,15 @@ val settingsFeatureModule = module {
         SignOutConfirmation(unsentNow = get<ChangeQueue>()::unsentNow, signOut = get(), scope = get())
     }
 
+    single<ChimeAudibilityCheck> { platformChimeAudibility(androidContext()) }
+
     viewModel {
         SettingsViewModel(
             theme = get(),
             pomodoro = get(),
             reminder = get(),
+            chime = get(),
+            chimeCheck = get(),
             signOut = get(),
             capabilities = get<CapabilitiesSource>().state,
             scope = viewModelCoroutineScope(),

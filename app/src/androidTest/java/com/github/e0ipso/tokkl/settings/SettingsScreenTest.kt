@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
@@ -29,14 +30,17 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.test.platform.app.InstrumentationRegistry
 import com.github.e0ipso.tokkl.MainActivity
 import com.github.e0ipso.tokkl.SessionRule
 import com.github.e0ipso.tokkl.TokklApplication
 import com.github.e0ipso.tokkl.awaitText
 import com.github.e0ipso.tokkl.awaitTimerPage
+import com.github.e0ipso.tokkl.components.chimeSettings
 import com.github.e0ipso.tokkl.components.reminderSettings
 import com.github.e0ipso.tokkl.feature.settings.R
+import com.github.e0ipso.tokkl.preferences.ChimePreferences
 import com.github.e0ipso.tokkl.preferences.ReminderPreferences
 import com.github.e0ipso.tokkl.reminder.ReminderNotifier
 import com.github.e0ipso.tokkl.reminder.ReminderTimer
@@ -52,6 +56,7 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.koin.core.context.GlobalContext
 import com.github.e0ipso.tokkl.core.ui.R as UiR
 import com.github.e0ipso.tokkl.feature.signin.R as SigninR
 
@@ -133,11 +138,11 @@ class SettingsScreenTest {
             ).joinToString(" ")
         }
         assertTrue("a control without a label among $labels", labels.none { it.isBlank() })
-        // Theme modes, wallpaper and reminder switches, reminder hours, four Pomodoro
-        // defaults, Sign out, Licences and the bar.
-        assertEquals(labels.toString(), 3 + 2 + 1 + 4 + 1 + 1 + 5, controls.size)
+        // Theme modes, wallpaper, reminder and chime switches, reminder hours, chime minutes,
+        // four Pomodoro defaults, Sign out, Licences and the bar.
+        assertEquals(labels.toString(), 3 + 3 + 1 + 1 + 4 + 1 + 1 + 5, controls.size)
         assertEquals(3, composeRule.onAllNodes(hasRole(Role.RadioButton)).fetchSemanticsNodes().size)
-        assertEquals(2, composeRule.onAllNodes(hasRole(Role.Switch)).fetchSemanticsNodes().size)
+        assertEquals(3, composeRule.onAllNodes(hasRole(Role.Switch)).fetchSemanticsNodes().size)
         val signOut = signOutRow().fetchSemanticsNode().config
         assertEquals(Role.Button, signOut.getOrNull(SemanticsProperties.Role))
         assertEquals(
@@ -236,6 +241,68 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun chimeSwitchAndMinutesValidateAndApply() {
+        composeRule.openSettings()
+        val app = composeRule.activity.application as TokklApplication
+        try {
+            chimeSwitch().performScrollTo().assertIsOn().performClick().assertIsOff()
+            assertFalse(app.chimeSettings.state.value.enabled)
+            for ((from, to) in listOf(15 to 5, 5 to 120)) {
+                chimeMinutesRow(from).performScrollTo().performClick()
+                val field = composeRule.onNode(hasSetTextAction())
+                for (invalid in listOf("4", "121")) {
+                    field.performTextReplacement(invalid)
+                    composeRule.onNodeWithText(string(R.string.reminder_save)).assertIsNotEnabled()
+                }
+                composeRule.onNodeWithText(string(R.string.chime_minutes_range)).assertIsDisplayed()
+                field.performTextReplacement("$to")
+                composeRule.onNodeWithText(string(R.string.reminder_save)).assertIsEnabled().performClick()
+                chimeMinutesRow(to).assertIsDisplayed()
+                assertEquals(ChimePreferences(false, to), app.chimeSettings.state.value)
+            }
+        } finally {
+            runBlocking { app.chimeSettings.change(ChimePreferences()).join() }
+        }
+    }
+
+    /**
+     * With the chime on and the platform saying it cannot sound, a note with one fix button shows.
+     * Turning the chime off hides it, and the page reads the platform again when it resumes.
+     */
+    @Test
+    fun chimeNoteFollowsTheSwitchAndIsCheckedAgainOnResume() {
+        val koin = GlobalContext.get()
+        val original = koin.get<ChimeAudibilityCheck>()
+        var answer = ChimeAudibility.NEEDS_PERMISSION
+        koin.declare<ChimeAudibilityCheck>(ChimeAudibilityCheck { answer }, allowOverride = true)
+        val app = composeRule.activity.application as TokklApplication
+        try {
+            composeRule.openSettings()
+            chimeFix(R.string.chime_allow).performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText(string(R.string.chime_needs_permission)).assertIsDisplayed()
+
+            chimeSwitch().performScrollTo().performClick().assertIsOff()
+            assertNoText(R.string.chime_needs_permission)
+            assertNoText(R.string.chime_allow)
+            chimeSwitch().performClick().assertIsOn()
+
+            answer = ChimeAudibility.MUTED
+            resumeAgain()
+            chimeFix(R.string.chime_open_settings).performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText(string(R.string.chime_muted)).assertIsDisplayed()
+            assertNoText(R.string.chime_allow)
+
+            answer = ChimeAudibility.AUDIBLE
+            resumeAgain()
+            assertNoText(R.string.chime_muted)
+            assertNoText(R.string.chime_open_settings)
+        } finally {
+            koin.declare(original, allowOverride = true)
+            runBlocking { app.chimeSettings.change(ChimePreferences()).join() }
+        }
+    }
+
+    @Test
     fun tappingTheReminderOpensTimerFromSettings() {
         composeRule.openSettings()
         val original = composeRule.activity
@@ -243,6 +310,32 @@ class SettingsScreenTest {
         notification.contentIntent.send()
         composeRule.awaitTimerPage()
         assertSame("the tap reuses the existing activity", original, composeRule.activity)
+    }
+
+    private fun chimeSwitch(): SemanticsNodeInteraction =
+        composeRule.onNode(hasText(string(R.string.chime_enabled)) and isToggleable())
+
+    private fun chimeMinutesRow(minutes: Int): SemanticsNodeInteraction = composeRule.onNode(
+        hasText(composeRule.activity.resources.getQuantityString(R.plurals.chime_every_minutes, minutes, minutes)) and
+            hasClickAction(),
+    )
+
+    private fun chimeFix(@StringRes label: Int): SemanticsNodeInteraction =
+        composeRule.onNode(hasText(string(label)) and hasClickAction())
+
+    private fun assertNoText(@StringRes text: Int) {
+        composeRule.waitForIdle()
+        assertTrue(
+            "${string(text)} still shows",
+            composeRule.onAllNodes(hasText(string(text))).fetchSemanticsNodes().isEmpty(),
+        )
+    }
+
+    /** Pauses and resumes the activity, as a trip to system settings and back does. */
+    private fun resumeAgain() {
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        composeRule.waitForIdle()
     }
 
     private fun mode(@StringRes label: Int): SemanticsNodeInteraction =

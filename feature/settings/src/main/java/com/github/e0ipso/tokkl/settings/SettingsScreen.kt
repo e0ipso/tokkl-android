@@ -1,5 +1,11 @@
 package com.github.e0ipso.tokkl.settings
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -24,16 +30,22 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.e0ipso.tokkl.catalog.ConfirmDialog
 import com.github.e0ipso.tokkl.feature.settings.R
+import com.github.e0ipso.tokkl.preferences.ChimePreferences
 import com.github.e0ipso.tokkl.preferences.PomodoroDefaults
 import com.github.e0ipso.tokkl.preferences.ReminderPreferences
 import com.github.e0ipso.tokkl.ui.ErrorBanner
@@ -52,6 +64,19 @@ import com.github.e0ipso.tokkl.ui.theme.screenContent
 @Composable
 fun SettingsScreen(model: SettingsViewModel, onOpenLicences: () -> Unit, modifier: Modifier = Modifier) {
     val state by model.state.collectAsStateWithLifecycle()
+    val audibility by model.chimeAudibility.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(model) {
+        model.recheckChime()
+        onPauseOrDispose {}
+    }
+    val context = LocalContext.current
+    // After a refusal Android may answer the next request at once without a dialog, so the next
+    // tap opens the channel's settings instead.
+    var refused by rememberSaveable { mutableStateOf(false) }
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        if (!allowed) refused = true
+        model.recheckChime()
+    }
     SettingsContent(
         settings = state.theme,
         onModeChange = model::changeMode,
@@ -64,6 +89,18 @@ fun SettingsScreen(model: SettingsViewModel, onOpenLicences: () -> Unit, modifie
         modifier = modifier,
         reminder = state.reminder,
         onReminderChange = model::changeReminder,
+        chime = state.chime,
+        chimeAudibility = audibility,
+        onChimeChange = model::changeChime,
+        onChimeFix = {
+            if (audibility == ChimeAudibility.NEEDS_PERMISSION && !refused &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            ) {
+                request.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                openChimeSettings(context)
+            }
+        },
         pomodoro = state.pomodoro,
         pomodoroSharedWithWeb = state.pomodoroSharedWithWeb,
         onPomodoroChange = model::changePomodoro,
@@ -84,6 +121,10 @@ fun SettingsContent(
     modifier: Modifier = Modifier,
     reminder: ReminderPreferences = ReminderPreferences(),
     onReminderChange: (ReminderPreferences) -> Unit = {},
+    chime: ChimePreferences = ChimePreferences(),
+    chimeAudibility: ChimeAudibility = ChimeAudibility.AUDIBLE,
+    onChimeChange: (ChimePreferences) -> Unit = {},
+    onChimeFix: () -> Unit = {},
     pomodoro: PomodoroDefaults = PomodoroDefaults.DEFAULT,
     pomodoroSharedWithWeb: Boolean = false,
     onPomodoroChange: (PomodoroDefaults) -> Unit = {},
@@ -108,6 +149,7 @@ fun SettingsContent(
             PomodoroDefaultsSection(pomodoro, pomodoroSharedWithWeb, onPomodoroChange)
             Spacer(Modifier.height(TokklTheme.spacing.betweenGroups))
             ReminderSection(reminder, onReminderChange)
+            ChimeSection(chime, chimeAudibility, onChimeChange, onChimeFix)
             Spacer(Modifier.height(TokklTheme.spacing.betweenGroups))
             AccountSection(signOut, onSignOut)
             Spacer(Modifier.height(TokklTheme.spacing.betweenGroups))
@@ -218,6 +260,15 @@ private fun ColumnScope.AboutSection(onOpenLicences: () -> Unit) {
             .clickable(role = Role.Button, onClick = onOpenLicences),
     ) {
         Text(text = stringResource(R.string.licences), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/** Falls back to the app's notification page where a system has no page for one channel. */
+private fun openChimeSettings(context: Context) {
+    try {
+        context.startActivity(chimeChannelSettingsIntent(context))
+    } catch (_: ActivityNotFoundException) {
+        context.startActivity(appNotificationSettingsIntent(context))
     }
 }
 

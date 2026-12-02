@@ -30,6 +30,7 @@ import com.github.e0ipso.tokkl.platform.DefaultNetwork
 import com.github.e0ipso.tokkl.pomodoro.PomodoroAlarmRearm
 import com.github.e0ipso.tokkl.pomodoro.PomodoroPhaseAlarm
 import com.github.e0ipso.tokkl.pomodoro.PomodoroSessionNotificationSync
+import com.github.e0ipso.tokkl.preferences.ChimeSetting
 import com.github.e0ipso.tokkl.preferences.PomodoroDefaultsSetting
 import com.github.e0ipso.tokkl.preferences.ReminderSetting
 import com.github.e0ipso.tokkl.reminder.ReminderSync
@@ -91,6 +92,7 @@ val TokklApplication.capabilities: CapabilitiesSource get() = component()
 val TokklApplication.timerView: TimerViewSetting get() = component()
 val TokklApplication.pomodoroDefaults: PomodoroDefaultsSetting get() = component()
 val TokklApplication.reminderSettings: ReminderSetting get() = component()
+val TokklApplication.chimeSettings: ChimeSetting get() = component()
 val TokklApplication.reminder: ReminderSync get() = component()
 val TokklApplication.runningCheck: RunningCheck get() = component()
 val TokklApplication.backgroundSendRuns: BackgroundSendRuns get() = component()
