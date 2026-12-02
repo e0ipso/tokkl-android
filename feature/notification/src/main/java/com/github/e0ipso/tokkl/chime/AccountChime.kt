@@ -28,25 +28,27 @@ internal class AccountChime(
 
     override suspend fun input(): ChimeInput {
         val preferences = setting.current()
-        val controls = if (session.isSignedIn()) timerState.currentControls() else TimerControls.Idle
+        val signedIn = session.isSignedIn()
+        val controls = if (signedIn) timerState.currentControls() else TimerControls.Idle
         val pomodoroHeld = timerState.heldNow()?.pomodoro != null && timerApi()
-        return chimeInput(controls, pomodoroHeld, clock.instant(), preferences)
+        return chimeInput(controls, pomodoroHeld, clock.instant(), preferences, signedIn)
     }
 }
 
 /**
- * The chime input for the timer [controls] at the phone's [now]. The timer qualifies only while
- * the controls show a running entry outside a Pomodoro session, which [pomodoroHeld] tells, and
- * then counts the seconds the controls' clock shows.
+ * The chime input for the timer [controls] at the phone's [now], [signedIn] or not. The timer
+ * qualifies only while the controls show a running entry outside a Pomodoro session, which
+ * [pomodoroHeld] tells, and then counts the seconds the controls' clock shows.
  */
 internal fun chimeInput(
     controls: TimerControls,
     pomodoroHeld: Boolean,
     now: Instant,
     preferences: ChimePreferences,
+    signedIn: Boolean,
 ): ChimeInput {
     val running = (controls as? TimerControls.Running)?.entry?.takeIf { it.stop == null }
     val clock = chimeClock(controls, pomodoroHeld, now)
     val qualifies = clock.qualifies && running != null
-    return ChimeInput(running, qualifies, if (qualifies) clock.seconds else 0, now, preferences)
+    return ChimeInput(running, qualifies, if (qualifies) clock.seconds else 0, now, preferences, signedIn)
 }

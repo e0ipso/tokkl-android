@@ -23,16 +23,16 @@ import java.io.IOException
  * revoke exact alarms; without them it sets [AlarmManager.setAndAllowWhileIdle], which Android
  * may deliver late. A late alarm still plays one chime, as [ChimeSync] says.
  *
- * One [PendingIntent] holds the alarm, so a new [schedule] replaces the old one. While an alarm
- * is set, [ChimeRearmReceiver] is enabled, so a reboot or a clock change sets it again. [cancel]
- * disables it, so a reboot without a running timer does not start the app.
+ * One [PendingIntent] holds the alarm, so a new [schedule] replaces the old one.
+ * [keepAcrossRestarts] enables [ChimeRearmReceiver], so a reboot or a clock change sets the alarm
+ * again. The manifest leaves it disabled, so a reboot while signed out or with the chime off does
+ * not start the app.
  */
 class ChimeAlarm(context: Context) : ChimeAlarms {
     private val context = context.applicationContext
     private val manager = this.context.getSystemService(AlarmManager::class.java)
 
     override fun schedule(atMillis: Long) {
-        rearm(enabled = true)
         val operation = operation()
         if (manager.canScheduleExactAlarms()) {
             try {
@@ -47,18 +47,10 @@ class ChimeAlarm(context: Context) : ChimeAlarms {
 
     override fun cancel() {
         manager.cancel(operation())
-        rearm(enabled = false)
     }
 
-    private fun operation(): PendingIntent = PendingIntent.getBroadcast(
-        context,
-        REQUEST,
-        Intent(context, ChimeAlarmReceiver::class.java).setAction(ChimeAlarmReceiver.ACTION_FIRE),
-        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-    )
-
-    /** Changes the rearm receiver's state only when it differs, so each chime writes nothing. */
-    private fun rearm(enabled: Boolean) {
+    /** Changes the receiver's state only when it differs, because each change resets the widgets. */
+    override fun keepAcrossRestarts(enabled: Boolean) {
         val component = ComponentName(context, ChimeRearmReceiver::class.java)
         val state = if (enabled) {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED
@@ -69,6 +61,13 @@ class ChimeAlarm(context: Context) : ChimeAlarms {
         if (packages.getComponentEnabledSetting(component) == state) return
         packages.setComponentEnabledSetting(component, state, PackageManager.DONT_KILL_APP)
     }
+
+    private fun operation(): PendingIntent = PendingIntent.getBroadcast(
+        context,
+        REQUEST,
+        Intent(context, ChimeAlarmReceiver::class.java).setAction(ChimeAlarmReceiver.ACTION_FIRE),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
 
     private companion object {
         const val REQUEST = 1
@@ -109,8 +108,8 @@ class ChimeAlarmReceiver :
  * Sets the chime alarm again after boot, an app update, a clock or timezone change, or a grant
  * of the exact-alarm permission, through [ChimeSync.reconcile], which never plays a chime.
  *
- * Declared disabled. [ChimeAlarm] enables it while an alarm is set. The system sends these
- * protected broadcasts, so the receiver is exported.
+ * Declared disabled. [ChimeAlarm] enables it while the phone is signed in with the chime on. The
+ * system sends these protected broadcasts, so the receiver is exported.
  */
 class ChimeRearmReceiver :
     BroadcastReceiver(),

@@ -24,8 +24,8 @@
             android:exported="false" />
         <!--
             Sets the chime alarm again after boot, an update, a clock or timezone change, and
-            when the exact-alarm permission is granted. Disabled until a chime alarm is set, so a
-            reboot without a running timer does not start the app. The system sends these
+            when the exact-alarm permission is granted. Enabled only while the phone is signed in
+            with the chime on, so a reboot otherwise does not start the app. The system sends these
             protected broadcasts, so the receiver is exported.
         -->
         <receiver

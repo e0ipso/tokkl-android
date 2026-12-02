@@ -19,6 +19,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -139,8 +140,38 @@ class ChimeSyncTest {
         }
         cancels("sign-out") {
             sync.forgetAccount()
+            signedIn = false
             show(TimerControls.Idle)
         }
+    }
+
+    /** Each change to the restart receiver makes Android reset the app's widgets, so a timer never changes it. */
+    @Test fun onlyTheSettingAndTheAccountKeepTheAlarmAcrossRestarts() = runTest {
+        val phone = Phone(this)
+        phone.startProcess().reconcile()
+        assertTrue("signed in with the chime on", phone.keptAcrossRestarts)
+        phone.at(300)
+        for (shown in listOf(paused(300), TimerControls.Idle, runningControls(phone.timer))) {
+            phone.show(shown)
+            phone.sync.reconcile()
+        }
+        phone.at(900)
+        assertEquals(listOf(900L), phone.chimes)
+        assertEquals("pause, stop, start and a chime change nothing", 1, phone.restartChanges)
+
+        phone.preferences = ChimePreferences(enabled = false)
+        phone.sync.reconcile()
+        assertFalse("the chime is off", phone.keptAcrossRestarts)
+        phone.preferences = ChimePreferences()
+        phone.sync.reconcile()
+        assertTrue(phone.keptAcrossRestarts)
+
+        phone.sync.forgetAccount()
+        phone.signedIn = false
+        phone.show(TimerControls.Idle)
+        phone.sync.reconcile()
+        assertFalse("signed out", phone.keptAcrossRestarts)
+        assertEquals(4, phone.restartChanges)
     }
 
     @Test fun aNewTimerOrAResumedChainDoesNotChimeAtOnce() = runTest {
@@ -228,6 +259,7 @@ class ChimeSyncTest {
         private var controls: TimerControls = runningControls(timer)
         var pomodoro = false
         var preferences = ChimePreferences()
+        var signedIn = true
         val mappings = mutableMapOf<EntryId, EntryId>()
 
         var stored: ChimeTimer? = null
@@ -236,6 +268,10 @@ class ChimeSyncTest {
 
         /** When the alarm goes off on the phone's clock, or null while none is set. */
         var alarmAt: Long? = null
+
+        /** Whether the alarm is set again after a reboot, and how often that changed. */
+        var keptAcrossRestarts = false
+        var restartChanges = 0
 
         /** The process dies as the next chime plays, after its sound has started. */
         var killedAsTheChimePlays = false
@@ -254,7 +290,7 @@ class ChimeSyncTest {
         /** A process start: a new [ChimeSync] over the same store and alarm. */
         fun startProcess(): ChimeSync = ChimeSync(
             account = object : ChimeAccount {
-                override suspend fun input() = chimeInput(controls, pomodoro, now, preferences)
+                override suspend fun input() = chimeInput(controls, pomodoro, now, preferences, signedIn)
             },
             currentId = { mappings[it] ?: it },
             timers = valueStore(load = { stored }, save = { stored = it }),
@@ -275,6 +311,12 @@ class ChimeSyncTest {
                     alarm?.cancel()
                     alarm = null
                     alarmAt = null
+                }
+
+                override fun keepAcrossRestarts(enabled: Boolean) {
+                    if (enabled == keptAcrossRestarts) return
+                    keptAcrossRestarts = enabled
+                    restartChanges++
                 }
             },
             notice = object : ChimeNotice {

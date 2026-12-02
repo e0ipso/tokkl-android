@@ -29,8 +29,8 @@ data class ChimeTimer(val id: Long, val start: Long, val index: Long, val minute
 
 /**
  * What the chime reads for the signed-in account: the [running] entry, or null while none runs;
- * whether it [qualifies] for chimes; the [seconds] its clock shows at the phone's [now]; and the
- * account's [preferences].
+ * whether it [qualifies] for chimes; the [seconds] its clock shows at the phone's [now]; the
+ * account's [preferences]; and whether the phone is [signedIn].
  */
 data class ChimeInput(
     val running: TimeEntry?,
@@ -38,6 +38,7 @@ data class ChimeInput(
     val seconds: Long,
     val now: Instant,
     val preferences: ChimePreferences,
+    val signedIn: Boolean,
 )
 
 /** The one alarm at the next chime. A new [schedule] replaces the old alarm. */
@@ -47,6 +48,13 @@ interface ChimeAlarms {
     fun schedule(atMillis: Long)
 
     fun cancel()
+
+    /**
+     * Sets the alarm again after a reboot, an app update or a clock change while [enabled]. It
+     * follows the account and the setting, never one timer: each change makes Android reset the
+     * app's home screen widgets.
+     */
+    fun keepAcrossRestarts(enabled: Boolean)
 }
 
 /** The chime's notification, such as [ChimeNotifier] posts. */
@@ -107,11 +115,15 @@ class ChimeSync(
     /** The alarm went off: plays the chime the clock has reached, if it is new, and sets the next alarm. */
     suspend fun fire(): Unit = lock.withLock { update(account.input(), fired = true) }
 
-    suspend fun forget(): Unit = lock.withLock { silence() }
+    suspend fun forget(): Unit = lock.withLock {
+        silence()
+        alarms.keepAcrossRestarts(false)
+    }
 
     private suspend fun update(input: ChimeInput, fired: Boolean) {
         val entry = input.running
         val preferences = input.preferences.clamped()
+        alarms.keepAcrossRestarts(input.signedIn && preferences.enabled)
         if (entry == null || !input.qualifies || !preferences.enabled) return silence()
         val minutes = preferences.minutes
         val reached = chimeIndex(input.seconds, minutes, qualifies = true)
