@@ -11,7 +11,8 @@ tags:
   - emulator
 kk_schema_version: 3
 kk_id: map-oom-kill-ends-agent-session
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:6'
 kk_relates_to:
   - map-t3-daily-restart-stops-agent-sessions
   - practice-choose-plain-aosp-images-and-compatible-renderers
@@ -37,8 +38,7 @@ with `OOMPolicy=continue`, `MemoryMax=6G` and `MemorySwapMax=0`, linked to the c
 scope with `PartOf`. An emulator started by hand lacks this isolation.
 
 For an unexplained session exit, check `journalctl -k` for `Killed process` and
-`journalctl --user` for `oom-kill`. The daily T3 restart is a separate cause. `/tmp` is
-a tmpfs on this host, so remove temporary files owned by completed runs.
+`journalctl --user` for `oom-kill`. The daily T3 restart is a separate cause.
 
 ## Optional memory admission wrapper
 
@@ -84,8 +84,8 @@ systemd-run --user --scope --quiet -p OOMPolicy=continue -- choom -n 1000 -- \
   python3 scripts/memory-capacity.py --required-mb 8192
 ```
 
-Host checks for this tooling are `npm test`, `bash -n` and ShellCheck. The Gradle CI command
-is `./gradlew --no-daemon assembleDebug check --stacktrace`; it includes lint, JVM tests and
+Host checks for this tooling are `bash -n` and ShellCheck. The Gradle CI command
+is `./gradlew assembleDebug check --stacktrace`; it includes lint, JVM tests and
 dependency policy. Capacity rejection does not verify it or the API 31/36 device suites.
 
 <!-- kk:related:start -->
@@ -98,3 +98,9 @@ dependency policy. Capacity rejection does not verify it or the API 31/36 device
 - Related: [practice-clean-up-only-owned-emulator-resources](../../testing/emulator-runtime/practice-clean-up-only-owned-emulator-resources.md)
 - Related: [practice-account-for-emulator-recording-and-screenshot-quirks](../../testing/emulator-runtime/practice-account-for-emulator-recording-and-screenshot-quirks.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:6
+<!-- kk:citations:end -->

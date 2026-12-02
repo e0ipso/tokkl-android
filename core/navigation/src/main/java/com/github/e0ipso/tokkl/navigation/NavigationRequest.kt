@@ -101,7 +101,7 @@ enum class PageTap(val extra: String) {
 
     POMODORO_WIDGET("open_pomodoro_widget"),
 
-    /** A long-running timer reminder's tap, which opens Timer. */
+    /** The tap of a long-running timer reminder or of a running timer chime, which opens Timer. */
     REMINDER("com.github.e0ipso.tokkl.OPEN_TIMER_REMINDER"),
     ;
 

@@ -1,11 +1,11 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:1378b7a41d1c62b489a6efe6a52f7bbb3401bac27a54485ccc12589853c9ab94'
-node_count: 123
+nodes_hash: 'sha256:741803ecdf1c82798c366ac127baa2c1bc5393b118c87da306bcf778314f1e03'
+node_count: 132
 ---
 # kenkeep Graph
 
-Total nodes: 123
+Total nodes: 132
 
 ## map-account-cache-storage-and-history-window
 
@@ -13,7 +13,8 @@ Total nodes: 123
 - **title:** Account cache storage and history window
 - **path:** data-and-offline/account-cache/map-account-cache-storage-and-history-window.md
 - **tags:** offline, cache, room
-- **relates_to:** map-account-settings-source-and-account-time, practice-never-wait-for-server-on-start-stop, map-sign-out-ordering-and-account-cleanup, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, map-account-refresh-steps-and-preference-readers
+- **relates_to:** map-account-settings-loading-and-refresh, map-account-time-fields-and-validation, practice-never-wait-for-server-on-start-stop, map-sign-out-ordering-and-account-cleanup, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, map-account-refresh-steps-and-preference-readers
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:7
 
 ## map-account-refresh-steps-and-preference-readers
 
@@ -21,7 +22,8 @@ Total nodes: 123
 - **title:** Account refresh steps and preference readers
 - **path:** data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md
 - **tags:** api, cache, settings
-- **relates_to:** map-account-settings-source-and-account-time, map-timer-state-holder-and-sync-service, map-account-cache-storage-and-history-window, map-capability-probes-and-persisted-feature-flags
+- **relates_to:** map-account-settings-loading-and-refresh, map-account-time-fields-and-validation, map-timer-event-stream-and-service-lifetime, map-account-timer-state-lifetime, map-account-cache-storage-and-history-window, map-capability-probes-and-persisted-feature-flags
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:8
 
 ## map-account-settings-loading-and-refresh
 
@@ -29,7 +31,8 @@ Total nodes: 123
 - **title:** Account settings loading and refresh
 - **path:** data-and-offline/account-settings-and-time/map-account-settings-loading-and-refresh.md
 - **tags:** settings, api, offline, cache
-- **relates_to:** map-sign-in-request-and-credential-admission, map-session-stores-and-pre-frame-preferences, map-sign-out-ordering-and-account-cleanup, map-saveable-navigation-stack-and-session-guard, map-trash-capability-and-server-operations, map-connection-trust-store-pinning-and-prompts, practice-refresh-on-events-no-polling, map-account-cache-and-capabilities, map-account-time-fields-and-validation
+- **relates_to:** map-sign-in-request-and-credential-admission, map-session-stores-and-pre-frame-preferences, map-sign-out-ordering-and-account-cleanup, map-navigation-stores-and-restored-session-guard, map-trash-capability-and-server-operations, map-connection-trust-store-pinning-and-prompts, practice-refresh-on-events-no-polling, map-account-cache-storage-and-history-window, map-account-refresh-steps-and-preference-readers, map-account-time-fields-and-validation
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:9
 
 ## map-account-time-fields-and-validation
 
@@ -37,7 +40,8 @@ Total nodes: 123
 - **title:** Account time fields and validation
 - **path:** data-and-offline/account-settings-and-time/map-account-time-fields-and-validation.md
 - **tags:** time, settings, android
-- **relates_to:** practice-match-web-app-behavior-account-timezone, map-signed-in-navigation-chrome-and-adaptive-windows, map-saveable-navigation-stack-and-session-guard, map-account-settings-loading-and-refresh
+- **relates_to:** practice-match-web-app-behavior-account-timezone, map-account-settings-loading-and-refresh
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:10, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:4
 
 ## map-account-timer-state-lifetime
 
@@ -45,7 +49,8 @@ Total nodes: 123
 - **title:** Account timer state lifetime
 - **path:** data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md
 - **tags:** pomodoro, sync, offline
-- **relates_to:** map-account-cache-and-capabilities, map-timer-state-acceptance-and-persistence, map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime
+- **relates_to:** map-account-cache-storage-and-history-window, map-capability-probes-and-persisted-feature-flags, map-timer-state-acceptance-and-persistence, map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:11
 
 ## map-android-sdk-kotlin-room-and-gradle-wrapper-settings
 
@@ -54,6 +59,7 @@ Total nodes: 123
 - **path:** build-and-tooling/android-build/gradle-and-modules/map-android-sdk-kotlin-room-and-gradle-wrapper-settings.md
 - **tags:** android, build, gradle
 - **relates_to:** map-jdk-android-sdk-and-agent-shells, practice-choose-plain-aosp-images-and-compatible-renderers, practice-let-the-runner-own-emulator-boot-and-settings, practice-account-for-emulator-recording-and-screenshot-quirks
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:0
 
 ## map-api-execution-retries-and-errors
 
@@ -61,7 +67,8 @@ Total nodes: 123
 - **title:** API execution retries and errors
 - **path:** api-and-security/api-client/map-api-execution-retries-and-errors.md
 - **tags:** api, network, coroutines
-- **relates_to:** map-timer-state-holder-and-sync-service, map-typed-api-resources-and-request-contracts
+- **relates_to:** map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime, map-typed-api-resources-and-request-contracts
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:26
 
 ## map-api-test-fixtures
 
@@ -85,7 +92,8 @@ Total nodes: 123
 - **title:** App composition and lifecycle hooks
 - **path:** build-and-tooling/android-build/gradle-and-modules/map-app-composition-and-lifecycle-hooks.md
 - **tags:** architecture, android, build
-- **relates_to:** map-planned-android-stack, map-core-and-feature-module-boundaries
+- **relates_to:** map-planned-android-stack, map-core-module-layers-and-exposed-dependencies, map-feature-modules-their-koin-modules-and-top-level-pages
+- **derived_from:** 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:1
 
 ## map-app-id-license-android-versions
 
@@ -111,7 +119,8 @@ Total nodes: 123
 - **title:** Build conventions resources and Android API compatibility
 - **path:** build-and-tooling/android-build/gradle-and-modules/map-build-conventions-resources-and-android-api-compatibility.md
 - **tags:** android, build, gradle
-- **relates_to:** map-core-and-feature-module-boundaries, map-android-sdk-kotlin-room-and-gradle-wrapper-settings
+- **relates_to:** map-core-module-layers-and-exposed-dependencies, map-android-sdk-kotlin-room-and-gradle-wrapper-settings, map-gradle-memory-caches-and-checkout-local-lint
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:1, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:2
 
 ## map-cached-entity-picker-and-offline-creation
 
@@ -119,8 +128,8 @@ Total nodes: 123
 - **title:** Cached entity picker and offline creation
 - **path:** data-and-offline/change-queue/map-cached-entity-picker-and-offline-creation.md
 - **tags:** offline, cache, ui
-- **relates_to:** map-shared-timer-and-entry-fields, map-account-cache-and-capabilities
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1
+- **relates_to:** map-shared-timer-and-entry-fields, map-account-cache-storage-and-history-window
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:12
 
 ## map-cached-history-days-and-grouping
 
@@ -128,8 +137,8 @@ Total nodes: 123
 - **title:** Cached history days and grouping
 - **path:** screens/timer-history-calendar/map-cached-history-days-and-grouping.md
 - **tags:** ui, timer, cache, time
-- **relates_to:** map-account-cache-and-capabilities, map-account-settings-source-and-account-time, practice-match-web-app-behavior-account-timezone, map-shared-timer-and-entry-fields
-- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+- **relates_to:** map-account-cache-storage-and-history-window, map-account-time-fields-and-validation, practice-match-web-app-behavior-account-timezone, map-shared-timer-and-entry-fields
+- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:49
 
 ## map-capability-probes-and-persisted-feature-flags
 
@@ -137,7 +146,8 @@ Total nodes: 123
 - **title:** Capability probes and persisted feature flags
 - **path:** data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md
 - **tags:** api, compatibility, offline
-- **relates_to:** practice-check-capabilities-not-server-version, map-timer-state-holder-and-sync-service, map-trash-capability-and-server-operations, map-account-refresh-steps-and-preference-readers
+- **relates_to:** practice-check-capabilities-not-server-version, map-timer-state-acceptance-and-persistence, map-timer-event-stream-and-service-lifetime, map-trash-capability-and-server-operations, map-account-refresh-steps-and-preference-readers
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:13
 
 ## map-catalog-form-restoration-and-project-tasks
 
@@ -145,7 +155,8 @@ Total nodes: 123
 - **title:** Catalog form restoration and project tasks
 - **path:** screens/catalog-pages/map-catalog-form-restoration-and-project-tasks.md
 - **tags:** ui, catalog, navigation
-- **relates_to:** map-catalog-page-loading-and-lifecycle, map-catalog-repositories-and-server-mutations, map-cached-entity-picker-and-offline-creation
+- **relates_to:** map-catalog-page-loading-and-lifecycle, map-catalog-server-repositories-and-the-refresh-after-a-change, map-cached-entity-picker-and-offline-creation
+- **derived_from:** 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:6
 
 ## map-catalog-page-loading-and-lifecycle
 
@@ -153,15 +164,26 @@ Total nodes: 123
 - **title:** Catalog page loading and lifecycle
 - **path:** screens/catalog-pages/map-catalog-page-loading-and-lifecycle.md
 - **tags:** ui, catalog, lifecycle
-- **relates_to:** map-account-cache-and-capabilities, map-catalog-form-restoration-and-project-tasks, map-catalog-repositories-and-server-mutations
+- **relates_to:** map-account-cache-storage-and-history-window, map-catalog-form-restoration-and-project-tasks, map-catalog-server-repositories-and-the-refresh-after-a-change, map-serverproblem-wording-catalogpage-and-confirmdialog
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:36, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:7
 
-## map-catalog-repositories-and-server-mutations
+## map-catalog-server-repositories-and-the-refresh-after-a-change
 
 - **kind:** map
-- **title:** Catalog repositories and server mutations
-- **path:** screens/catalog-pages/map-catalog-repositories-and-server-mutations.md
-- **tags:** api, catalog, offline
-- **relates_to:** map-api-client-shared-okhttp-serverurl-and-errors, map-account-cache-and-capabilities, map-offline-entry-mutations-and-local-id-mapping, map-ordered-entry-sending-and-refusals, map-background-queue-work-and-empty-queue-cancellation, map-remote-running-conflicts-and-lost-create-responses, map-queued-delete-and-short-stop-undo, map-room-queue-migration-continuity, map-cached-entity-picker-and-offline-creation, map-catalog-page-loading-and-lifecycle, map-catalog-form-restoration-and-project-tasks
+- **title:** Catalog server repositories and the refresh after a change
+- **path:** screens/catalog-pages/server-mutations/map-catalog-server-repositories-and-the-refresh-after-a-change.md
+- **tags:** api, cache, catalog
+- **relates_to:** map-api-execution-retries-and-errors, map-typed-api-resources-and-request-contracts, map-api-test-fixtures, map-account-cache-storage-and-history-window, map-account-refresh-steps-and-preference-readers, map-catalog-page-loading-and-lifecycle, map-catalog-form-restoration-and-project-tasks, map-cached-entity-picker-and-offline-creation
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:37
+
+## map-compose-layout-gotchas-keyboard-full-width-dialogs-sheets-and-labels
+
+- **kind:** map
+- **title:** Compose layout gotchas: keyboard, full-width dialogs, sheets and labels
+- **path:** design/ui-components/map-compose-layout-gotchas-keyboard-full-width-dialogs-sheets-and-labels.md
+- **tags:** ui, android, accessibility, compose
+- **relates_to:** map-sign-in-request-and-credential-admission, map-session-stores-and-pre-frame-preferences, map-top-level-pages-the-bottom-bar-and-back-behaviour
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:35, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:13
 
 ## map-connection-trust-store-pinning-and-prompts
 
@@ -169,23 +191,26 @@ Total nodes: 123
 - **title:** Connection trust: ServerTrustStore, PinningTrustManager and the trust prompts
 - **path:** api-and-security/map-connection-trust-store-pinning-and-prompts.md
 - **tags:** security, network, ui, dialogs
-- **relates_to:** practice-pin-self-signed-certs-warn-on-http, map-api-client-shared-okhttp-serverurl-and-errors, map-sign-in-request-and-credential-admission, map-session-stores-and-pre-frame-preferences, map-sign-out-ordering-and-account-cleanup, map-saveable-navigation-stack-and-session-guard, map-signed-in-navigation-chrome-and-adaptive-windows, map-trash-capability-and-server-operations, map-account-settings-source-and-account-time
+- **relates_to:** practice-pin-self-signed-certs-warn-on-http, map-shared-http-client-and-configured-server-security, map-api-execution-retries-and-errors, map-sign-in-request-and-credential-admission, map-session-stores-and-pre-frame-preferences, map-sign-out-ordering-and-account-cleanup, map-navigation-stores-and-restored-session-guard, map-navigation-host-feature-contracts-badges-frame-contributions-and-timerframe, map-trash-capability-and-server-operations, map-account-settings-loading-and-refresh
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:29, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:0
 
-## map-core-and-feature-module-boundaries
+## map-core-model-types-and-entry-timing
 
 - **kind:** map
-- **title:** Core and feature module boundaries
-- **path:** build-and-tooling/android-build/gradle-and-modules/map-core-and-feature-module-boundaries.md
+- **title:** core:model types and entry timing
+- **path:** data-and-offline/core-model/map-core-model-types-and-entry-timing.md
+- **tags:** cache, ui, api, time
+- **relates_to:** map-account-cache-storage-and-history-window, map-offline-entry-mutations-and-local-id-mapping, map-core-module-layers-and-exposed-dependencies
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:14, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:12
+
+## map-core-module-layers-and-exposed-dependencies
+
+- **kind:** map
+- **title:** Core module layers and exposed dependencies
+- **path:** build-and-tooling/android-build/gradle-and-modules/module-boundaries/map-core-module-layers-and-exposed-dependencies.md
 - **tags:** architecture, android, gradle
-- **relates_to:** map-planned-android-stack, map-app-composition-and-lifecycle-hooks, map-build-conventions-resources-and-android-api-compatibility
-
-## map-core-model-and-typed-ids
-
-- **kind:** map
-- **title:** core:model: what the screens read, with typed ids
-- **path:** data-and-offline/map-core-model-and-typed-ids.md
-- **tags:** cache, room, ui, api
-- **relates_to:** map-account-cache-and-capabilities, map-offline-entry-mutations-and-local-id-mapping, map-catalog-pages-projects-clients-tags, map-saveable-navigation-stack-and-session-guard, map-gradle-build-sdk-levels-kotlin-and-memory
+- **relates_to:** map-planned-android-stack, map-build-conventions-resources-and-android-api-compatibility
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:2
 
 ## map-design-foundation-spacing-shapes-type-brand
 
@@ -194,6 +219,7 @@ Total nodes: 123
 - **path:** design/map-design-foundation-spacing-shapes-type-brand.md
 - **tags:** ui, theme, accessibility, android
 - **relates_to:** map-tokkl-colour-tokens-and-font, practice-tokkl-palette-wcag-english-strings
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:33
 
 ## map-entry-form-and-account-time-validation
 
@@ -210,6 +236,7 @@ Total nodes: 123
 - **path:** screens/session-and-navigation/navigation-state/map-external-navigation-requests-and-intent-consumption.md
 - **tags:** android, navigation, ui
 - **relates_to:** map-navigation-route-serialization-and-feature-registration, map-navigation-stores-and-restored-session-guard
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:46
 
 ## map-favorite-launcher-shortcuts-cache-publication-and-tap-handling
 
@@ -226,8 +253,17 @@ Total nodes: 123
 - **title:** F-Droid metadata layout and release artifacts
 - **path:** release/map-fdroid-metadata-release-artifacts.md
 - **tags:** fdroid, release
-- **relates_to:** map-release-signing-key-actions-secrets-and-signature-checks, practice-reproducible-builds-project-key, map-app-id-license-android-versions, map-oom-kill-ends-agent-session
-- **derived_from:** docs/PRD.md, fdroid/README.md
+- **relates_to:** map-release-signing-key-actions-secrets-and-signature-checks, practice-compare-clean-unsigned-release-builds, practice-sign-releases-and-verify-optimized-apks, map-app-id-license-android-versions, map-oom-kill-ends-agent-session
+- **derived_from:** docs/PRD.md, fdroid/README.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:31
+
+## map-feature-modules-their-koin-modules-and-top-level-pages
+
+- **kind:** map
+- **title:** Feature modules, their Koin modules and top-level pages
+- **path:** build-and-tooling/android-build/gradle-and-modules/module-boundaries/map-feature-modules-their-koin-modules-and-top-level-pages.md
+- **tags:** architecture, android, gradle, navigation
+- **relates_to:** map-app-composition-and-lifecycle-hooks, map-planned-android-stack
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:2
 
 ## map-gradle-memory-caches-and-checkout-local-lint
 
@@ -251,8 +287,8 @@ Total nodes: 123
 - **title:** Home screen widget: cache state and a native ticking clock
 - **path:** screens/map-home-screen-widget-cache-state-and-a-native-ticking-clock.md
 - **tags:** android, widget, offline, battery
-- **relates_to:** map-timer-state-holder-and-sync-service, practice-never-wait-for-server-on-start-stop, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, practice-refresh-on-events-no-polling, map-pomodoro-home-screen-widget
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:2
+- **relates_to:** map-account-timer-state-lifetime, map-online-timer-actions-and-native-control-failures, practice-never-wait-for-server-on-start-stop, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, practice-refresh-on-events-no-polling, map-pomodoro-home-screen-widget
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:2, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:38
 
 ## map-jdk-android-sdk-and-agent-shells
 
@@ -260,6 +296,16 @@ Total nodes: 123
 - **title:** JDK and Android SDK on this machine, and how agent shells reach them
 - **path:** build-and-tooling/host-runtime/map-jdk-android-sdk-and-agent-shells.md
 - **tags:** android, tooling, agents, build
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:5
+
+## map-navigation-host-feature-contracts-badges-frame-contributions-and-timerframe
+
+- **kind:** map
+- **title:** Navigation host feature contracts: badges, frame contributions and TimerFrame
+- **path:** screens/session-and-navigation/signed-in-frame/map-navigation-host-feature-contracts-badges-frame-contributions-and-timerframe.md
+- **tags:** navigation, architecture, android
+- **relates_to:** map-navigation-route-serialization-and-feature-registration, map-feature-modules-their-koin-modules-and-top-level-pages
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:44, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:15
 
 ## map-navigation-route-serialization-and-feature-registration
 
@@ -268,6 +314,7 @@ Total nodes: 123
 - **path:** screens/session-and-navigation/navigation-state/map-navigation-route-serialization-and-feature-registration.md
 - **tags:** android, ui, navigation
 - **relates_to:** map-navigation-stores-and-restored-session-guard, map-external-navigation-requests-and-intent-consumption
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:47
 
 ## map-navigation-stores-and-restored-session-guard
 
@@ -292,8 +339,8 @@ Total nodes: 123
 - **title:** Offline entry mutations and local ID mapping
 - **path:** data-and-offline/change-queue/map-offline-entry-mutations-and-local-id-mapping.md
 - **tags:** offline, cache, room, queue
-- **relates_to:** practice-never-wait-for-server-on-start-stop, map-account-cache-and-capabilities, map-timer-controls-and-cached-start-suggestions
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1
+- **relates_to:** practice-never-wait-for-server-on-start-stop, map-account-cache-storage-and-history-window, map-timer-controls-and-cached-start-suggestions
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:15
 
 ## map-online-timer-actions-and-native-control-failures
 
@@ -301,7 +348,8 @@ Total nodes: 123
 - **title:** Online timer actions and native control failures
 - **path:** data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md
 - **tags:** pomodoro, network, android, offline
-- **relates_to:** practice-never-wait-for-server-on-start-stop, map-api-client-shared-okhttp-serverurl-and-errors, map-tokkl-toggl-api, map-pomodoro-phase-alarms-and-rearming, map-timer-state-acceptance-and-persistence, map-account-timer-state-lifetime
+- **relates_to:** practice-never-wait-for-server-on-start-stop, map-api-execution-retries-and-errors, map-typed-api-resources-and-request-contracts, map-tokkl-toggl-api, map-pomodoro-phase-alarms-and-rearming, map-timer-state-acceptance-and-persistence, map-account-timer-state-lifetime
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:16
 
 ## map-oom-kill-ends-agent-session
 
@@ -310,6 +358,7 @@ Total nodes: 123
 - **path:** build-and-tooling/host-runtime/map-oom-kill-ends-agent-session.md
 - **tags:** agents, machine, memory, emulator
 - **relates_to:** map-t3-daily-restart-stops-agent-sessions, practice-choose-plain-aosp-images-and-compatible-renderers, practice-respect-emulator-slots-and-resource-ownership, practice-let-the-runner-own-emulator-boot-and-settings, practice-clean-up-only-owned-emulator-resources, practice-account-for-emulator-recording-and-screenshot-quirks
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:6
 
 ## map-ordered-entry-sending-and-refusals
 
@@ -317,8 +366,8 @@ Total nodes: 123
 - **title:** Ordered entry sending and refusals
 - **path:** data-and-offline/change-queue/map-ordered-entry-sending-and-refusals.md
 - **tags:** offline, api, queue
-- **relates_to:** map-tokkl-toggl-api, map-api-client-shared-okhttp-serverurl-and-errors, practice-refresh-on-events-no-polling
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1
+- **relates_to:** map-tokkl-toggl-api, map-api-execution-retries-and-errors, map-typed-api-resources-and-request-contracts, practice-refresh-on-events-no-polling
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:17
 
 ## map-planned-android-stack
 
@@ -326,7 +375,7 @@ Total nodes: 123
 - **title:** Android stack: shipped UI, cache and native timer surfaces
 - **path:** build-and-tooling/android-build/map-planned-android-stack.md
 - **tags:** architecture, android, offline
-- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:map:0
+- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:map:0, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:4
 
 ## map-pomodoro-defaults-four-preferences-with-offline-persistence
 
@@ -334,8 +383,8 @@ Total nodes: 123
 - **title:** Pomodoro defaults: four preferences with offline persistence
 - **path:** data-and-offline/map-pomodoro-defaults-four-preferences-with-offline-persistence.md
 - **tags:** settings, offline, api, pomodoro
-- **relates_to:** map-account-settings-source-and-account-time, practice-check-capabilities-not-server-version
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:6
+- **relates_to:** map-account-settings-loading-and-refresh, practice-check-capabilities-not-server-version
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:6, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:18
 
 ## map-pomodoro-home-screen-widget
 
@@ -343,7 +392,8 @@ Total nodes: 123
 - **title:** Pomodoro home screen widget
 - **path:** screens/map-pomodoro-home-screen-widget.md
 - **tags:** android, widget, pomodoro, battery
-- **relates_to:** map-home-screen-widget-cache-state-and-a-native-ticking-clock, map-timer-state-holder-and-sync-service, map-pomodoro-phase-alarms-and-rearming
+- **relates_to:** map-home-screen-widget-cache-state-and-a-native-ticking-clock, map-account-timer-state-lifetime, map-online-timer-actions-and-native-control-failures, map-timer-state-acceptance-and-persistence, map-pomodoro-phase-alarms-and-rearming
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:39
 
 ## map-pomodoro-phase-alarms-and-rearming
 
@@ -351,8 +401,8 @@ Total nodes: 123
 - **title:** Pomodoro phase alarms and rearming
 - **path:** data-and-offline/map-pomodoro-phase-alarms-and-rearming.md
 - **tags:** pomodoro, alarms, sync
-- **relates_to:** map-timer-state-holder-and-sync-service
-- **derived_from:** 9d79d56b-af9b-4d8b-8914-97ca84e70b1e:map:0
+- **relates_to:** map-account-timer-state-lifetime, map-timer-state-acceptance-and-persistence
+- **derived_from:** 9d79d56b-af9b-4d8b-8914-97ca84e70b1e:map:0, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:19
 
 ## map-queued-delete-and-short-stop-undo
 
@@ -369,8 +419,8 @@ Total nodes: 123
 - **title:** Quick Settings tile: default listening and cached actions
 - **path:** screens/map-quick-settings-tile-default-listening-and-cached-actions.md
 - **tags:** android, tile, offline
-- **relates_to:** map-timer-state-holder-and-sync-service, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, practice-never-wait-for-server-on-start-stop
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:3
+- **relates_to:** map-account-timer-state-lifetime, map-online-timer-actions-and-native-control-failures, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, practice-never-wait-for-server-on-start-stop
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:3, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:40
 
 ## map-release-signing-key-actions-secrets-and-signature-checks
 
@@ -378,7 +428,8 @@ Total nodes: 123
 - **title:** Release signing key, Actions secrets and signature checks
 - **path:** release/map-release-signing-key-actions-secrets-and-signature-checks.md
 - **tags:** release, fdroid, security, ci
-- **relates_to:** practice-reproducible-builds-project-key, practice-own-version-from-v0-1-0-tag, map-fdroid-metadata-release-artifacts
+- **relates_to:** practice-sign-releases-and-verify-optimized-apks, practice-own-version-from-v0-1-0-tag, map-fdroid-metadata-release-artifacts
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:32
 
 ## map-remote-running-conflicts-and-lost-create-responses
 
@@ -386,8 +437,8 @@ Total nodes: 123
 - **title:** Remote running conflicts and lost create responses
 - **path:** data-and-offline/change-queue/map-remote-running-conflicts-and-lost-create-responses.md
 - **tags:** offline, api, queue
-- **relates_to:** map-tokkl-toggl-api, map-api-client-shared-okhttp-serverurl-and-errors, practice-test-against-a-real-tokkl-server
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1
+- **relates_to:** map-tokkl-toggl-api, map-api-execution-retries-and-errors, practice-test-against-a-real-tokkl-server
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:20
 
 ## map-report-apis-rounding-and-pagination
 
@@ -419,8 +470,26 @@ Total nodes: 123
 - **title:** Room queue migration continuity
 - **path:** data-and-offline/change-queue/map-room-queue-migration-continuity.md
 - **tags:** offline, room, queue
-- **relates_to:** map-offline-entry-mutations-and-local-id-mapping, map-account-cache-and-capabilities
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1
+- **relates_to:** map-offline-entry-mutations-and-local-id-mapping, map-account-cache-storage-and-history-window
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:21
+
+## map-running-timer-chime-alarm-chain
+
+- **kind:** map
+- **title:** Running timer chime alarm chain
+- **path:** data-and-offline/map-running-timer-chime-alarm-chain.md
+- **tags:** chime, alarms, notification, timer
+- **relates_to:** map-running-timer-notification-follows-the-cache, map-pomodoro-phase-alarms-and-rearming, map-sign-out-ordering-and-account-cleanup, map-feature-modules-their-koin-modules-and-top-level-pages
+- **derived_from:** ae9cbe0a-abb9-4482-a27b-3b009e5dbec7:map:0, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:5
+
+## map-running-timer-chime-preferences-and-settings-note
+
+- **kind:** map
+- **title:** Running timer chime preferences and Settings note
+- **path:** data-and-offline/map-running-timer-chime-preferences-and-settings-note.md
+- **tags:** chime, preferences, settings, notification
+- **relates_to:** map-pomodoro-defaults-four-preferences-with-offline-persistence, map-account-refresh-steps-and-preference-readers, map-session-stores-and-pre-frame-preferences, map-tokkl-toggl-api
+- **derived_from:** ae9cbe0a-abb9-4482-a27b-3b009e5dbec7:map:1
 
 ## map-running-timer-notification-follows-the-cache
 
@@ -428,7 +497,8 @@ Total nodes: 123
 - **title:** Running timer notification follows the cache's running entry
 - **path:** data-and-offline/map-running-timer-notification-follows-the-cache.md
 - **tags:** notification, offline, android
-- **relates_to:** map-timer-state-holder-and-sync-service, practice-never-wait-for-server-on-start-stop, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, practice-talk-only-to-configured-server
+- **relates_to:** map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime, practice-never-wait-for-server-on-start-stop, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping, practice-talk-only-to-configured-server
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:22
 
 ## map-runningcheck-guarded-background-current-entry-refresh
 
@@ -436,8 +506,17 @@ Total nodes: 123
 - **title:** RunningCheck: guarded background current-entry refresh
 - **path:** data-and-offline/map-runningcheck-guarded-background-current-entry-refresh.md
 - **tags:** offline, cache, android, battery
-- **relates_to:** practice-refresh-on-events-no-polling, map-account-cache-and-capabilities, map-running-timer-notification-follows-the-cache, map-timer-state-holder-and-sync-service
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:5
+- **relates_to:** practice-refresh-on-events-no-polling, map-account-cache-storage-and-history-window, map-running-timer-notification-follows-the-cache, map-timer-state-acceptance-and-persistence, map-timer-event-stream-and-service-lifetime
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:map:5, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:23
+
+## map-serverproblem-wording-catalogpage-and-confirmdialog
+
+- **kind:** map
+- **title:** ServerProblem wording, CatalogPage and ConfirmDialog
+- **path:** screens/catalog-pages/server-mutations/map-serverproblem-wording-catalogpage-and-confirmdialog.md
+- **tags:** api, ui, catalog, accessibility
+- **relates_to:** map-api-execution-retries-and-errors, map-catalog-page-loading-and-lifecycle, map-ordered-entry-sending-and-refusals
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:37
 
 ## map-session-stores-and-pre-frame-preferences
 
@@ -445,7 +524,8 @@ Total nodes: 123
 - **title:** Session stores and pre-frame preferences
 - **path:** screens/session-and-navigation/map-session-stores-and-pre-frame-preferences.md
 - **tags:** android, credentials, storage
-- **relates_to:** map-api-token-store-and-backup-exclusion, map-tokkl-colour-tokens-and-font, map-account-settings-source-and-account-time, map-connection-trust-store-pinning-and-prompts, map-account-cache-and-capabilities
+- **relates_to:** map-api-token-store-and-backup-exclusion, map-tokkl-colour-tokens-and-font, map-account-settings-loading-and-refresh, map-connection-trust-store-pinning-and-prompts, map-capability-probes-and-persisted-feature-flags
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:41
 
 ## map-shared-http-client-and-configured-server-security
 
@@ -454,6 +534,7 @@ Total nodes: 123
 - **path:** api-and-security/api-client/map-shared-http-client-and-configured-server-security.md
 - **tags:** api, network, okhttp, security
 - **relates_to:** practice-talk-only-to-configured-server, practice-pin-self-signed-certs-warn-on-http, map-connection-trust-store-pinning-and-prompts
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:27
 
 ## map-shared-test-fixtures-and-module-move-verification
 
@@ -461,7 +542,8 @@ Total nodes: 123
 - **title:** Shared test fixtures and module move verification
 - **path:** build-and-tooling/android-build/gradle-and-modules/map-shared-test-fixtures-and-module-move-verification.md
 - **tags:** testing, architecture, gradle
-- **relates_to:** map-core-and-feature-module-boundaries, practice-respect-emulator-slots-and-resource-ownership, practice-clean-up-only-owned-emulator-resources
+- **relates_to:** map-core-module-layers-and-exposed-dependencies, practice-respect-emulator-slots-and-resource-ownership, practice-clean-up-only-owned-emulator-resources
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:3, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:3
 
 ## map-shared-timer-and-entry-fields
 
@@ -470,6 +552,16 @@ Total nodes: 123
 - **path:** screens/timer-and-entry-editing/map-shared-timer-and-entry-fields.md
 - **tags:** ui, timer, accessibility
 - **relates_to:** map-timer-controls-and-cached-start-suggestions
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:48
+
+## map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn
+
+- **kind:** map
+- **title:** Shared UI components: TopBar, ErrorBanner, Scene and ScrollAwayColumn
+- **path:** design/ui-components/map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn.md
+- **tags:** ui, android, accessibility, compose
+- **relates_to:** map-design-foundation-spacing-shapes-type-brand, map-trash-capability-and-server-operations, map-window-size-classes-and-adaptive-layouts, map-top-level-pages-the-bottom-bar-and-back-behaviour
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:35, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:14
 
 ## map-sign-in-request-and-credential-admission
 
@@ -477,7 +569,8 @@ Total nodes: 123
 - **title:** Sign-in request and credential admission
 - **path:** screens/session-and-navigation/map-sign-in-request-and-credential-admission.md
 - **tags:** android, ui, credentials
-- **relates_to:** map-api-client-shared-okhttp-serverurl-and-errors, map-api-token-store-and-backup-exclusion, map-account-settings-source-and-account-time
+- **relates_to:** map-shared-http-client-and-configured-server-security, map-api-token-store-and-backup-exclusion, map-account-time-fields-and-validation, map-account-settings-loading-and-refresh
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:42
 
 ## map-sign-out-ordering-and-account-cleanup
 
@@ -485,15 +578,8 @@ Total nodes: 123
 - **title:** Sign-out ordering and account cleanup
 - **path:** screens/session-and-navigation/map-sign-out-ordering-and-account-cleanup.md
 - **tags:** android, credentials, offline
-- **relates_to:** map-offline-entry-mutations-and-local-id-mapping, map-account-cache-and-capabilities, map-api-token-store-and-backup-exclusion
-
-## map-signed-in-navigation-chrome-and-adaptive-windows
-
-- **kind:** map
-- **title:** Signed-in navigation chrome and adaptive windows
-- **path:** screens/session-and-navigation/map-signed-in-navigation-chrome-and-adaptive-windows.md
-- **tags:** android, ui, navigation
-- **relates_to:** map-tokkl-colour-tokens-and-font, map-ui-components-and-compose-layout-gotchas, map-reports-summary-from-detailed-search
+- **relates_to:** map-offline-entry-mutations-and-local-id-mapping, map-account-cache-storage-and-history-window, map-api-token-store-and-backup-exclusion
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:43
 
 ## map-t3-daily-restart-stops-agent-sessions
 
@@ -517,7 +603,8 @@ Total nodes: 123
 - **title:** Timer event stream and service lifetime
 - **path:** data-and-offline/timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md
 - **tags:** sync, network, android, battery
-- **relates_to:** map-api-client-shared-okhttp-serverurl-and-errors, map-tokkl-toggl-api, map-pomodoro-phase-alarms-and-rearming, map-timer-state-acceptance-and-persistence, map-account-timer-state-lifetime
+- **relates_to:** map-api-execution-retries-and-errors, map-tokkl-toggl-api, map-pomodoro-phase-alarms-and-rearming, map-timer-state-acceptance-and-persistence, map-account-timer-state-lifetime
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:24
 
 ## map-timer-list-and-calendar-preference-sync
 
@@ -525,8 +612,8 @@ Total nodes: 123
 - **title:** Timer List and Calendar preference sync
 - **path:** screens/timer-history-calendar/map-timer-list-and-calendar-preference-sync.md
 - **tags:** ui, timer, offline
-- **relates_to:** practice-check-capabilities-not-server-version, map-account-cache-and-capabilities
-- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+- **relates_to:** practice-check-capabilities-not-server-version, map-account-refresh-steps-and-preference-readers, map-capability-probes-and-persisted-feature-flags
+- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:50
 
 ## map-timer-page-layout-and-scroll-away-header
 
@@ -534,8 +621,8 @@ Total nodes: 123
 - **title:** Timer page layout and scroll-away header
 - **path:** screens/timer-history-calendar/map-timer-page-layout-and-scroll-away-header.md
 - **tags:** ui, timer, android
-- **relates_to:** map-ui-components-and-compose-layout-gotchas, map-timer-controls-and-cached-start-suggestions
-- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+- **relates_to:** map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn, map-window-size-classes-and-adaptive-layouts, map-timer-controls-and-cached-start-suggestions
+- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:8
 
 ## map-timer-state-acceptance-and-persistence
 
@@ -543,7 +630,8 @@ Total nodes: 123
 - **title:** Timer state acceptance and persistence
 - **path:** data-and-offline/timer-state-and-sync/map-timer-state-acceptance-and-persistence.md
 - **tags:** pomodoro, sync, offline
-- **relates_to:** map-account-cache-and-capabilities, map-runningcheck-guarded-background-current-entry-refresh, map-tokkl-toggl-api, map-account-timer-state-lifetime, map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime
+- **relates_to:** map-account-cache-storage-and-history-window, map-capability-probes-and-persisted-feature-flags, map-runningcheck-guarded-background-current-entry-refresh, map-tokkl-toggl-api, map-account-timer-state-lifetime, map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:25
 
 ## map-timer-today-and-this-week-totals
 
@@ -551,8 +639,8 @@ Total nodes: 123
 - **title:** Timer Today and This week totals
 - **path:** screens/timer-history-calendar/map-timer-today-and-this-week-totals.md
 - **tags:** ui, timer, cache, time
-- **relates_to:** map-account-cache-and-capabilities, map-account-settings-source-and-account-time, practice-match-web-app-behavior-account-timezone, map-offline-entry-mutations-and-local-id-mapping
-- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+- **relates_to:** map-account-cache-storage-and-history-window, map-account-time-fields-and-validation, practice-match-web-app-behavior-account-timezone, map-offline-entry-mutations-and-local-id-mapping
+- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:51
 
 ## map-tokkl-colour-tokens-and-font
 
@@ -561,7 +649,7 @@ Total nodes: 123
 - **path:** design/map-tokkl-colour-tokens-and-font.md
 - **tags:** ui, tokkl
 - **relates_to:** practice-tokkl-palette-wcag-english-strings, map-design-foundation-spacing-shapes-type-brand
-- **derived_from:** docs/PRD.md
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:34
 
 ## map-tokkl-favorites-storage-and-capability
 
@@ -577,8 +665,17 @@ Total nodes: 123
 - **title:** Tokkl and Toggl API endpoints, auth and Tokkl-only extensions
 - **path:** api-and-security/map-tokkl-toggl-api.md
 - **tags:** api, toggl, network
-- **relates_to:** map-api-client-shared-okhttp-serverurl-and-errors
-- **derived_from:** docs/PRD.md
+- **relates_to:** map-typed-api-resources-and-request-contracts
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:30
+
+## map-top-level-pages-the-bottom-bar-and-back-behaviour
+
+- **kind:** map
+- **title:** Top-level pages, the bottom bar and back behaviour
+- **path:** screens/session-and-navigation/signed-in-frame/map-top-level-pages-the-bottom-bar-and-back-behaviour.md
+- **tags:** navigation, ui, android
+- **relates_to:** map-tokkl-colour-tokens-and-font, map-report-state-lifetimes-and-widget-navigation, map-feature-modules-their-koin-modules-and-top-level-pages
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:44, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:16
 
 ## map-trash-capability-and-server-operations
 
@@ -586,7 +683,8 @@ Total nodes: 123
 - **title:** Trash capability and server operations
 - **path:** screens/session-and-navigation/map-trash-capability-and-server-operations.md
 - **tags:** android, ui, api
-- **relates_to:** map-account-cache-and-capabilities, map-api-client-shared-okhttp-serverurl-and-errors
+- **relates_to:** map-capability-probes-and-persisted-feature-flags, map-typed-api-resources-and-request-contracts
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:45
 
 ## map-typed-api-resources-and-request-contracts
 
@@ -595,14 +693,16 @@ Total nodes: 123
 - **path:** api-and-security/api-client/map-typed-api-resources-and-request-contracts.md
 - **tags:** api, network
 - **relates_to:** map-tokkl-toggl-api, map-api-execution-retries-and-errors, map-api-test-fixtures
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:28
 
-## map-ui-components-and-compose-layout-gotchas
+## map-typed-ids-and-boundary-mappings-to-core-model
 
 - **kind:** map
-- **title:** UI components: TopBar, ErrorBanner, Scene, ScrollAwayColumn, and Compose layout gotchas
-- **path:** design/map-ui-components-and-compose-layout-gotchas.md
-- **tags:** ui, android, accessibility, compose
-- **relates_to:** map-design-foundation-spacing-shapes-type-brand, map-sign-in-request-and-credential-admission, map-session-stores-and-pre-frame-preferences, map-sign-out-ordering-and-account-cleanup, map-saveable-navigation-stack-and-session-guard, map-signed-in-navigation-chrome-and-adaptive-windows, map-trash-capability-and-server-operations
+- **title:** Typed ids and boundary mappings to core:model
+- **path:** data-and-offline/core-model/map-typed-ids-and-boundary-mappings-to-core-model.md
+- **tags:** cache, room, ui, api
+- **relates_to:** map-catalog-form-restoration-and-project-tasks, map-navigation-route-serialization-and-feature-registration, map-offline-entry-mutations-and-local-id-mapping, map-catalog-server-repositories-and-the-refresh-after-a-change, map-core-module-layers-and-exposed-dependencies
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:14, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:11
 
 ## map-week-calendar-layout-and-queued-dragging
 
@@ -610,8 +710,17 @@ Total nodes: 123
 - **title:** Week calendar layout and queued dragging
 - **path:** screens/timer-history-calendar/map-week-calendar-layout-and-queued-dragging.md
 - **tags:** ui, timer, cache, accessibility
-- **relates_to:** map-offline-entry-mutations-and-local-id-mapping, map-account-settings-source-and-account-time, map-ui-components-and-compose-layout-gotchas, practice-match-web-app-behavior-account-timezone
-- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+- **relates_to:** map-offline-entry-mutations-and-local-id-mapping, map-account-time-fields-and-validation, map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn, practice-match-web-app-behavior-account-timezone
+- **derived_from:** b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:52, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:9
+
+## map-window-size-classes-and-adaptive-layouts
+
+- **kind:** map
+- **title:** Window size classes and adaptive layouts
+- **path:** screens/session-and-navigation/signed-in-frame/map-window-size-classes-and-adaptive-layouts.md
+- **tags:** navigation, ui, android, adaptive
+- **relates_to:** map-top-level-pages-the-bottom-bar-and-back-behaviour, map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn, map-timer-page-layout-and-scroll-away-header
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:44, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:10
 
 ## practice-account-for-emulator-recording-and-screenshot-quirks
 
@@ -637,8 +746,8 @@ Total nodes: 123
 - **title:** Check server capabilities instead of requiring a server version
 - **path:** api-and-security/practice-check-capabilities-not-server-version.md
 - **tags:** api, toggl, compatibility
-- **relates_to:** map-account-cache-and-capabilities, map-timer-state-holder-and-sync-service
-- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:2
+- **relates_to:** map-capability-probes-and-persisted-feature-flags, map-account-refresh-steps-and-preference-readers, map-timer-event-stream-and-service-lifetime
+- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:2, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:13
 
 ## practice-choose-plain-aosp-images-and-compatible-renderers
 
@@ -647,7 +756,7 @@ Total nodes: 123
 - **path:** testing/emulator-runtime/practice-choose-plain-aosp-images-and-compatible-renderers.md
 - **tags:** testing, android, emulator
 - **relates_to:** practice-use-the-instrumented-runner-and-its-device-selection, map-jdk-android-sdk-and-agent-shells
-- **derived_from:** scripts/instrumented-tests.sh
+- **derived_from:** scripts/instrumented-tests.sh, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:0
 
 ## practice-clean-up-only-owned-emulator-resources
 
@@ -665,7 +774,7 @@ Total nodes: 123
 - **path:** release/reproducible-builds/practice-compare-clean-unsigned-release-builds.md
 - **tags:** release, fdroid, ci
 - **relates_to:** map-fdroid-metadata-release-artifacts, practice-own-version-from-v0-1-0-tag, practice-sign-releases-and-verify-optimized-apks, practice-pin-ci-actions-and-run-the-android-matrix
-- **derived_from:** docs/PRD.md
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:18
 
 ## practice-composables-take-plain-state-from-view-models
 
@@ -673,7 +782,8 @@ Total nodes: 123
 - **title:** Give composables plain state from view models
 - **path:** design/practice-composables-take-plain-state-from-view-models.md
 - **tags:** ui, compose, architecture
-- **relates_to:** map-ui-components-and-compose-layout-gotchas, map-catalog-pages-projects-clients-tags, map-cached-entity-picker-and-offline-creation, map-timer-today-and-this-week-totals
+- **relates_to:** map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn, map-catalog-page-loading-and-lifecycle, map-cached-entity-picker-and-offline-creation, map-timer-today-and-this-week-totals
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:20, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:practice:0
 
 ## practice-document-the-current-state-without-change-history
 
@@ -691,6 +801,7 @@ Total nodes: 123
 - **path:** build-and-tooling/host-runtime/practice-drain-sittings-gate-on-memory-not-a-sitting-cap.md
 - **tags:** sift, agents, memory
 - **relates_to:** practice-reuse-drain-checks-by-content-and-test-configuration, map-oom-kill-ends-agent-session, practice-choose-plain-aosp-images-and-compatible-renderers, practice-let-the-runner-own-emulator-boot-and-settings
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:10
 
 ## practice-fix-detekt-findings-in-code
 
@@ -698,8 +809,8 @@ Total nodes: 123
 - **title:** Fix detekt findings in code, and baseline only a fix that changes behaviour
 - **path:** build-and-tooling/android-build/practice-fix-detekt-findings-in-code.md
 - **tags:** build, gradle, kotlin
-- **relates_to:** map-gradle-build-sdk-levels-kotlin-and-memory
-- **derived_from:** config/detekt/detekt.yml, build-logic/convention/src/main/kotlin/Detekt.kt
+- **relates_to:** map-build-conventions-resources-and-android-api-compatibility, map-android-sdk-kotlin-room-and-gradle-wrapper-settings
+- **derived_from:** config/detekt/detekt.yml, build-logic/convention/src/main/kotlin/Detekt.kt, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:8
 
 ## practice-gradle-no-daemon-in-parallel-worktrees
 
@@ -734,7 +845,7 @@ Total nodes: 123
 - **path:** testing/instrumented-test-authoring/practice-isolate-session-and-background-state-with-shared-rules.md
 - **tags:** testing, android, offline
 - **relates_to:** practice-use-the-instrumented-runner-and-its-device-selection
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:3
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:3, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:2
 
 ## practice-keep-developer-guidance-in-kenkeep
 
@@ -813,8 +924,17 @@ Total nodes: 123
 - **title:** Match Tokkl web app behavior in the account timezone
 - **path:** data-and-offline/practice-match-web-app-behavior-account-timezone.md
 - **tags:** api, ui, time
-- **relates_to:** practice-preserve-javascript-parsing-and-numeric-boundaries, practice-keep-upstream-golden-cases-with-source-pinned-ports, practice-match-javascript-decimal-and-percentage-formatting, practice-honor-account-clock-formatting-in-time-ports, practice-preserve-tokkl-timezone-conversion-and-database-limits, map-account-settings-source-and-account-time
-- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:1
+- **relates_to:** practice-preserve-javascript-parsing-and-numeric-boundaries, practice-keep-upstream-golden-cases-with-source-pinned-ports, practice-match-javascript-decimal-and-percentage-formatting, practice-honor-account-clock-formatting-in-time-ports, practice-preserve-tokkl-timezone-conversion-and-database-limits, map-account-time-fields-and-validation
+- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:1, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:11
+
+## practice-merge-a-pull-request-only-after-its-checks-pass-never-use-gh-pr-merge-auto
+
+- **kind:** practice
+- **title:** Merge a pull request only after its checks pass; never use gh pr merge --auto
+- **path:** build-and-tooling/contributor-guidance/practice-merge-a-pull-request-only-after-its-checks-pass-never-use-gh-pr-merge-auto.md
+- **tags:** github, ci, release, git
+- **relates_to:** practice-pin-ci-actions-and-run-the-android-matrix, practice-own-version-from-v0-1-0-tag, practice-run-npm-install-in-every-clone-and-worktree
+- **derived_from:** a59258bc-17c5-41f3-85f1-3502d69abdf4:practice:0
 
 ## practice-never-wait-for-server-on-start-stop
 
@@ -822,8 +942,8 @@ Total nodes: 123
 - **title:** Never make Start or Stop wait for the server
 - **path:** data-and-offline/practice-never-wait-for-server-on-start-stop.md
 - **tags:** offline, network, api
-- **relates_to:** map-timer-state-holder-and-sync-service, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping
-- **derived_from:** docs/PRD.md
+- **relates_to:** map-online-timer-actions-and-native-control-failures, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:12
 
 ## practice-opt-sdk-tools-out-of-usage-metrics
 
@@ -840,7 +960,7 @@ Total nodes: 123
 - **path:** release/practice-own-version-from-v0-1-0-tag.md
 - **tags:** release, versioning
 - **relates_to:** map-fdroid-metadata-release-artifacts
-- **derived_from:** docs/PRD.md
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:17
 
 ## practice-pass-class-and-package-lists-through-runner-filter-files
 
@@ -849,7 +969,7 @@ Total nodes: 123
 - **path:** testing/instrumented-runner/practice-pass-class-and-package-lists-through-runner-filter-files.md
 - **tags:** testing, android, gradle
 - **relates_to:** practice-use-the-instrumented-runner-and-its-device-selection, practice-gradle-no-daemon-in-parallel-worktrees
-- **derived_from:** scripts/instrumented-tests.sh, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:4
+- **derived_from:** scripts/instrumented-tests.sh, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:4, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:1
 
 ## practice-pin-ci-actions-and-run-the-android-matrix
 
@@ -858,7 +978,7 @@ Total nodes: 123
 - **path:** release/reproducible-builds/practice-pin-ci-actions-and-run-the-android-matrix.md
 - **tags:** release, ci, android
 - **relates_to:** practice-use-the-instrumented-runner-and-its-device-selection, practice-use-the-pinned-test-server-and-tls-proxies, practice-keep-instrumented-credentials-out-of-process-arguments, practice-pass-class-and-package-lists-through-runner-filter-files, practice-verify-device-test-results-and-process-isolation-receipts, practice-compare-clean-unsigned-release-builds
-- **derived_from:** docs/PRD.md
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:19
 
 ## practice-pin-self-signed-certs-warn-on-http
 
@@ -866,8 +986,8 @@ Total nodes: 123
 - **title:** Pin self-signed certificates by fingerprint and warn before plain HTTP
 - **path:** api-and-security/practice-pin-self-signed-certs-warn-on-http.md
 - **tags:** security, network
-- **relates_to:** map-api-client-shared-okhttp-serverurl-and-errors, map-connection-trust-store-pinning-and-prompts
-- **derived_from:** docs/PRD.md
+- **relates_to:** map-shared-http-client-and-configured-server-security, map-connection-trust-store-pinning-and-prompts
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:14
 
 ## practice-preserve-javascript-parsing-and-numeric-boundaries
 
@@ -893,8 +1013,8 @@ Total nodes: 123
 - **title:** Refresh on events, never on a short polling timer
 - **path:** api-and-security/practice-refresh-on-events-no-polling.md
 - **tags:** network, toggl, battery
-- **relates_to:** map-timer-state-holder-and-sync-service
-- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:5
+- **relates_to:** map-timer-event-stream-and-service-lifetime
+- **derived_from:** docs/PRD.md, 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:5, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:15
 
 ## practice-respect-emulator-slots-and-resource-ownership
 
@@ -928,8 +1048,8 @@ Total nodes: 123
 - **title:** Run JVM coroutine tests in virtual time, and never sleep
 - **path:** testing/practice-run-coroutine-tests-in-virtual-time.md
 - **tags:** testing, kotlin, coroutines
-- **relates_to:** map-gradle-build-sdk-levels-kotlin-and-memory, practice-isolate-all-known-failing-tests-before-full-suite-validation
-- **derived_from:** core/platform/src/testFixtures/java/com/github/e0ipso/tokkl/platform/MainDispatcherRule.kt
+- **relates_to:** map-shared-test-fixtures-and-module-move-verification, map-build-conventions-resources-and-android-api-compatibility, practice-isolate-all-known-failing-tests-before-full-suite-validation
+- **derived_from:** core/platform/src/testFixtures/java/com/github/e0ipso/tokkl/platform/MainDispatcherRule.kt, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:5
 
 ## practice-run-native-permission-probes-alone-with-a-fresh-permission
 
@@ -945,6 +1065,7 @@ Total nodes: 123
 - **title:** Run npm install in every new clone or worktree to turn on the commit hook
 - **path:** build-and-tooling/contributor-guidance/practice-run-npm-install-in-every-clone-and-worktree.md
 - **tags:** git, commits, tooling
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:9
 
 ## practice-screenshot-references-on-tokkl-api36
 
@@ -953,6 +1074,7 @@ Total nodes: 123
 - **path:** testing/practice-screenshot-references-on-tokkl-api36.md
 - **tags:** testing, android, emulator, ui
 - **relates_to:** practice-use-the-instrumented-runner-and-its-device-selection, practice-use-the-pinned-test-server-and-tls-proxies, practice-choose-plain-aosp-images-and-compatible-renderers, practice-account-for-emulator-recording-and-screenshot-quirks, map-design-foundation-spacing-shapes-type-brand
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:6
 
 ## practice-sign-releases-and-verify-optimized-apks
 
@@ -978,8 +1100,8 @@ Total nodes: 123
 - **title:** Talk only to the configured server and use only free software
 - **path:** api-and-security/practice-talk-only-to-configured-server.md
 - **tags:** privacy, network, fdroid, security
-- **relates_to:** map-api-client-shared-okhttp-serverurl-and-errors, map-timer-state-holder-and-sync-service
-- **derived_from:** docs/PRD.md
+- **relates_to:** map-shared-http-client-and-configured-server-security, map-timer-event-stream-and-service-lifetime
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:16
 
 ## practice-test-against-a-real-tokkl-server
 
@@ -987,8 +1109,8 @@ Total nodes: 123
 - **title:** Test against a real Tokkl server
 - **path:** testing/practice-test-against-a-real-tokkl-server.md
 - **tags:** testing, ci
-- **relates_to:** map-timer-state-holder-and-sync-service, practice-use-the-instrumented-runner-and-its-device-selection, practice-use-the-pinned-test-server-and-tls-proxies, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping
-- **derived_from:** docs/PRD.md
+- **relates_to:** map-timer-event-stream-and-service-lifetime, map-timer-state-acceptance-and-persistence, practice-use-the-instrumented-runner-and-its-device-selection, practice-use-the-pinned-test-server-and-tls-proxies, map-ordered-entry-sending-and-refusals, map-offline-entry-mutations-and-local-id-mapping
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:7
 
 ## practice-tokkl-palette-wcag-english-strings
 
@@ -997,7 +1119,7 @@ Total nodes: 123
 - **path:** design/practice-tokkl-palette-wcag-english-strings.md
 - **tags:** ui, accessibility, i18n
 - **relates_to:** map-tokkl-colour-tokens-and-font, map-design-foundation-spacing-shapes-type-brand
-- **derived_from:** docs/PRD.md
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:21
 
 ## practice-use-runner-annotations-and-owned-settings-across-apis
 
@@ -1006,7 +1128,7 @@ Total nodes: 123
 - **path:** testing/instrumented-test-authoring/practice-use-runner-annotations-and-owned-settings-across-apis.md
 - **tags:** testing, android, emulator
 - **relates_to:** practice-use-the-instrumented-runner-and-its-device-selection, practice-let-the-runner-own-emulator-boot-and-settings, practice-screenshot-references-on-tokkl-api36
-- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:3
+- **derived_from:** 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:3, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:3
 
 ## practice-use-the-instrumented-runner-and-its-device-selection
 
@@ -1042,7 +1164,7 @@ Total nodes: 123
 - **path:** testing/instrumented-test-authoring/practice-wait-on-the-apps-handlers-not-production-latches.md
 - **tags:** testing, android
 - **relates_to:** practice-isolate-session-and-background-state-with-shared-rules, map-pomodoro-phase-alarms-and-rearming
-- **derived_from:** app/src/androidTest/java/com/github/e0ipso/tokkl/pomodoro/PomodoroWorkWaits.kt, feature/pomodoro/src/main/java/com/github/e0ipso/tokkl/pomodoro/PomodoroButtons.kt
+- **derived_from:** app/src/androidTest/java/com/github/e0ipso/tokkl/pomodoro/PomodoroWorkWaits.kt, feature/pomodoro/src/main/java/com/github/e0ipso/tokkl/pomodoro/PomodoroButtons.kt, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:4
 
 ## practice-wordmark-only-on-sign-in-and-splash
 
@@ -1050,5 +1172,5 @@ Total nodes: 123
 - **title:** Show the wordmark only on sign-in and the launch splash, never in a header
 - **path:** design/practice-wordmark-only-on-sign-in-and-splash.md
 - **tags:** ui, brand, design
-- **relates_to:** map-design-foundation-spacing-shapes-type-brand, map-tokkl-colour-tokens-and-font, map-timer-page-layout-and-scroll-away-header, map-timer-today-and-this-week-totals, map-timer-list-and-calendar-preference-sync, map-cached-history-days-and-grouping, map-week-calendar-layout-and-queued-dragging, map-ui-components-and-compose-layout-gotchas
-- **derived_from:** docs/PRD.md
+- **relates_to:** map-design-foundation-spacing-shapes-type-brand, map-tokkl-colour-tokens-and-font, map-timer-page-layout-and-scroll-away-header, map-timer-today-and-this-week-totals, map-timer-list-and-calendar-preference-sync, map-cached-history-days-and-grouping, map-week-calendar-layout-and-queued-dragging, map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn
+- **derived_from:** docs/PRD.md, 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:22, 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:practice:1

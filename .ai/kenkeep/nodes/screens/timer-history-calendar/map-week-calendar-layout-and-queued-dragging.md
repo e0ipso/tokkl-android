@@ -13,10 +13,12 @@ kk_schema_version: 3
 kk_id: map-week-calendar-layout-and-queued-dragging
 kk_derived_from:
   - 'b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:52'
+  - '65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:9'
 kk_relates_to:
   - map-offline-entry-mutations-and-local-id-mapping
-  - map-account-settings-source-and-account-time
-  - map-ui-components-and-compose-layout-gotchas
+  - map-account-time-fields-and-validation
+  - map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn
   - practice-match-web-app-behavior-account-timezone
 kk_depends_on: []
 kk_confidence: medium
@@ -29,9 +31,8 @@ Both views write clock times through `formatTime` in `time/TimeOfDay.kt` in the 
 # Related
 
 - Related: [map-offline-entry-mutations-and-local-id-mapping](../../data-and-offline/change-queue/map-offline-entry-mutations-and-local-id-mapping.md)
-- Related: [map-account-settings-source-and-account-time → map-account-settings-loading-and-refresh](../../data-and-offline/account-settings-and-time/map-account-settings-loading-and-refresh.md)
-- Related: [map-account-settings-source-and-account-time → map-account-time-fields-and-validation](../../data-and-offline/account-settings-and-time/map-account-time-fields-and-validation.md)
-- Related: [map-ui-components-and-compose-layout-gotchas](../../design/map-ui-components-and-compose-layout-gotchas.md)
+- Related: [map-account-time-fields-and-validation](../../data-and-offline/account-settings-and-time/map-account-time-fields-and-validation.md)
+- Related: [map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn](../../design/ui-components/map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn.md)
 - Related: [practice-match-web-app-behavior-account-timezone](../../data-and-offline/practice-match-web-app-behavior-account-timezone.md)
 <!-- kk:related:end -->
 
@@ -39,4 +40,6 @@ Both views write clock times through `formatTime` in `time/TimeOfDay.kt` in the 
 # Citations
 
 [1] b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:52
+[3] 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:9
 <!-- kk:citations:end -->

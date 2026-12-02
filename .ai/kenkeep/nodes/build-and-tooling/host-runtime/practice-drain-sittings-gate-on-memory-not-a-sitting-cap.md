@@ -1,6 +1,8 @@
 ---
 type: practice
-title: 'Run drain Gradle and device jobs in the OOM-safe scope, not behind a sitting cap'
+title: >-
+  Run drain Gradle and device jobs in the OOM-safe scope, not behind a sitting
+  cap
 description: >-
   Drain Gradle and device runs start directly in the OOM-safe scope, one heavy
   job at a time; no fixed cap on sittings. T3 checkpoint refs are not reviewer
@@ -11,7 +13,8 @@ tags:
   - memory
 kk_schema_version: 3
 kk_id: practice-drain-sittings-gate-on-memory-not-a-sitting-cap
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:10'
 kk_relates_to:
   - practice-reuse-drain-checks-by-content-and-test-configuration
   - map-oom-kill-ends-agent-session
@@ -20,7 +23,7 @@ kk_relates_to:
 kk_depends_on: []
 kk_confidence: high
 ---
-The owner wants every ready drain sitting dispatched, with no fixed cap on how many run at once. On 2026-10-28 he said `scripts/mem-gate.sh` is too conservative, so Gradle and device runs no longer go through a memory gate. Each Gradle command and each device run in a sitting starts directly inside the OOM-safe `systemd-run` scope that the OOM node gives, and only one heavy job runs at a time, so a second Gradle build or emulator waits for the first to finish:
+The owner wants every ready drain sitting dispatched, with no fixed cap on how many run at once. The owner finds `scripts/mem-gate.sh` too conservative, so Gradle and device runs go through no memory gate. Each Gradle command and each device run in a sitting starts directly inside the OOM-safe `systemd-run` scope that the OOM node gives, and only one heavy job runs at a time, so a second Gradle build or emulator waits for the first to finish:
 ```sh
 systemd-run --user --scope --quiet -p OOMPolicy=continue -- choom -n 1000 -- nice -n 19 ./gradlew --no-daemon <tasks>
 ```
@@ -35,3 +38,9 @@ T3 writes checkpoint refs under `refs/t3/orchestration-v2/checkpoints/` in the m
 - Related: [practice-choose-plain-aosp-images-and-compatible-renderers](../../testing/emulator-runtime/practice-choose-plain-aosp-images-and-compatible-renderers.md)
 - Related: [practice-let-the-runner-own-emulator-boot-and-settings](../../testing/emulator-runtime/practice-let-the-runner-own-emulator-boot-and-settings.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:10
+<!-- kk:citations:end -->

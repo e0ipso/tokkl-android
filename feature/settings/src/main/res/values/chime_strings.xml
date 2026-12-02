@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chime_enabled">Chime while a timer runs</string>
+    <plurals name="chime_every_minutes">
+        <item quantity="one">Every %1$d minute</item>
+        <item quantity="other">Every %1$d minutes</item>
+    </plurals>
+    <string name="chime_minutes_label">Minutes between chimes</string>
+    <string name="chime_minutes_range">Enter a whole number from 5 to 120.</string>
+    <string name="chime_hint">The chime does not sound during a Pomodoro session or while the timer is paused.</string>
+    <string name="chime_needs_permission">Notifications are not allowed, so the chime cannot sound.</string>
+    <string name="chime_allow">Allow notifications</string>
+    <string name="chime_muted">Chime notifications are turned off, so the chime cannot sound.</string>
+    <string name="chime_open_settings">Open chime settings</string>
+</resources>

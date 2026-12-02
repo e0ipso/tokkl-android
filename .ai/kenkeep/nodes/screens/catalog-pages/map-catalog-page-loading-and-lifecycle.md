@@ -10,11 +10,14 @@ tags:
   - lifecycle
 kk_schema_version: 3
 kk_id: map-catalog-page-loading-and-lifecycle
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:36'
+  - '65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:7'
 kk_relates_to:
-  - map-account-cache-and-capabilities
+  - map-account-cache-storage-and-history-window
   - map-catalog-form-restoration-and-project-tasks
-  - map-catalog-repositories-and-server-mutations
+  - map-catalog-server-repositories-and-the-refresh-after-a-change
+  - map-serverproblem-wording-catalogpage-and-confirmdialog
 kk_depends_on: []
 kk_confidence: high
 ---
@@ -25,9 +28,15 @@ Each page's route composable, `ClientsPage`, `ProjectsPage` or `TagsPage` in the
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../../data-and-offline/account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../../data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
+- Related: [map-account-cache-storage-and-history-window](../../data-and-offline/account-cache/map-account-cache-storage-and-history-window.md)
 - Related: [map-catalog-form-restoration-and-project-tasks](map-catalog-form-restoration-and-project-tasks.md)
-- Related: [map-catalog-repositories-and-server-mutations](map-catalog-repositories-and-server-mutations.md)
+- Related: [map-catalog-server-repositories-and-the-refresh-after-a-change](server-mutations/map-catalog-server-repositories-and-the-refresh-after-a-change.md)
+- Related: [map-serverproblem-wording-catalogpage-and-confirmdialog](server-mutations/map-serverproblem-wording-catalogpage-and-confirmdialog.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:36
+[2] 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:7
+<!-- kk:citations:end -->

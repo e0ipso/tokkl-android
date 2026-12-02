@@ -12,9 +12,10 @@ kk_schema_version: 3
 kk_id: map-remote-running-conflicts-and-lost-create-responses
 kk_derived_from:
   - '9c8de91d-411b-498c-b4ed-241fabaa877e:map:1'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:20'
 kk_relates_to:
   - map-tokkl-toggl-api
-  - map-api-client-shared-okhttp-serverurl-and-errors
+  - map-api-execution-retries-and-errors
   - practice-test-against-a-real-tokkl-server
 kk_depends_on: []
 kk_confidence: high
@@ -27,10 +28,7 @@ A create reaches the server once, though neither Tokkl nor Toggl takes an idempo
 # Related
 
 - Related: [map-tokkl-toggl-api](../../api-and-security/map-tokkl-toggl-api.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-execution-retries-and-errors](../../api-and-security/api-client/map-api-execution-retries-and-errors.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-test-fixtures](../../api-and-security/api-client/map-api-test-fixtures.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-shared-http-client-and-configured-server-security](../../api-and-security/api-client/map-shared-http-client-and-configured-server-security.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-typed-api-resources-and-request-contracts](../../api-and-security/api-client/map-typed-api-resources-and-request-contracts.md)
+- Related: [map-api-execution-retries-and-errors](../../api-and-security/api-client/map-api-execution-retries-and-errors.md)
 - Related: [practice-test-against-a-real-tokkl-server](../../testing/practice-test-against-a-real-tokkl-server.md)
 <!-- kk:related:end -->
 
@@ -38,4 +36,5 @@ A create reaches the server once, though neither Tokkl nor Toggl takes an idempo
 # Citations
 
 [1] 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:20
 <!-- kk:citations:end -->

@@ -31,7 +31,7 @@ _None yet._
 ### #ci
 - Open [**Compare clean unsigned release builds**](release/reproducible-builds/practice-compare-clean-unsigned-release-builds.md) — Build the same committed tree in isolated clones and compare APK bytes, paths, timestamps and core-count effects.
 - Open [**Release signing key, Actions secrets and signature checks**](release/map-release-signing-key-actions-secrets-and-signature-checks.md) — The owner's PKCS12 key signs releases through four Actions secrets. Fingerprint and apksigcopier commands check what F-Droid checks.
-- Open [**Test against a real Tokkl server**](testing/practice-test-against-a-real-tokkl-server.md) — Instrumented tests use the real ghcr.io/e0ipso/tokkl image, never a fake.
+- Open [**Pin CI actions and run the Android matrix**](release/reproducible-builds/practice-pin-ci-actions-and-run-the-android-matrix.md) — CI checks debug builds, reproducibility, commit messages and six instrumented shards on each supported test API.
 ### #testing
 - Open [**Let the runner own emulator boot and settings**](testing/emulator-runtime/practice-let-the-runner-own-emulator-boot-and-settings.md) — The runner owns adb startup, emulator readiness and temporary device settings.
 - Open [**Choose plain AOSP images and compatible renderers**](testing/emulator-runtime/practice-choose-plain-aosp-images-and-compatible-renderers.md) — API 36 references and API 31 compatibility use launcher-capable AOSP images and bounded renderers.

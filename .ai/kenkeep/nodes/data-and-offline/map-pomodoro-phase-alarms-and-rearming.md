@@ -12,8 +12,10 @@ kk_schema_version: 3
 kk_id: map-pomodoro-phase-alarms-and-rearming
 kk_derived_from:
   - '9d79d56b-af9b-4d8b-8914-97ca84e70b1e:map:0'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:19'
 kk_relates_to:
-  - map-timer-state-holder-and-sync-service
+  - map-account-timer-state-lifetime
+  - map-timer-state-acceptance-and-persistence
 kk_depends_on: []
 kk_confidence: medium
 ---
@@ -25,8 +27,16 @@ The notifications' buttons work the same way. `PomodoroSessionActionReceiver` an
 
 The page reads `permissionDenied`; exact-alarm declarations use `SCHEDULE_EXACT_ALARM` through API 32 and `USE_EXACT_ALARM` from API 33. Where no exact alarm can be set, a planned end already past still rings straight away. The ringing service is a separate `mediaPlayback` service from the `specialUse` sync service. Next phase and End session on the alarm go to the server and need a connection; offline, the ring continues until a state arrives.
 
+<!-- kk:related:start -->
+# Related
+
+- Related: [map-account-timer-state-lifetime](timer-state-and-sync/map-account-timer-state-lifetime.md)
+- Related: [map-timer-state-acceptance-and-persistence](timer-state-and-sync/map-timer-state-acceptance-and-persistence.md)
+<!-- kk:related:end -->
+
 <!-- kk:citations:start -->
 # Citations
 
 [1] 9d79d56b-af9b-4d8b-8914-97ca84e70b1e:map:0
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:19
 <!-- kk:citations:end -->

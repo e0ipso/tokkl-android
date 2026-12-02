@@ -10,10 +10,11 @@ tags:
   - api
 kk_schema_version: 3
 kk_id: map-trash-capability-and-server-operations
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:45'
 kk_relates_to:
-  - map-account-cache-and-capabilities
-  - map-api-client-shared-okhttp-serverurl-and-errors
+  - map-capability-probes-and-persisted-feature-flags
+  - map-typed-api-resources-and-request-contracts
 kk_depends_on: []
 kk_confidence: high
 ---
@@ -22,11 +23,12 @@ The Trash page (`trash/`) calls Tokkl-only endpoints through `ServerTrashReposit
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../../data-and-offline/account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../../data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-execution-retries-and-errors](../../api-and-security/api-client/map-api-execution-retries-and-errors.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-test-fixtures](../../api-and-security/api-client/map-api-test-fixtures.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-shared-http-client-and-configured-server-security](../../api-and-security/api-client/map-shared-http-client-and-configured-server-security.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-typed-api-resources-and-request-contracts](../../api-and-security/api-client/map-typed-api-resources-and-request-contracts.md)
+- Related: [map-capability-probes-and-persisted-feature-flags](../../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
+- Related: [map-typed-api-resources-and-request-contracts](../../api-and-security/api-client/map-typed-api-resources-and-request-contracts.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:45
+<!-- kk:citations:end -->

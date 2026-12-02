@@ -210,6 +210,8 @@ class AppGraphTest {
             "PomodoroWidgetFieldsStore" to SignOutPhase.CLEAR_DATA,
             "ReminderSync" to SignOutPhase.CLEAR_DATA,
             "ReminderSetting" to SignOutPhase.CLEAR_DATA,
+            "ChimeSetting" to SignOutPhase.CLEAR_DATA,
+            "ChimeSync" to SignOutPhase.CLEAR_DATA,
             "RunningNotificationSync" to SignOutPhase.CLEAR_DATA,
             "FavoriteShortcutSync" to SignOutPhase.CLEAR_DATA,
             "AccountSettingsStore" to SignOutPhase.CLEAR_DATA,

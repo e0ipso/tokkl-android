@@ -13,8 +13,9 @@ kk_id: practice-refresh-on-events-no-polling
 kk_derived_from:
   - docs/PRD.md
   - '9c8de91d-411b-498c-b4ed-241fabaa877e:practice:5'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:15'
 kk_relates_to:
-  - map-timer-state-holder-and-sync-service
+  - map-timer-event-stream-and-service-lifetime
 kk_depends_on: []
 kk_confidence: high
 ---
@@ -29,9 +30,16 @@ On a Tokkl server with the timer API the app does not poll but holds an event st
 
 Battery follows the same rule on servers without the stream: no wakeups while no timer runs and the queue is empty. With the stream, the connection and its notification stay up while signed in, which `docs/PRD.md` section 7 accepts as the price of cross-device sessions.
 
+<!-- kk:related:start -->
+# Related
+
+- Related: [map-timer-event-stream-and-service-lifetime](../data-and-offline/timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md)
+<!-- kk:related:end -->
+
 <!-- kk:citations:start -->
 # Citations
 
 [1] [docs/PRD.md](../../../../docs/PRD.md)
 [2] 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:5
+[3] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:15
 <!-- kk:citations:end -->

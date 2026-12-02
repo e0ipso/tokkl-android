@@ -10,10 +10,12 @@ tags:
   - architecture
 kk_schema_version: 3
 kk_id: practice-composables-take-plain-state-from-view-models
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:20'
+  - '65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:practice:0'
 kk_relates_to:
-  - map-ui-components-and-compose-layout-gotchas
-  - map-catalog-pages-projects-clients-tags
+  - map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn
+  - map-catalog-page-loading-and-lifecycle
   - map-cached-entity-picker-and-offline-creation
   - map-timer-today-and-this-week-totals
 kk_depends_on: []
@@ -26,3 +28,19 @@ A composable passes its view model's functions on as callbacks, never the view m
 `collectAsState` stays only where a value has to be current on the first frame back from the background, or where there is no lifecycle owner, and each such call carries a comment that says which: the Glance widgets, the signed-in host's timer state, the navigation host's sign-outs and capabilities, sign-in's result, the tile dialog's controls and the Pomodoro alarm's phase. Compose draws no frame while the activity is stopped, so collecting only while started hides nothing the user could see then; on the way back, a value can be a frame late until collection resumes, which is why those calls keep collecting.
 
 Screens have no previews. Only core:ui keeps private `@PreviewLightDark` functions, for the shared components, in `ComponentPreviews.kt`, with small sample states in the same file. The compose convention plugin adds `ui-tooling-preview` to every Compose module and `ui-tooling` to debug builds only.
+
+<!-- kk:related:start -->
+# Related
+
+- Related: [map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn](ui-components/map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn.md)
+- Related: [map-catalog-page-loading-and-lifecycle](../screens/catalog-pages/map-catalog-page-loading-and-lifecycle.md)
+- Related: [map-cached-entity-picker-and-offline-creation](../data-and-offline/change-queue/map-cached-entity-picker-and-offline-creation.md)
+- Related: [map-timer-today-and-this-week-totals](../screens/timer-history-calendar/map-timer-today-and-this-week-totals.md)
+<!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:20
+[2] 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:practice:0
+<!-- kk:citations:end -->

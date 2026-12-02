@@ -10,10 +10,12 @@ tags:
   - build
 kk_schema_version: 3
 kk_id: map-app-composition-and-lifecycle-hooks
-kk_derived_from: []
+kk_derived_from:
+  - '65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:1'
 kk_relates_to:
   - map-planned-android-stack
-  - map-core-and-feature-module-boundaries
+  - map-core-module-layers-and-exposed-dependencies
+  - map-feature-modules-their-koin-modules-and-top-level-pages
 kk_depends_on: []
 kk_confidence: high
 ---
@@ -23,5 +25,12 @@ The modules are listed in `settings.gradle.kts`. `:app` is only the shell: `Tokk
 # Related
 
 - Related: [map-planned-android-stack](../map-planned-android-stack.md)
-- Related: [map-core-and-feature-module-boundaries](map-core-and-feature-module-boundaries.md)
+- Related: [map-core-module-layers-and-exposed-dependencies](module-boundaries/map-core-module-layers-and-exposed-dependencies.md)
+- Related: [map-feature-modules-their-koin-modules-and-top-level-pages](module-boundaries/map-feature-modules-their-koin-modules-and-top-level-pages.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:1
+<!-- kk:citations:end -->

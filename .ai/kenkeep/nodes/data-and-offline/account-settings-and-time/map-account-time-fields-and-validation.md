@@ -10,11 +10,11 @@ tags:
   - android
 kk_schema_version: 3
 kk_id: map-account-time-fields-and-validation
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:10'
+  - '65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:4'
 kk_relates_to:
   - practice-match-web-app-behavior-account-timezone
-  - map-signed-in-navigation-chrome-and-adaptive-windows
-  - map-saveable-navigation-stack-and-session-guard
   - map-account-settings-loading-and-refresh
 kk_depends_on: []
 kk_confidence: high
@@ -29,9 +29,12 @@ kk_confidence: high
 # Related
 
 - Related: [practice-match-web-app-behavior-account-timezone](../practice-match-web-app-behavior-account-timezone.md)
-- Related: [map-signed-in-navigation-chrome-and-adaptive-windows](../../screens/session-and-navigation/map-signed-in-navigation-chrome-and-adaptive-windows.md)
-- Related: [map-saveable-navigation-stack-and-session-guard → map-external-navigation-requests-and-intent-consumption](../../screens/session-and-navigation/navigation-state/map-external-navigation-requests-and-intent-consumption.md)
-- Related: [map-saveable-navigation-stack-and-session-guard → map-navigation-route-serialization-and-feature-registration](../../screens/session-and-navigation/navigation-state/map-navigation-route-serialization-and-feature-registration.md)
-- Related: [map-saveable-navigation-stack-and-session-guard → map-navigation-stores-and-restored-session-guard](../../screens/session-and-navigation/navigation-state/map-navigation-stores-and-restored-session-guard.md)
 - Related: [map-account-settings-loading-and-refresh](map-account-settings-loading-and-refresh.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:10
+[2] 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:4
+<!-- kk:citations:end -->

@@ -12,8 +12,10 @@ kk_schema_version: 3
 kk_id: map-timer-page-layout-and-scroll-away-header
 kk_derived_from:
   - 'b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0'
+  - '65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:8'
 kk_relates_to:
-  - map-ui-components-and-compose-layout-gotchas
+  - map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn
+  - map-window-size-classes-and-adaptive-layouts
   - map-timer-controls-and-cached-start-suggestions
 kk_depends_on: []
 kk_confidence: medium
@@ -23,7 +25,8 @@ kk_confidence: medium
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-ui-components-and-compose-layout-gotchas](../../design/map-ui-components-and-compose-layout-gotchas.md)
+- Related: [map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn](../../design/ui-components/map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn.md)
+- Related: [map-window-size-classes-and-adaptive-layouts](../session-and-navigation/signed-in-frame/map-window-size-classes-and-adaptive-layouts.md)
 - Related: [map-timer-controls-and-cached-start-suggestions](../timer-and-entry-editing/map-timer-controls-and-cached-start-suggestions.md)
 <!-- kk:related:end -->
 
@@ -31,4 +34,5 @@ kk_confidence: medium
 # Citations
 
 [1] b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+[2] 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:8
 <!-- kk:citations:end -->

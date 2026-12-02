@@ -39,6 +39,7 @@ internal val lifecycleModule = module {
             timerView = get(),
             pomodoroDefaults = get(),
             reminder = get(),
+            chime = get(),
             sendQueue = get<ChangeSender>()::send,
             timerSync = get(),
         )

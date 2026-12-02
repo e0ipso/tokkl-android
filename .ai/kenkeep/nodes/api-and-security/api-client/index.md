@@ -13,17 +13,17 @@ _None._
 _None yet._
 
 ## Components (what exists)
-- Open [**Typed API resources and request contracts**](map-typed-api-resources-and-request-contracts.md) to learn about: TokklApi resource groups fix request shapes, typed answers and module boundaries. #api #network
 - Open [**API execution retries and errors**](map-api-execution-retries-and-errors.md) to learn about: Cancellable reads, application-owned writes, send-once mutations and typed response failures. #api #network #coroutines
-- Open [**API test fixtures**](map-api-test-fixtures.md) to learn about: TestApi supplies isolated client, transport and JSON helpers for JVM and device tests. #api #testing
+- Open [**Typed API resources and request contracts**](map-typed-api-resources-and-request-contracts.md) to learn about: TokklApi resource groups fix request shapes, typed answers and module boundaries. #api #network
 - Open [**Shared HTTP client and configured server security**](map-shared-http-client-and-configured-server-security.md) to learn about: One lazy OkHttp client enforces server origin, trust, URL normalization and bounded idle connections. #api #network #okhttp #security
+- Open [**API test fixtures**](map-api-test-fixtures.md) to learn about: TestApi supplies isolated client, transport and JSON helpers for JVM and device tests. #api #testing
 
 ## By topic
 
 ### #api
 - Open [**Never make Start or Stop wait for the server**](../../data-and-offline/practice-never-wait-for-server-on-start-stop.md) — Start and Stop change state on the phone at once and queue the change. Pause, Resume and session actions wait for the server. No sync engine.
 - Open [**Typed API resources and request contracts**](map-typed-api-resources-and-request-contracts.md) — TokklApi resource groups fix request shapes, typed answers and module boundaries.
-- Open [**Ordered entry sending and refusals**](../../data-and-offline/change-queue/map-ordered-entry-sending-and-refusals.md) — Oldest-first HTTP delivery, retry boundaries, held refusals and reauthentication.
+- Open [**Account settings loading and refresh**](../../data-and-offline/account-settings-and-time/map-account-settings-loading-and-refresh.md) — Process-wide settings loading and account refresh preserve local changes made during server reads.
 ### #network
 - Open [**Typed API resources and request contracts**](map-typed-api-resources-and-request-contracts.md) — TokklApi resource groups fix request shapes, typed answers and module boundaries.
 - Open [**Tokkl and Toggl API endpoints, auth and Tokkl-only extensions**](../map-tokkl-toggl-api.md) — Tokkl speaks a subset of Toggl API v9 at /api/v9 and Reports v3 at /reports/api/v3 with Basic auth, plus Tokkl-only fields and endpoints.

@@ -10,9 +10,11 @@ tags:
   - offline
 kk_schema_version: 3
 kk_id: map-account-timer-state-lifetime
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:11'
 kk_relates_to:
-  - map-account-cache-and-capabilities
+  - map-account-cache-storage-and-history-window
+  - map-capability-probes-and-persisted-feature-flags
   - map-timer-state-acceptance-and-persistence
   - map-online-timer-actions-and-native-control-failures
   - map-timer-event-stream-and-service-lifetime
@@ -24,10 +26,15 @@ kk_confidence: high
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../account-cache/map-capability-probes-and-persisted-feature-flags.md)
+- Related: [map-account-cache-storage-and-history-window](../account-cache/map-account-cache-storage-and-history-window.md)
+- Related: [map-capability-probes-and-persisted-feature-flags](../account-cache/map-capability-probes-and-persisted-feature-flags.md)
 - Related: [map-timer-state-acceptance-and-persistence](map-timer-state-acceptance-and-persistence.md)
 - Related: [map-online-timer-actions-and-native-control-failures](map-online-timer-actions-and-native-control-failures.md)
 - Related: [map-timer-event-stream-and-service-lifetime](map-timer-event-stream-and-service-lifetime.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:11
+<!-- kk:citations:end -->

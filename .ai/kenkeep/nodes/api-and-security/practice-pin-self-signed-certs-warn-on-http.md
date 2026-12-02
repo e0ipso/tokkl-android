@@ -11,8 +11,9 @@ kk_schema_version: 3
 kk_id: practice-pin-self-signed-certs-warn-on-http
 kk_derived_from:
   - docs/PRD.md
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:14'
 kk_relates_to:
-  - map-api-client-shared-okhttp-serverurl-and-errors
+  - map-shared-http-client-and-configured-server-security
   - map-connection-trust-store-pinning-and-prompts
 kk_depends_on: []
 kk_confidence: high
@@ -25,17 +26,16 @@ Plain `http://` works only after a warning stronger than the self-signed one. Th
 
 The app keeps the token or password encrypted with a key in the Android Keystore (S5). Client certificates (mTLS) are out of scope.
 
+<!-- kk:related:start -->
+# Related
+
+- Related: [map-shared-http-client-and-configured-server-security](api-client/map-shared-http-client-and-configured-server-security.md)
+- Related: [map-connection-trust-store-pinning-and-prompts](map-connection-trust-store-pinning-and-prompts.md)
+<!-- kk:related:end -->
+
 <!-- kk:citations:start -->
 # Citations
 
 [1] [docs/PRD.md](../../../../docs/PRD.md)
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:14
 <!-- kk:citations:end -->
-<!-- kk:related:start -->
-# Related
-
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-execution-retries-and-errors](api-client/map-api-execution-retries-and-errors.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-test-fixtures](api-client/map-api-test-fixtures.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-shared-http-client-and-configured-server-security](api-client/map-shared-http-client-and-configured-server-security.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-typed-api-resources-and-request-contracts](api-client/map-typed-api-resources-and-request-contracts.md)
-- Related: [map-connection-trust-store-pinning-and-prompts](map-connection-trust-store-pinning-and-prompts.md)
-<!-- kk:related:end -->

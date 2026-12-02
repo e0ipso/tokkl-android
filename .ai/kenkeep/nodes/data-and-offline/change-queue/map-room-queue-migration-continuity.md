@@ -12,9 +12,10 @@ kk_schema_version: 3
 kk_id: map-room-queue-migration-continuity
 kk_derived_from:
   - '9c8de91d-411b-498c-b4ed-241fabaa877e:map:1'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:21'
 kk_relates_to:
   - map-offline-entry-mutations-and-local-id-mapping
-  - map-account-cache-and-capabilities
+  - map-account-cache-storage-and-history-window
 kk_depends_on: []
 kk_confidence: high
 ---
@@ -24,13 +25,12 @@ Version 5 adds `pending_changes.held` and `pending_changes.refusal`; version 6 a
 # Related
 
 - Related: [map-offline-entry-mutations-and-local-id-mapping](map-offline-entry-mutations-and-local-id-mapping.md)
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../account-cache/map-capability-probes-and-persisted-feature-flags.md)
+- Related: [map-account-cache-storage-and-history-window](../account-cache/map-account-cache-storage-and-history-window.md)
 <!-- kk:related:end -->
 
 <!-- kk:citations:start -->
 # Citations
 
 [1] 9c8de91d-411b-498c-b4ed-241fabaa877e:map:1
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:21
 <!-- kk:citations:end -->

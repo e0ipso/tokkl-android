@@ -11,6 +11,8 @@ dependencies {
     implementation(project(":core:cache"))
     implementation(project(":core:catalog"))
     implementation(project(":core:navigation"))
+    // The chime note asks for the notification permission.
+    implementation(libs.androidx.activity.compose)
 
     // PomodoroDefaultsUiTest draws edge to edge through androidx.core's WindowCompat, which
     // comes with activity.
