@@ -12,9 +12,11 @@ kk_schema_version: 3
 kk_id: map-timer-list-and-calendar-preference-sync
 kk_derived_from:
   - 'b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:50'
 kk_relates_to:
   - practice-check-capabilities-not-server-version
-  - map-account-cache-and-capabilities
+  - map-account-refresh-steps-and-preference-readers
+  - map-capability-probes-and-persisted-feature-flags
 kk_depends_on: []
 kk_confidence: medium
 ---
@@ -24,13 +26,13 @@ kk_confidence: medium
 # Related
 
 - Related: [practice-check-capabilities-not-server-version](../../api-and-security/practice-check-capabilities-not-server-version.md)
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../../data-and-offline/account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../../data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
+- Related: [map-account-refresh-steps-and-preference-readers](../../data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md)
+- Related: [map-capability-probes-and-persisted-feature-flags](../../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
 <!-- kk:related:end -->
 
 <!-- kk:citations:start -->
 # Citations
 
 [1] b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:50
 <!-- kk:citations:end -->

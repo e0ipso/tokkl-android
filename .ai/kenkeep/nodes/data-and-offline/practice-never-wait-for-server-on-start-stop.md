@@ -12,8 +12,9 @@ kk_schema_version: 3
 kk_id: practice-never-wait-for-server-on-start-stop
 kk_derived_from:
   - docs/PRD.md
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:12'
 kk_relates_to:
-  - map-timer-state-holder-and-sync-service
+  - map-online-timer-actions-and-native-control-failures
   - map-ordered-entry-sending-and-refusals
   - map-offline-entry-mutations-and-local-id-mapping
 kk_depends_on: []
@@ -29,18 +30,17 @@ The app has no sync engine and no full local copy of the account. The server is 
 
 Reports and history older than the cache need the server. With no connection the reports screen says so instead of showing stale numbers (R5).
 
+<!-- kk:related:start -->
+# Related
+
+- Related: [map-online-timer-actions-and-native-control-failures](timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
+- Related: [map-ordered-entry-sending-and-refusals](change-queue/map-ordered-entry-sending-and-refusals.md)
+- Related: [map-offline-entry-mutations-and-local-id-mapping](change-queue/map-offline-entry-mutations-and-local-id-mapping.md)
+<!-- kk:related:end -->
+
 <!-- kk:citations:start -->
 # Citations
 
 [1] [docs/PRD.md](../../../../docs/PRD.md)
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:12
 <!-- kk:citations:end -->
-<!-- kk:related:start -->
-# Related
-
-- Related: [map-timer-state-holder-and-sync-service → map-account-timer-state-lifetime](timer-state-and-sync/map-account-timer-state-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-online-timer-actions-and-native-control-failures](timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-event-stream-and-service-lifetime](timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-state-acceptance-and-persistence](timer-state-and-sync/map-timer-state-acceptance-and-persistence.md)
-- Related: [map-ordered-entry-sending-and-refusals](change-queue/map-ordered-entry-sending-and-refusals.md)
-- Related: [map-offline-entry-mutations-and-local-id-mapping](change-queue/map-offline-entry-mutations-and-local-id-mapping.md)
-<!-- kk:related:end -->

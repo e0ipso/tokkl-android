@@ -12,8 +12,10 @@ kk_schema_version: 3
 kk_id: map-quick-settings-tile-default-listening-and-cached-actions
 kk_derived_from:
   - '9c8de91d-411b-498c-b4ed-241fabaa877e:map:3'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:40'
 kk_relates_to:
-  - map-timer-state-holder-and-sync-service
+  - map-account-timer-state-lifetime
+  - map-online-timer-actions-and-native-control-failures
   - map-ordered-entry-sending-and-refusals
   - map-offline-entry-mutations-and-local-id-mapping
   - practice-never-wait-for-server-on-start-stop
@@ -29,10 +31,8 @@ While the server's chain is paused the tile is inactive and a tap resumes it. Re
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-timer-state-holder-and-sync-service → map-account-timer-state-lifetime](../data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-online-timer-actions-and-native-control-failures](../data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-event-stream-and-service-lifetime](../data-and-offline/timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-state-acceptance-and-persistence](../data-and-offline/timer-state-and-sync/map-timer-state-acceptance-and-persistence.md)
+- Related: [map-account-timer-state-lifetime](../data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md)
+- Related: [map-online-timer-actions-and-native-control-failures](../data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
 - Related: [map-ordered-entry-sending-and-refusals](../data-and-offline/change-queue/map-ordered-entry-sending-and-refusals.md)
 - Related: [map-offline-entry-mutations-and-local-id-mapping](../data-and-offline/change-queue/map-offline-entry-mutations-and-local-id-mapping.md)
 - Related: [practice-never-wait-for-server-on-start-stop](../data-and-offline/practice-never-wait-for-server-on-start-stop.md)
@@ -42,4 +42,5 @@ While the server's chain is paused the tile is inactive and a tap resumes it. Re
 # Citations
 
 [1] 9c8de91d-411b-498c-b4ed-241fabaa877e:map:3
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:40
 <!-- kk:citations:end -->

@@ -13,9 +13,11 @@ kk_id: practice-check-capabilities-not-server-version
 kk_derived_from:
   - docs/PRD.md
   - '9c8de91d-411b-498c-b4ed-241fabaa877e:practice:2'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:13'
 kk_relates_to:
-  - map-account-cache-and-capabilities
-  - map-timer-state-holder-and-sync-service
+  - map-capability-probes-and-persisted-feature-flags
+  - map-account-refresh-steps-and-preference-readers
+  - map-timer-event-stream-and-service-lifetime
 kk_depends_on: []
 kk_confidence: high
 ---
@@ -32,13 +34,9 @@ The `favorites` flag follows Tokkl's `role` in `/me`. It also covers Tokkl's oth
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../data-and-offline/account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
-- Related: [map-timer-state-holder-and-sync-service → map-account-timer-state-lifetime](../data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-online-timer-actions-and-native-control-failures](../data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-event-stream-and-service-lifetime](../data-and-offline/timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-state-acceptance-and-persistence](../data-and-offline/timer-state-and-sync/map-timer-state-acceptance-and-persistence.md)
+- Related: [map-capability-probes-and-persisted-feature-flags](../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
+- Related: [map-account-refresh-steps-and-preference-readers](../data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md)
+- Related: [map-timer-event-stream-and-service-lifetime](../data-and-offline/timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md)
 <!-- kk:related:end -->
 
 <!-- kk:citations:start -->
@@ -46,4 +44,5 @@ The `favorites` flag follows Tokkl's `role` in `/me`. It also covers Tokkl's oth
 
 [1] [docs/PRD.md](../../../../docs/PRD.md)
 [2] 9c8de91d-411b-498c-b4ed-241fabaa877e:practice:2
+[3] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:13
 <!-- kk:citations:end -->

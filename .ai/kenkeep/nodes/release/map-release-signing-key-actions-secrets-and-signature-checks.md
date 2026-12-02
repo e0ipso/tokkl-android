@@ -11,9 +11,10 @@ tags:
   - ci
 kk_schema_version: 3
 kk_id: map-release-signing-key-actions-secrets-and-signature-checks
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:32'
 kk_relates_to:
-  - practice-reproducible-builds-project-key
+  - practice-sign-releases-and-verify-optimized-apks
   - practice-own-version-from-v0-1-0-tag
   - map-fdroid-metadata-release-artifacts
 kk_depends_on: []
@@ -44,9 +45,13 @@ F-Droid's `AllowedAPKSigningKeys` takes the certificate's SHA-256 in lower-case 
 <!-- kk:related:start -->
 # Related
 
-- Related: [practice-reproducible-builds-project-key → practice-compare-clean-unsigned-release-builds](reproducible-builds/practice-compare-clean-unsigned-release-builds.md)
-- Related: [practice-reproducible-builds-project-key → practice-pin-ci-actions-and-run-the-android-matrix](reproducible-builds/practice-pin-ci-actions-and-run-the-android-matrix.md)
-- Related: [practice-reproducible-builds-project-key → practice-sign-releases-and-verify-optimized-apks](reproducible-builds/practice-sign-releases-and-verify-optimized-apks.md)
+- Related: [practice-sign-releases-and-verify-optimized-apks](reproducible-builds/practice-sign-releases-and-verify-optimized-apks.md)
 - Related: [practice-own-version-from-v0-1-0-tag](practice-own-version-from-v0-1-0-tag.md)
 - Related: [map-fdroid-metadata-release-artifacts](map-fdroid-metadata-release-artifacts.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:32
+<!-- kk:citations:end -->

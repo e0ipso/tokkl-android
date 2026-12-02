@@ -13,7 +13,8 @@ tags:
   - ui
 kk_schema_version: 3
 kk_id: practice-screenshot-references-on-tokkl-api36
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:6'
 kk_relates_to:
   - practice-use-the-instrumented-runner-and-its-device-selection
   - practice-use-the-pinned-test-server-and-tls-proxies
@@ -23,12 +24,14 @@ kk_relates_to:
 kk_depends_on: []
 kk_confidence: high
 ---
-`app/src/androidTest/java/com/github/e0ipso/tokkl/ui/screenshot/ScreenshotTest.kt` holds the abstract `ScreenshotTest` and one subclass per theme and font scale: `LightScreenshotTest`, `DarkScreenshotTest`, `LightLargestFontScreenshotTest` and `DarkLargestFontScreenshotTest`. Each class captures 25 cases, so there are 100 references, recorded on 2026-10-25 and, for the Pomodoro and the alarm captures and the pages beside them that changed, again on 2026-10-28: sign-in with each method, the Timer page's List view with the idle timer, its Calendar view on one day under the week's strip with a running entry, both views' totals header, Settings, Licences, the Summary, Detailed and Weekly report tabs, Projects, Clients, Tags, the More sheet, the http warning, the certificate prompt, the Pomodoro start form, overtime and alarm (each also scrolled to its actions; they draw the server's state through `PomodoroPageState` and `PomodoroAlarmContent`, with a fixed held state), and two captures in a wider window forced with `DeviceConfigurationOverride.WindowSize`: the List view beside the navigation rail on a medium window, and the entry form beside the history on an expanded one. `ReferenceImages` shrinks each capture to a third in each direction, averaging 3x3 blocks, and compares it with its PNG in `app/src/androidTest/assets/screenshots/`. A pixel counts as different when any channel differs by more than 8, and up to 20 such pixels pass. Run the four classes with:
+`app/src/androidTest/java/com/github/e0ipso/tokkl/ui/screenshot/ScreenshotTest.kt` holds the abstract `ScreenshotTest` and one subclass per theme and font scale: `LightScreenshotTest`, `DarkScreenshotTest`, `LightLargestFontScreenshotTest` and `DarkLargestFontScreenshotTest`. Each class captures 28 cases, so there are 112 references: sign-in with each method, the Timer page's List view with the idle timer, its Calendar view on one day under the week's strip with a running entry, both views' totals header, Settings, Licences, the Summary, Detailed and Weekly report tabs, Projects, Clients, Tags, the More sheet, the http warning, the certificate prompt, the Pomodoro start form, overtime and alarm (each also scrolled to its actions; they draw the server's state through `PomodoroPageState` and `PomodoroAlarmContent`, with a fixed held state), the start form with a Work length over its limit, the Work default's dialog in Settings, and three captures in a window forced with `DeviceConfigurationOverride.WindowSize`: the List view beside the navigation rail on a medium window, the entry form beside the history on an expanded one, and the Pomodoro start form in a 320 dp window, with its cards in one column. `ReferenceImages` shrinks each capture to a third in each direction, averaging 3x3 blocks, and compares it with its PNG in `app/src/androidTest/assets/screenshots/`. A pixel counts as different when any channel differs by more than 8, and up to 20 such pixels pass. Run the four classes with:
 
 ```sh
 TOKKL_TEST_AVD=tokkl-api36 scripts/instrumented-tests.sh \
   -Pandroid.testInstrumentationRunnerArguments.package=com.github.e0ipso.tokkl.ui.screenshot
 ```
+
+The Timer and Pomodoro widget screenshot classes in the `widget` package compare their captures through the same `ReferenceImages`, also only on API 36.
 
 A capture that differs from its reference, or has none, fails its test. The capture and a diff, with the differing pixels in magenta, land in `actual/` and `diff/` under `app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/<device>/screenshots/`. Look at every capture and diff, copy only the reviewed captures from `actual/` into `app/src/androidTest/assets/screenshots/`, and run the classes again.
 
@@ -47,3 +50,9 @@ Keep the captures deterministic. The reports capture uses a fixed week and a fix
 - Related: [practice-account-for-emulator-recording-and-screenshot-quirks](emulator-runtime/practice-account-for-emulator-recording-and-screenshot-quirks.md)
 - Related: [map-design-foundation-spacing-shapes-type-brand](../design/map-design-foundation-spacing-shapes-type-brand.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:6
+<!-- kk:citations:end -->

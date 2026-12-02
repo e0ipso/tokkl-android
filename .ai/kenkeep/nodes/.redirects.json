@@ -19,6 +19,10 @@
     "map-catalog-form-restoration-and-project-tasks",
     "map-catalog-repositories-and-server-mutations"
   ],
+  "map-catalog-repositories-and-server-mutations": [
+    "map-catalog-server-repositories-and-the-refresh-after-a-change",
+    "map-serverproblem-wording-catalogpage-and-confirmdialog"
+  ],
   "map-change-queue-sends-entry-changes-in-order": [
     "map-offline-entry-mutations-and-local-id-mapping",
     "map-ordered-entry-sending-and-refusals",
@@ -27,6 +31,14 @@
     "map-queued-delete-and-short-stop-undo",
     "map-room-queue-migration-continuity",
     "map-cached-entity-picker-and-offline-creation"
+  ],
+  "map-core-and-feature-module-boundaries": [
+    "map-core-module-layers-and-exposed-dependencies",
+    "map-feature-modules-their-koin-modules-and-top-level-pages"
+  ],
+  "map-core-model-and-typed-ids": [
+    "map-core-model-types-and-entry-timing",
+    "map-typed-ids-and-boundary-mappings-to-core-model"
   ],
   "map-gradle-build-sdk-levels-kotlin-and-memory": [
     "map-app-composition-and-lifecycle-hooks",
@@ -45,6 +57,11 @@
     "map-navigation-route-serialization-and-feature-registration",
     "map-navigation-stores-and-restored-session-guard",
     "map-external-navigation-requests-and-intent-consumption"
+  ],
+  "map-signed-in-navigation-chrome-and-adaptive-windows": [
+    "map-top-level-pages-the-bottom-bar-and-back-behaviour",
+    "map-navigation-host-feature-contracts-badges-frame-contributions-and-timerframe",
+    "map-window-size-classes-and-adaptive-layouts"
   ],
   "map-signin-session-settings-and-navigation-host": [
     "map-sign-in-request-and-credential-admission",
@@ -73,6 +90,10 @@
     "map-account-timer-state-lifetime",
     "map-online-timer-actions-and-native-control-failures",
     "map-timer-event-stream-and-service-lifetime"
+  ],
+  "map-ui-components-and-compose-layout-gotchas": [
+    "map-shared-ui-components-topbar-errorbanner-scene-and-scrollawaycolumn",
+    "map-compose-layout-gotchas-keyboard-full-width-dialogs-sheets-and-labels"
   ],
   "practice-emulator-plain-aosp-image-headless": [
     "practice-choose-plain-aosp-images-and-compatible-renderers",

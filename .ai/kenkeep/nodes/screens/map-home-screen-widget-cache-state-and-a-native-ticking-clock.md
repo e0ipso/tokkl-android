@@ -13,8 +13,10 @@ kk_schema_version: 3
 kk_id: map-home-screen-widget-cache-state-and-a-native-ticking-clock
 kk_derived_from:
   - '9c8de91d-411b-498c-b4ed-241fabaa877e:map:2'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:38'
 kk_relates_to:
-  - map-timer-state-holder-and-sync-service
+  - map-account-timer-state-lifetime
+  - map-online-timer-actions-and-native-control-failures
   - practice-never-wait-for-server-on-start-stop
   - map-ordered-entry-sending-and-refusals
   - map-offline-entry-mutations-and-local-id-mapping
@@ -29,15 +31,13 @@ Day totals use the Timer page’s `countedTimerEntries`: an entry belongs to its
 
 Start, ordinary Stop and template starts use `ChangeQueue` offline. Start and the template chips carry the account name the widget state was drawn for (`WidgetState.Ready.account`), and `StartTimerAction` starts nothing for another account or none. Pause, Resume and Stop while paused go to the server and need a connection; Resume and Stop while paused carry the account and revision they were drawn for; Pause carries the entry id and sends the revision `TimerRevisions.forPause` chooses when it runs. `WidgetActions` stops a running entry on the phone before the Glance callback returns, and hands the server actions to the same expedited `TimerActionWorker` as the notification's (`sendTimerAction`), which checks the target when it runs and sends once, so the process lives until the server answers. Pause is hidden during a session. Signed out opens sign-in.
 
-`WidgetSync` follows state changes and stores separate redraw keys for each provider. It lives as long as the process and follows its keys through core:platform's `collectDurably`, with only the newest key kept (`latestOnly`): a failed read of the state reads it again, and a failed redraw tries the same key again, each after a wait of one second doubling up to two minutes, while the newest key waits. A failure of the disk or the database (`IOException`, `SQLiteException`) is expected; any other exception goes to the phone's log first. Cancellation ends it. `PomodoroWidgetSyncTest` pins both retries, and `CollectDurablyTest` the waits. `TimerWidgetHook` (after the reminder's hook in the app's hook order) builds the Timer widget's `WidgetSync` when it runs at process start, with its `WidgetStore` and a `GlanceRedraw`, the `WidgetRedraw` that asks Glance to draw every placed widget again; Koin holds no `WidgetSync` of its own. Native Chronometers tick elapsed time and applicable totals in the launcher; `updatePeriodMillis` is zero, with no periodic widget work.
+`WidgetSync` follows state changes and stores separate redraw keys for each provider. It lives as long as the process and follows its keys through core:platform's `collectDurably`, with only the newest key kept (`latestOnly`): a failed read of the state reads it again, and a failed redraw tries the same key again, each after a wait of one second doubling up to two minutes, while the newest key waits. A failure of the disk or the database (`IOException`, `SQLiteException`) is expected; any other exception goes to the phone's log first. Cancellation ends it. `PomodoroWidgetSyncTest` pins both retries, and `CollectDurablyTest` the waits. `TimerWidgetHook` (after the reminder's and the chime's hooks in the app's hook order) builds the Timer widget's `WidgetSync` when it runs at process start, with its `WidgetStore` and a `GlanceRedraw`, the `WidgetRedraw` that asks Glance to draw every placed widget again; Koin holds no `WidgetSync` of its own. Native Chronometers tick elapsed time and applicable totals in the launcher; `updatePeriodMillis` is zero, with no periodic widget work.
 
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-timer-state-holder-and-sync-service → map-account-timer-state-lifetime](../data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-online-timer-actions-and-native-control-failures](../data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-event-stream-and-service-lifetime](../data-and-offline/timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-state-acceptance-and-persistence](../data-and-offline/timer-state-and-sync/map-timer-state-acceptance-and-persistence.md)
+- Related: [map-account-timer-state-lifetime](../data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md)
+- Related: [map-online-timer-actions-and-native-control-failures](../data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
 - Related: [practice-never-wait-for-server-on-start-stop](../data-and-offline/practice-never-wait-for-server-on-start-stop.md)
 - Related: [map-ordered-entry-sending-and-refusals](../data-and-offline/change-queue/map-ordered-entry-sending-and-refusals.md)
 - Related: [map-offline-entry-mutations-and-local-id-mapping](../data-and-offline/change-queue/map-offline-entry-mutations-and-local-id-mapping.md)
@@ -49,4 +49,5 @@ Start, ordinary Stop and template starts use `ChangeQueue` offline. Start and th
 # Citations
 
 [1] 9c8de91d-411b-498c-b4ed-241fabaa877e:map:2
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:38
 <!-- kk:citations:end -->

@@ -11,10 +11,13 @@ tags:
   - battery
 kk_schema_version: 3
 kk_id: map-pomodoro-home-screen-widget
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:39'
 kk_relates_to:
   - map-home-screen-widget-cache-state-and-a-native-ticking-clock
-  - map-timer-state-holder-and-sync-service
+  - map-account-timer-state-lifetime
+  - map-online-timer-actions-and-native-control-failures
+  - map-timer-state-acceptance-and-persistence
   - map-pomodoro-phase-alarms-and-rearming
 kk_depends_on: []
 kk_confidence: high
@@ -27,9 +30,14 @@ The launcher ticks the native clock. `WidgetSync` uses a separate redraw key and
 # Related
 
 - Related: [map-home-screen-widget-cache-state-and-a-native-ticking-clock](map-home-screen-widget-cache-state-and-a-native-ticking-clock.md)
-- Related: [map-timer-state-holder-and-sync-service → map-account-timer-state-lifetime](../data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-online-timer-actions-and-native-control-failures](../data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-event-stream-and-service-lifetime](../data-and-offline/timer-state-and-sync/map-timer-event-stream-and-service-lifetime.md)
-- Related: [map-timer-state-holder-and-sync-service → map-timer-state-acceptance-and-persistence](../data-and-offline/timer-state-and-sync/map-timer-state-acceptance-and-persistence.md)
+- Related: [map-account-timer-state-lifetime](../data-and-offline/timer-state-and-sync/map-account-timer-state-lifetime.md)
+- Related: [map-online-timer-actions-and-native-control-failures](../data-and-offline/timer-state-and-sync/map-online-timer-actions-and-native-control-failures.md)
+- Related: [map-timer-state-acceptance-and-persistence](../data-and-offline/timer-state-and-sync/map-timer-state-acceptance-and-persistence.md)
 - Related: [map-pomodoro-phase-alarms-and-rearming](../data-and-offline/map-pomodoro-phase-alarms-and-rearming.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:39
+<!-- kk:citations:end -->

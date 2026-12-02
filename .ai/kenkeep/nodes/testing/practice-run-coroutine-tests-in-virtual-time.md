@@ -1,9 +1,10 @@
 ---
 type: practice
-title: Run JVM coroutine tests in virtual time, and never sleep
+title: 'Run JVM coroutine tests in virtual time, and never sleep'
 description: >-
-  JVM tests use runTest and MainDispatcherRule from core:platform's test fixtures. Time passes by
-  advancing the test scheduler, not by Thread.sleep; real waits stay only for a real server or thread.
+  JVM tests use runTest and MainDispatcherRule from core:platform's test
+  fixtures. Time passes by advancing the test scheduler, not by Thread.sleep;
+  real waits stay only for a real server or thread.
 tags:
   - testing
   - kotlin
@@ -11,9 +12,12 @@ tags:
 kk_schema_version: 3
 kk_id: practice-run-coroutine-tests-in-virtual-time
 kk_derived_from:
-  - core/platform/src/testFixtures/java/com/github/e0ipso/tokkl/platform/MainDispatcherRule.kt
+  - >-
+    core/platform/src/testFixtures/java/com/github/e0ipso/tokkl/platform/MainDispatcherRule.kt
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:5'
 kk_relates_to:
-  - map-gradle-build-sdk-levels-kotlin-and-memory
+  - map-shared-test-fixtures-and-module-move-verification
+  - map-build-conventions-resources-and-android-api-compatibility
   - practice-isolate-all-known-failing-tests-before-full-suite-validation
 kk_depends_on: []
 kk_confidence: high
@@ -25,3 +29,18 @@ A view model test that stands a thread in for the main thread uses `MainDispatch
 Never call `Thread.sleep`, and never poll with `System.nanoTime`. Where a test once waited "long enough" to show that nothing happened, `settle` the same time: production timeouts such as the `withTimeoutOrNull` in the timer's `settle` (`TimerTaps.kt`) then fire exactly when they would. A production parameter that only lets a test replace `delay`, such as the Pomodoro widget deadline's old `wait` or the timer stream's old `TimerSyncClock`, is a test seam: drop it and drive `delay` with the test scheduler, with a `Clock` that reads `testScheduler.currentTime`. `TimerSyncLifecycleTest` gives `TimerSync` a scope on an `UnconfinedTestDispatcher` and `now = { scheduler.currentTime }`, so each call takes effect before it returns and the watchdog and backoff run only as far as the test advances.
 
 Virtual time cannot wait for another thread: inside `runTest`, a `withTimeout` around an answer from MockWebServer on `Dispatchers.IO`, or from a real executor, ends at once. Such a wait stays in `runBlocking`. `HistoryViewModelTest`, `CalendarViewModelTest`, `RunningEntryEditorTest`, `SyncStatusTest` and `CallCancellationTest` still wait with `withTimeout` there, and `ChangeSenderTest`'s Retry-After test checks a real one-second wait against the server, while its stop test waits 300 ms in `runBlocking` for a drain held on a real thread.
+
+<!-- kk:related:start -->
+# Related
+
+- Related: [map-shared-test-fixtures-and-module-move-verification](../build-and-tooling/android-build/gradle-and-modules/map-shared-test-fixtures-and-module-move-verification.md)
+- Related: [map-build-conventions-resources-and-android-api-compatibility](../build-and-tooling/android-build/gradle-and-modules/map-build-conventions-resources-and-android-api-compatibility.md)
+- Related: [practice-isolate-all-known-failing-tests-before-full-suite-validation](../practice-isolate-all-known-failing-tests-before-full-suite-validation.md)
+<!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] [core/platform/src/testFixtures/java/com/github/e0ipso/tokkl/platform/MainDispatcherRule.kt](../../../../core/platform/src/testFixtures/java/com/github/e0ipso/tokkl/platform/MainDispatcherRule.kt)
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:practice:5
+<!-- kk:citations:end -->

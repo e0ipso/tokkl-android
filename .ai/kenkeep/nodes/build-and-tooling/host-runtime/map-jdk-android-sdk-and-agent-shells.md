@@ -11,12 +11,13 @@ tags:
   - build
 kk_schema_version: 3
 kk_id: map-jdk-android-sdk-and-agent-shells
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:5'
 kk_relates_to: []
 kk_depends_on: []
 kk_confidence: high
 ---
-On this machine the Temurin JDK 21 lives in `~/.local/share/jdk/21` and the Android SDK in `~/Android/Sdk`. One file, `~/.config/android-env.sh`, sets `JAVA_HOME`, `ANDROID_HOME` and `PATH`. `~/.profile` sources it, and so does the top of `~/.bashrc`, above the check that returns early for non-interactive shells. Everything installs under `$HOME` with no root. The versions are Temurin JDK 21.0.12.1+1, command-line tools 23.0, platform-tools 37.0.1, `platforms;android-37.0` revision 2, build-tools 36.0.0, emulator 37.2.12, and the system images `system-images;android-36;default;x86_64` revision 2 and `system-images;android-31;default;x86_64` revision 5. Google publishes a SHA-256 only for command-line tools 22.0 (build 15859902), so that archive's `sdkmanager` installs everything else, 23.0 included. These packages need only `android-sdk-license` from `--licenses`:
+On this machine the Temurin JDK 21 lives in `~/.local/share/jdk/21` and the Android SDK in `~/Android/Sdk`. One file, `~/.config/android-env.sh`, sets `JAVA_HOME`, `ANDROID_HOME` and `PATH`. `~/.profile` sources it, and so does the top of `~/.bashrc`, above the check that returns early for non-interactive shells. Everything installs under `$HOME` with no root. The versions are Temurin JDK 21.0.12.1+1, command-line tools 23.0, platform-tools 37.0.1, `platforms;android-37.0` revision 2, build-tools 36.0.0, emulator 37.2.12, and the system images `system-images;android-36;default;x86_64` revision 2 and `system-images;android-31;default;x86_64` revision 3. Google publishes a SHA-256 only for command-line tools 22.0 (build 15859902), so that archive's `sdkmanager` installs everything else, 23.0 included. These packages need only `android-sdk-license` from `--licenses`:
 
 ```sh
 tmp=$(mktemp -d)
@@ -43,3 +44,9 @@ To upgrade the JDK, unpack the new release next to the old one and point the `21
 Claude Code's Bash tool resets `PATH` to the `PATH` of the Claude Code process, so agent shells never get the JDK and SDK directories, even when `JAVA_HOME` and `ANDROID_HOME` are set. That `PATH` does include `~/.local/bin`. There, `java`, `adb`, `sdkmanager`, `avdmanager` and `emulator` are symlinks to `~/.local/libexec/android-env/tool-wrapper`, which sources `android-env.sh` and runs the real tool. Symlinking a tool directly breaks `sdkmanager` and `avdmanager`, because they find the SDK from their own path.
 
 A shell that reads neither file, such as one under `claude -p`, has no `JAVA_HOME` or `ANDROID_HOME`. A Gradle build there needs `ANDROID_HOME` set by hand or `sdk.dir` in `local.properties`, which `.gitignore` already ignores.
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:5
+<!-- kk:citations:end -->

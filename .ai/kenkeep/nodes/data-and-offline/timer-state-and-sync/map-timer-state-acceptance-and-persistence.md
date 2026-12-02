@@ -10,9 +10,11 @@ tags:
   - offline
 kk_schema_version: 3
 kk_id: map-timer-state-acceptance-and-persistence
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:25'
 kk_relates_to:
-  - map-account-cache-and-capabilities
+  - map-account-cache-storage-and-history-window
+  - map-capability-probes-and-persisted-feature-flags
   - map-runningcheck-guarded-background-current-entry-refresh
   - map-tokkl-toggl-api
   - map-account-timer-state-lifetime
@@ -26,12 +28,17 @@ kk_confidence: high
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../account-cache/map-capability-probes-and-persisted-feature-flags.md)
+- Related: [map-account-cache-storage-and-history-window](../account-cache/map-account-cache-storage-and-history-window.md)
+- Related: [map-capability-probes-and-persisted-feature-flags](../account-cache/map-capability-probes-and-persisted-feature-flags.md)
 - Related: [map-runningcheck-guarded-background-current-entry-refresh](../map-runningcheck-guarded-background-current-entry-refresh.md)
 - Related: [map-tokkl-toggl-api](../../api-and-security/map-tokkl-toggl-api.md)
 - Related: [map-account-timer-state-lifetime](map-account-timer-state-lifetime.md)
 - Related: [map-online-timer-actions-and-native-control-failures](map-online-timer-actions-and-native-control-failures.md)
 - Related: [map-timer-event-stream-and-service-lifetime](map-timer-event-stream-and-service-lifetime.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:25
+<!-- kk:citations:end -->

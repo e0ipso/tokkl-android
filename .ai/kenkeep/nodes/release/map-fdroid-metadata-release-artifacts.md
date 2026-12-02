@@ -13,9 +13,11 @@ kk_id: map-fdroid-metadata-release-artifacts
 kk_derived_from:
   - docs/PRD.md
   - fdroid/README.md
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:31'
 kk_relates_to:
   - map-release-signing-key-actions-secrets-and-signature-checks
-  - practice-reproducible-builds-project-key
+  - practice-compare-clean-unsigned-release-builds
+  - practice-sign-releases-and-verify-optimized-apks
   - map-app-id-license-android-versions
   - map-oom-kill-ends-agent-session
 kk_depends_on: []
@@ -33,19 +35,20 @@ The store text names only Tokkl. On 2026-10-26 the owner decided not to mention 
 
 Nothing is submitted yet. Submitting means a merge request to gitlab.com/fdroid/fdroiddata that adds the recipe, and it waits for the owner's go-ahead.
 
+<!-- kk:related:start -->
+# Related
+
+- Related: [map-release-signing-key-actions-secrets-and-signature-checks](map-release-signing-key-actions-secrets-and-signature-checks.md)
+- Related: [practice-compare-clean-unsigned-release-builds](reproducible-builds/practice-compare-clean-unsigned-release-builds.md)
+- Related: [practice-sign-releases-and-verify-optimized-apks](reproducible-builds/practice-sign-releases-and-verify-optimized-apks.md)
+- Related: [map-app-id-license-android-versions](map-app-id-license-android-versions.md)
+- Related: [map-oom-kill-ends-agent-session](../build-and-tooling/host-runtime/map-oom-kill-ends-agent-session.md)
+<!-- kk:related:end -->
+
 <!-- kk:citations:start -->
 # Citations
 
 [1] [docs/PRD.md](../../../../docs/PRD.md)
 [2] [fdroid/README.md](../../../../fdroid/README.md)
+[3] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:31
 <!-- kk:citations:end -->
-<!-- kk:related:start -->
-# Related
-
-- Related: [map-release-signing-key-actions-secrets-and-signature-checks](map-release-signing-key-actions-secrets-and-signature-checks.md)
-- Related: [practice-reproducible-builds-project-key → practice-compare-clean-unsigned-release-builds](reproducible-builds/practice-compare-clean-unsigned-release-builds.md)
-- Related: [practice-reproducible-builds-project-key → practice-pin-ci-actions-and-run-the-android-matrix](reproducible-builds/practice-pin-ci-actions-and-run-the-android-matrix.md)
-- Related: [practice-reproducible-builds-project-key → practice-sign-releases-and-verify-optimized-apks](reproducible-builds/practice-sign-releases-and-verify-optimized-apks.md)
-- Related: [map-app-id-license-android-versions](map-app-id-license-android-versions.md)
-- Related: [map-oom-kill-ends-agent-session](../build-and-tooling/host-runtime/map-oom-kill-ends-agent-session.md)
-<!-- kk:related:end -->

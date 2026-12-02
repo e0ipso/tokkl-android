@@ -10,10 +10,11 @@ tags:
   - navigation
 kk_schema_version: 3
 kk_id: map-catalog-form-restoration-and-project-tasks
-kk_derived_from: []
+kk_derived_from:
+  - '65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:6'
 kk_relates_to:
   - map-catalog-page-loading-and-lifecycle
-  - map-catalog-repositories-and-server-mutations
+  - map-catalog-server-repositories-and-the-refresh-after-a-change
   - map-cached-entity-picker-and-offline-creation
 kk_depends_on: []
 kk_confidence: high
@@ -26,6 +27,12 @@ A project's form holds its tasks (P5), as the web app's `ProjectTasks` does. `pr
 # Related
 
 - Related: [map-catalog-page-loading-and-lifecycle](map-catalog-page-loading-and-lifecycle.md)
-- Related: [map-catalog-repositories-and-server-mutations](map-catalog-repositories-and-server-mutations.md)
+- Related: [map-catalog-server-repositories-and-the-refresh-after-a-change](server-mutations/map-catalog-server-repositories-and-the-refresh-after-a-change.md)
 - Related: [map-cached-entity-picker-and-offline-creation](../../data-and-offline/change-queue/map-cached-entity-picker-and-offline-creation.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 65e0cc00-946d-42ad-9ab3-2ea4609bc4cb:map:6
+<!-- kk:citations:end -->

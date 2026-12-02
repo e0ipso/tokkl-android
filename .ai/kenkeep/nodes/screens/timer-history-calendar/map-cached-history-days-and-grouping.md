@@ -13,9 +13,10 @@ kk_schema_version: 3
 kk_id: map-cached-history-days-and-grouping
 kk_derived_from:
   - 'b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0'
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:49'
 kk_relates_to:
-  - map-account-cache-and-capabilities
-  - map-account-settings-source-and-account-time
+  - map-account-cache-storage-and-history-window
+  - map-account-time-fields-and-validation
   - practice-match-web-app-behavior-account-timezone
   - map-shared-timer-and-entry-fields
 kk_depends_on: []
@@ -30,11 +31,8 @@ Both views write clock times through `formatTime` in `time/TimeOfDay.kt` in the 
 <!-- kk:related:start -->
 # Related
 
-- Related: [map-account-cache-and-capabilities → map-account-cache-storage-and-history-window](../../data-and-offline/account-cache/map-account-cache-storage-and-history-window.md)
-- Related: [map-account-cache-and-capabilities → map-account-refresh-steps-and-preference-readers](../../data-and-offline/account-cache/map-account-refresh-steps-and-preference-readers.md)
-- Related: [map-account-cache-and-capabilities → map-capability-probes-and-persisted-feature-flags](../../data-and-offline/account-cache/map-capability-probes-and-persisted-feature-flags.md)
-- Related: [map-account-settings-source-and-account-time → map-account-settings-loading-and-refresh](../../data-and-offline/account-settings-and-time/map-account-settings-loading-and-refresh.md)
-- Related: [map-account-settings-source-and-account-time → map-account-time-fields-and-validation](../../data-and-offline/account-settings-and-time/map-account-time-fields-and-validation.md)
+- Related: [map-account-cache-storage-and-history-window](../../data-and-offline/account-cache/map-account-cache-storage-and-history-window.md)
+- Related: [map-account-time-fields-and-validation](../../data-and-offline/account-settings-and-time/map-account-time-fields-and-validation.md)
 - Related: [practice-match-web-app-behavior-account-timezone](../../data-and-offline/practice-match-web-app-behavior-account-timezone.md)
 - Related: [map-shared-timer-and-entry-fields](../timer-and-entry-editing/map-shared-timer-and-entry-fields.md)
 <!-- kk:related:end -->
@@ -43,4 +41,5 @@ Both views write clock times through `formatTime` in `time/TimeOfDay.kt` in the 
 # Citations
 
 [1] b3f87464-06de-4fac-8d0a-ff4dd64ea60f:map:0
+[2] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:49
 <!-- kk:citations:end -->

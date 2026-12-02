@@ -11,10 +11,12 @@ tags:
   - offline
 kk_schema_version: 3
 kk_id: map-online-timer-actions-and-native-control-failures
-kk_derived_from: []
+kk_derived_from:
+  - '10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:16'
 kk_relates_to:
   - practice-never-wait-for-server-on-start-stop
-  - map-api-client-shared-okhttp-serverurl-and-errors
+  - map-api-execution-retries-and-errors
+  - map-typed-api-resources-and-request-contracts
   - map-tokkl-toggl-api
   - map-pomodoro-phase-alarms-and-rearming
   - map-timer-state-acceptance-and-persistence
@@ -30,12 +32,16 @@ A v9 edit of the running entry moves the server's revision, the phone's own incl
 # Related
 
 - Related: [practice-never-wait-for-server-on-start-stop](../practice-never-wait-for-server-on-start-stop.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-execution-retries-and-errors](../../api-and-security/api-client/map-api-execution-retries-and-errors.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-api-test-fixtures](../../api-and-security/api-client/map-api-test-fixtures.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-shared-http-client-and-configured-server-security](../../api-and-security/api-client/map-shared-http-client-and-configured-server-security.md)
-- Related: [map-api-client-shared-okhttp-serverurl-and-errors → map-typed-api-resources-and-request-contracts](../../api-and-security/api-client/map-typed-api-resources-and-request-contracts.md)
+- Related: [map-api-execution-retries-and-errors](../../api-and-security/api-client/map-api-execution-retries-and-errors.md)
+- Related: [map-typed-api-resources-and-request-contracts](../../api-and-security/api-client/map-typed-api-resources-and-request-contracts.md)
 - Related: [map-tokkl-toggl-api](../../api-and-security/map-tokkl-toggl-api.md)
 - Related: [map-pomodoro-phase-alarms-and-rearming](../map-pomodoro-phase-alarms-and-rearming.md)
 - Related: [map-timer-state-acceptance-and-persistence](map-timer-state-acceptance-and-persistence.md)
 - Related: [map-account-timer-state-lifetime](map-account-timer-state-lifetime.md)
 <!-- kk:related:end -->
+
+<!-- kk:citations:start -->
+# Citations
+
+[1] 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:16
+<!-- kk:citations:end -->
