@@ -206,6 +206,7 @@ class AppGraphTest {
             "AccountRefresh" to SignOutPhase.FINISH_REFRESH,
             "ChangeSender" to SignOutPhase.FINISH_SENDING,
             "AccountCache" to SignOutPhase.CLEAR_CACHE,
+            "SentEntryTimes" to SignOutPhase.CLEAR_CACHE,
             "TimerStateStore" to SignOutPhase.CLEAR_DATA,
             "PomodoroWidgetFieldsStore" to SignOutPhase.CLEAR_DATA,
             "ReminderSync" to SignOutPhase.CLEAR_DATA,
