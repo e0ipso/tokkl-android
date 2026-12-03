@@ -55,6 +55,7 @@ import com.github.e0ipso.tokkl.api.ServerUrl
 import com.github.e0ipso.tokkl.api.TogglApiClient
 import com.github.e0ipso.tokkl.api.api
 import com.github.e0ipso.tokkl.api.app
+import com.github.e0ipso.tokkl.awaitKeyboardShown
 import com.github.e0ipso.tokkl.awaitTimerPage
 import com.github.e0ipso.tokkl.cache.toTimeEntry
 import com.github.e0ipso.tokkl.components.accountRefresh
@@ -73,6 +74,7 @@ import com.github.e0ipso.tokkl.picker.PickerSource
 import com.github.e0ipso.tokkl.platform.AppForeground
 import com.github.e0ipso.tokkl.session.ServerTrustStore
 import com.github.e0ipso.tokkl.session.Session
+import com.github.e0ipso.tokkl.tapWhenStill
 import com.github.e0ipso.tokkl.time.SnappedSpan
 import com.github.e0ipso.tokkl.ui.theme.TokklTheme
 import kotlinx.coroutines.CoroutineScope
@@ -381,9 +383,7 @@ class EntryFormServerTest {
         launch {
             openEntry("Wrong times")
             replace(R.string.entry_start, "soon")
-            composeRule.onNode(
-                hasText(string(R.string.entry_save)) and hasClickAction(),
-            ).performScrollTo().performClick()
+            tapSave()
 
             awaitShows("the start says what is wrong, in words") {
                 composeRule.onNode(isField(R.string.entry_start) and hasText(string(R.string.entry_mistake_times)))
@@ -602,9 +602,7 @@ class EntryFormServerTest {
         launch {
             openEntry("Short typed edit")
             replace(R.string.entry_end, "08:10")
-            composeRule.onNode(
-                hasText(string(R.string.entry_save)) and hasClickAction(),
-            ).performScrollTo().performClick()
+            tapSave()
             awaitShows("the end explains the short span") {
                 composeRule.onNode(isField(R.string.entry_end) and hasText(string(R.string.entry_mistake_too_short)))
             }
@@ -969,11 +967,20 @@ class EntryFormServerTest {
 
     /** Taps Save, which queues the change at once and closes the form, titled [title]. */
     private fun save(@StringRes title: Int = R.string.entry_form_edit) {
-        composeRule.onNode(hasText(string(R.string.entry_save)) and hasClickAction()).performScrollTo().performClick()
+        tapSave()
         val heading = hasText(string(title)) and isHeading()
         composeRule.waitUntil("the form closes within $AT_ONCE", AT_ONCE.toMillis()) {
             composeRule.onAllNodes(heading).fetchSemanticsNodes().isEmpty()
         }
+    }
+
+    /**
+     * Taps Save after typing, as a user does: once the keyboard that typing asked for has opened and
+     * shrunk the form, and Save keeps still where it then is.
+     */
+    private fun tapSave() {
+        composeRule.awaitKeyboardShown()
+        composeRule.tapWhenStill(composeRule.onNode(hasText(string(R.string.entry_save)) and hasClickAction()))
     }
 
     /** Puts [text] in the field labelled [label], in place of what it held. */
