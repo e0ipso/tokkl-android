@@ -191,6 +191,7 @@ abstract class FullscreenTimerAcceptanceTest(private val fontScale: Float) {
             AirplaneMode.set(true, fixture.account.client)
             val original = (fixture.shown() as TimerControls.Running).entry
             focusedButton(TimerR.string.timer_focused_edit).performScrollTo().performClick()
+            compose.awaitText(context.getString(TimerR.string.entry_form_edit_running))
             compose.onNodeWithText(context.getString(TimerR.string.entry_form_edit_running)).assertExists()
             compose.onNode(
                 hasText(context.getString(TimerR.string.entry_end)) and hasSetTextAction(),
@@ -338,6 +339,7 @@ abstract class FullscreenTimerAcceptanceTest(private val fontScale: Float) {
             scenario.onActivity { model = sessionViewModels(it)[TimerViewModel::class.java] }
             val old = fixture.shown() as TimerControls.Running
             focusedButton(TimerR.string.timer_focused_edit).performScrollTo().performClick()
+            compose.awaitText(context.getString(TimerR.string.entry_form_edit_running))
             compose.onNodeWithText(context.getString(TimerR.string.entry_form_edit_running)).assertExists()
             val replacementId = fixture.account.createEntry("Remote replacement", old.entry.start)
             runBlocking { app.accountRefresh.refresh().join() }
@@ -514,6 +516,7 @@ abstract class FullscreenTimerAcceptanceTest(private val fontScale: Float) {
             compose.awaitTimerPage()
             openFocused()
             focusedButton(TimerR.string.timer_focused_edit).performScrollTo().performClick()
+            compose.awaitText(context.getString(TimerR.string.entry_form_edit_running))
             compose.onNodeWithText(context.getString(TimerR.string.entry_form_edit_running)).assertExists()
             val row = (fixture.shown() as TimerControls.Running).entry
             val client = fixture.account.client
