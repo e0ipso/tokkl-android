@@ -63,6 +63,8 @@ interface ChangeSenderEvents {
  * @param scope outlives every screen, so leaving the app does not cancel a drain.
  * @param capabilities whether the server stores no-time entries (`Capabilities.allDay`), read for
  *   each request. While it is false no request carries `all_day`, as Toggl Track needs.
+ * @param sentTimes hears when the server changed each entry it took a change to, before the
+ *   cache takes the answer, so a timer event built before that change cannot replace its row.
  */
 class ChangeSender(
     private val store: ChangeStore,
@@ -74,6 +76,7 @@ class ChangeSender(
     private val spans: ServerSpans,
     private val capabilities: CapabilitiesSource,
     private val undo: DeleteUndoer,
+    private val sentTimes: SentEntryTimes,
 ) : AccountDataOwner {
 
     override val signOutPhase = SignOutPhase.FINISH_SENDING
@@ -281,6 +284,7 @@ class ChangeSender(
                 null -> Unit
 
                 is ApiResult.Success -> {
+                    result.value.changedAt?.let { sentTimes.record(result.value.serverId, it) }
                     store.sent(result.value.change, result.value.serverId, result.value.entry)
                     sent++
                 }

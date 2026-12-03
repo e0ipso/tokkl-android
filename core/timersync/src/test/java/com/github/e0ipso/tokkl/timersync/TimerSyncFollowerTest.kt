@@ -221,5 +221,6 @@ class TimerSyncFollowerTest {
         },
         clock = Clock.systemUTC(),
         runningEnded = {},
+        sentAfter = { emptySet() },
     )
 }

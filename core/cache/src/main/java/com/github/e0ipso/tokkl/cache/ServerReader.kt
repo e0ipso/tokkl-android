@@ -113,6 +113,9 @@ private fun ServerFavorite.toCached(position: Int) = CachedFavorite(
     billable = billable ?: false,
 )
 
+/** [ServerTimeEntry.at], or null when the server left it out or it is not an RFC 3339 timestamp. */
+internal fun ServerTimeEntry.changedAt(): Instant? = at?.let(::instant)
+
 /** Tokkl sends `+00:00` and Toggl `Z`; both carry the offset, so no zone is assumed. */
 private fun instant(text: String): Instant? = try {
     OffsetDateTime.parse(text).toInstant()

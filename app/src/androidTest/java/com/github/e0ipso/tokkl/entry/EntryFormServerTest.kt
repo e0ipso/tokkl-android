@@ -40,6 +40,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
 import com.github.e0ipso.tokkl.AirplaneMode
 import com.github.e0ipso.tokkl.AppNavHost
@@ -73,6 +74,7 @@ import com.github.e0ipso.tokkl.picker.PickerSource
 import com.github.e0ipso.tokkl.platform.AppForeground
 import com.github.e0ipso.tokkl.session.ServerTrustStore
 import com.github.e0ipso.tokkl.session.Session
+import com.github.e0ipso.tokkl.tapWhenStill
 import com.github.e0ipso.tokkl.time.SnappedSpan
 import com.github.e0ipso.tokkl.ui.theme.TokklTheme
 import kotlinx.coroutines.CoroutineScope
@@ -381,9 +383,7 @@ class EntryFormServerTest {
         launch {
             openEntry("Wrong times")
             replace(R.string.entry_start, "soon")
-            composeRule.onNode(
-                hasText(string(R.string.entry_save)) and hasClickAction(),
-            ).performScrollTo().performClick()
+            tapSave()
 
             awaitShows("the start says what is wrong, in words") {
                 composeRule.onNode(isField(R.string.entry_start) and hasText(string(R.string.entry_mistake_times)))
@@ -602,9 +602,7 @@ class EntryFormServerTest {
         launch {
             openEntry("Short typed edit")
             replace(R.string.entry_end, "08:10")
-            composeRule.onNode(
-                hasText(string(R.string.entry_save)) and hasClickAction(),
-            ).performScrollTo().performClick()
+            tapSave()
             awaitShows("the end explains the short span") {
                 composeRule.onNode(isField(R.string.entry_end) and hasText(string(R.string.entry_mistake_too_short)))
             }
@@ -969,11 +967,22 @@ class EntryFormServerTest {
 
     /** Taps Save, which queues the change at once and closes the form, titled [title]. */
     private fun save(@StringRes title: Int = R.string.entry_form_edit) {
-        composeRule.onNode(hasText(string(R.string.entry_save)) and hasClickAction()).performScrollTo().performClick()
+        tapSave()
         val heading = hasText(string(title)) and isHeading()
         composeRule.waitUntil("the form closes within $AT_ONCE", AT_ONCE.toMillis()) {
             composeRule.onAllNodes(heading).fetchSemanticsNodes().isEmpty()
         }
+    }
+
+    /**
+     * Taps Save after typing. Typing asks for the keyboard, which runs in a process of its own and
+     * can slide in seconds later, after Compose has gone idle, and shrink the form under a tap aimed
+     * at Save. Closing it first, until the keyboard answers that it is closed, leaves the form at a
+     * height nothing changes any more, and Save is tapped once it keeps still there.
+     */
+    private fun tapSave() {
+        Espresso.closeSoftKeyboard()
+        composeRule.tapWhenStill(composeRule.onNode(hasText(string(R.string.entry_save)) and hasClickAction()))
     }
 
     /** Puts [text] in the field labelled [label], in place of what it held. */

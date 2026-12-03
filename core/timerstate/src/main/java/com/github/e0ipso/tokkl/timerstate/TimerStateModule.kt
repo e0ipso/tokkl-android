@@ -23,6 +23,7 @@ val timerStateModule = module {
             entries = get(),
             capabilities = get<CapabilitiesSource>().loaded,
             refreshes = get(),
+            sentTimes = get(),
             account = get(),
             clock = get(),
             io = io(),

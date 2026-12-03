@@ -67,6 +67,7 @@ class TimerEventStreamTest {
             cache = cache,
             clock = Clock.systemUTC(),
             runningEnded = {},
+            sentAfter = { emptySet() },
         )
     }
 

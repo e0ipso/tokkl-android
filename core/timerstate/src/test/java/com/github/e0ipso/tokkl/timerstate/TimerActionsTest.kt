@@ -86,6 +86,7 @@ class TimerActionsTest {
             cache = cache,
             clock = Clock.systemUTC(),
             runningEnded = {},
+            sentAfter = { emptySet() },
         )
         actions = TimerActions(
             client = {

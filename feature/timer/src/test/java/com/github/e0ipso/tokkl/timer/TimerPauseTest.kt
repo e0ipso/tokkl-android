@@ -475,6 +475,7 @@ class TimerPauseTest {
             cache = NoRunningEntries,
             clock = clock,
             runningEnded = {},
+            sentAfter = { emptySet() },
         )
         val notices = timerModel(
             discardNotices = holder.discardNotice,

@@ -230,6 +230,7 @@ class PomodoroWidgetStateTest {
             cache = cache,
             clock = Clock.fixed(at, ZoneOffset.UTC),
             runningEnded = {},
+            sentAfter = { emptySet() },
         )
         val slowRead = source.begin()
         assertTrue(source.accept(source.begin(), server))

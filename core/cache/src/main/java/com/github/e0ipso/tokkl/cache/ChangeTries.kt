@@ -11,9 +11,19 @@ import com.github.e0ipso.tokkl.api.onFailure
 import com.github.e0ipso.tokkl.capabilities.CapabilitiesSource
 import com.github.e0ipso.tokkl.model.EntryId
 import com.github.e0ipso.tokkl.model.WorkspaceId
+import java.time.Instant
 import java.time.temporal.ChronoUnit
 
-internal class SentChange(val change: PendingChange, val serverId: Long, val entry: CachedTimeEntry?)
+/**
+ * A change the server took: its [serverId], the [entry] to cache, and [changedAt], when the server
+ * says it changed the entry, or null when the answer carries no entry to read it from.
+ */
+internal class SentChange(
+    val change: PendingChange,
+    val serverId: Long,
+    val entry: CachedTimeEntry?,
+    val changedAt: Instant? = null,
+)
 
 /**
  * One try at sending one queued change, by kind, for [ChangeSender]. Each try sends its change
@@ -32,7 +42,7 @@ internal class ChangeTries(
 ) {
 
     suspend fun update(server: TokklApi, change: PendingChange): ApiResult<SentChange> =
-        sendOnce(server, change).map { SentChange(change, it.id, it.toCached()) }
+        sendOnce(server, change).map { SentChange(change, it.id, it.toCached(), it.changedAt()) }
 
     /** A captured Stop may already have reached the server even when its reply was lost. */
     suspend fun capturedStop(server: TokklApi, change: PendingChange): ApiResult<SentChange> {
@@ -42,7 +52,9 @@ internal class ChangeTries(
         store.maybeSent(change, true)
         return sendOnce(server, change).flatMap { entry ->
             if (entry.matchesStop(change)) {
-                ApiResult.Success(SentChange(change, entry.id, if (change.shortStop) null else entry.toCached()))
+                ApiResult.Success(
+                    SentChange(change, entry.id, if (change.shortStop) null else entry.toCached(), entry.changedAt()),
+                )
             } else {
                 ApiResult.Failure(ApiError.UnexpectedStatus(CONFLICT, "The server stored a different Stop outcome"))
             }
@@ -78,14 +90,14 @@ internal class ChangeTries(
     suspend fun create(server: TokklApi, queued: PendingChange): ApiResult<SentChange> {
         if (queued.maybeSent) {
             earlierCopy(server, queued, spans, store).getOrElse { return it }?.let {
-                return ApiResult.Success(SentChange(queued, it.id, it.toCached()))
+                return ApiResult.Success(SentChange(queued, it.id, it.toCached(), it.changedAt()))
             }
         }
         val change = if (queued.stop == null) endBeforeALaterTimer(server, queued).getOrElse { return it } else queued
         if (!change.maybeSent) store.maybeSent(change, true)
         return server.entries.create(change.workspace, change.body(capabilities.offersAllDay()))
             .onFailure { if (it.leftNothingOnTheServer()) store.maybeSent(change, false) }
-            .map { SentChange(change, it.id, it.toCached()) }
+            .map { SentChange(change, it.id, it.toCached(), it.changedAt()) }
     }
 
     /**

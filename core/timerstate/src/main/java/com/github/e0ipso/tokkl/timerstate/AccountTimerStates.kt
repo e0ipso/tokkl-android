@@ -1,6 +1,7 @@
 package com.github.e0ipso.tokkl.timerstate
 
 import com.github.e0ipso.tokkl.cache.CurrentEntryCache
+import com.github.e0ipso.tokkl.cache.SentEntryTimes
 import com.github.e0ipso.tokkl.model.Capabilities
 import com.github.e0ipso.tokkl.model.DiscardedPomodoro
 import com.github.e0ipso.tokkl.session.AccountDataOwner
@@ -90,6 +91,7 @@ class AccountTimerStates(
     private val entries: CurrentEntryCache,
     private val capabilities: Flow<Capabilities>,
     private val refreshes: AccountRefreshRequests,
+    private val sentTimes: SentEntryTimes,
     private val account: CurrentAccount,
     private val clock: Clock,
     private val io: CoroutineContext,
@@ -216,6 +218,7 @@ class AccountTimerStates(
                 clock = clock,
                 // The state does not carry a stopped entry's stop; the history read does.
                 runningEnded = refreshes::refreshAfterChange,
+                sentAfter = sentTimes::sentAfter,
             ),
             // Made anew after each sign-in and sign-out, which clear the store.
             account = account,
