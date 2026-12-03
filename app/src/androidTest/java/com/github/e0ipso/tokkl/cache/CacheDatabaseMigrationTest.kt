@@ -511,6 +511,7 @@ class CacheDatabaseMigrationTest {
                         AccountRefreshRequests(),
                         scope,
                     ),
+                    sentTimes = SentEntryTimes(),
                 )
                 val outcome = runBlocking { sender.sendAndWait() }
                 assertTrue(

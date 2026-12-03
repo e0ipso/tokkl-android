@@ -67,8 +67,10 @@ val cacheModule = module {
             spans = get<AccountServerSpans>(),
             capabilities = get(),
             undo = get(),
+            sentTimes = get(),
         )
     } bind AccountDataOwner::class
+    singleOf(::SentEntryTimes) bind AccountDataOwner::class
 
     single {
         val session = get<Session>()

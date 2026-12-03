@@ -70,6 +70,7 @@ class ChangeSenderTest {
     private var signedIn = true
     private lateinit var sender: ChangeSender
     private lateinit var undo: DeleteUndoer
+    private val sentTimes = SentEntryTimes()
 
     @Before
     fun setUp() {
@@ -85,7 +86,15 @@ class ChangeSenderTest {
             refreshes = AccountRefreshRequests(),
             scope = scope,
         )
-        sender = changeSender(store, client, scope = scope, io = Dispatchers.IO, clock = clock, undo = undo)
+        sender = changeSender(
+            store,
+            client,
+            scope = scope,
+            io = Dispatchers.IO,
+            clock = clock,
+            undo = undo,
+            sentTimes = sentTimes,
+        )
     }
 
     @After
@@ -128,6 +137,19 @@ class ChangeSenderTest {
         )
         assertEquals(listOf(-1L to 101L, -9L to 102L), store.mapped)
         assertTrue(store.changes.isEmpty())
+    }
+
+    @Test
+    fun aTakenStartRecordsWhenTheServerStoredItUnderTheServerId() = runTest {
+        store.queue(ChangeKind.CREATE, LOCAL, TAP, stop = null, description = "Offline")
+        server.enqueue(nothingRuns())
+        server.enqueue(entry(101, "Offline", stop = null, at = "2026-10-19T08:00:05+00:00"))
+
+        run { sender.drain() }
+
+        // `at` drops the fraction of a second, so a state built within that second may predate the start.
+        assertEquals(setOf(EntryId(101)), sentTimes.sentAfter(Instant.parse("2026-10-19T08:00:05.900Z")))
+        assertEquals(emptySet<EntryId>(), sentTimes.sentAfter(Instant.parse("2026-10-19T08:00:06Z")))
     }
 
     @Test
@@ -1734,13 +1756,13 @@ class ChangeSenderTest {
         assertEquals("GET", server.takeRequest().method)
     }
 
-    private fun entry(id: Long, description: String, stop: String?) = MockResponse.Builder()
+    private fun entry(id: Long, description: String, stop: String?, at: String? = null) = MockResponse.Builder()
         .code(200)
         .addHeader("Content-Type", "application/json")
         .body(
             """{"id":$id,"workspace_id":7,"project_id":3,"description":"$description",""" +
                 """"start":"2026-10-19T08:00:00+00:00","stop":${stop?.let { "\"$it\"" } ?: "null"},""" +
-                """"billable":true,"tags":[],"tag_ids":[]}""",
+                """"billable":true,"tags":[],"tag_ids":[]${at?.let { ",\"at\":\"$it\"" }.orEmpty()}}""",
         )
         .build()
 
@@ -1970,6 +1992,7 @@ private fun changeSender(
     spans: ServerSpans = object : ServerSpans {},
     allDay: Boolean = false,
     undo: DeleteUndoer = DeleteUndoer(store, client.entries(), io, refreshes = AccountRefreshRequests(), scope = scope),
+    sentTimes: SentEntryTimes = SentEntryTimes(),
 ) = ChangeSender(
     store,
     client.entries(),
@@ -1990,6 +2013,7 @@ private fun changeSender(
         Dispatchers.Unconfined,
     ),
     undo,
+    sentTimes,
 )
 
 /** The entry calls over [this] client, as the app opens them. */

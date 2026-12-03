@@ -6,22 +6,29 @@ import com.github.e0ipso.tokkl.cache.RunningCheckStart
 import com.github.e0ipso.tokkl.cache.toTimeEntry
 import com.github.e0ipso.tokkl.capabilities.ProbedTimerState
 import com.github.e0ipso.tokkl.model.DiscardedPomodoro
+import com.github.e0ipso.tokkl.model.EntryId
 import com.github.e0ipso.tokkl.model.TimeEntry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.IOException
 import java.time.Clock
+import java.time.Instant
 
 /**
- * What the cache held when a timer state request went out or a stream began waiting for its next
- * event, from [TimerStateSource.begin]. It belongs to the source that made it, so it also carries
- * the account: a read kept from a retired source counts for nothing.
+ * What the cache held when a timer state request went out, from [TimerStateSource.begin], or when a
+ * stream began waiting for its next event, from [TimerStateSource.beginEvent]. It belongs to the
+ * source that made it, so it also carries the account: a read kept from a retired source counts
+ * for nothing.
+ *
+ * @property event true for a stream's wait for its next event, whose state the server may have
+ *   built before the read.
  */
 class TimerStateRead internal constructor(
     internal val source: TimerStateSource,
     internal val before: RunningCheckStart,
     internal val written: Long,
+    internal val event: Boolean = false,
 )
 
 /**
@@ -41,6 +48,8 @@ class TimerStateRead internal constructor(
  * @param runningEnded asked for a refresh after an accepted state removed a running entry from
  *   the cache. The state does not say when that entry stopped, and only a refresh brings it back
  *   with its stop, so the day's totals keep counting it.
+ * @param sentAfter the entries whose last change from the phone the server may have stored after
+ *   the given server time, as [com.github.e0ipso.tokkl.cache.SentEntryTimes.sentAfter] gives them.
  */
 class TimerStateSource(
     initial: StoredTimerState?,
@@ -48,6 +57,7 @@ class TimerStateSource(
     private val cache: CurrentEntryCache,
     private val clock: Clock,
     private val runningEnded: () -> Unit,
+    private val sentAfter: (Instant) -> Set<EntryId>,
 ) : ProbedTimerState<TimerStateRead> {
 
     // A JVM lock, not a Mutex: answers and events arrive on OkHttp and IO threads, and flows read
@@ -72,13 +82,23 @@ class TimerStateSource(
 
     /**
      * Reads what the cache holds, for the [accept] of a state the server builds after this call.
-     * Call it before sending a timer request. A stream calls it before it waits for each event,
-     * so the next event's answer cannot undo a change the phone made in between. Blocks on disk
-     * I/O.
+     * Call it before sending a timer request, and before opening the event stream, whose first
+     * state the server builds after the request. Blocks on disk I/O.
      */
-    override fun begin(): TimerStateRead {
+    override fun begin(): TimerStateRead = read(event = false)
+
+    /**
+     * Reads what the cache holds, for the [accept] of a stream's next event, so the event cannot
+     * undo a change the phone made in between. The server may have built that event's state
+     * before this call, and before it stored a change the phone sent since, so the [accept] also
+     * leaves alone the entries [sentAfter] names for the state's server time. Call it before
+     * waiting for each event after the first. Blocks on disk I/O.
+     */
+    fun beginEvent(): TimerStateRead = read(event = true)
+
+    private fun read(event: Boolean): TimerStateRead {
         val writtenBefore = synchronized(lock) { recentWrites.count }
-        return TimerStateRead(this, cache.runningCheckStart(), writtenBefore)
+        return TimerStateRead(this, cache.runningCheckStart(), writtenBefore, event)
     }
 
     /**
@@ -145,7 +165,11 @@ class TimerStateSource(
             // A running entry the phone cannot read leaves the cache as it is.
             entry.toTimeEntry() ?: return false
         }
-        val before = read.before.withWrites(recentWrites.since(read.written))
+        val since = read.before.withWrites(recentWrites.since(read.written))
+        val sent = if (read.event) sentAfter(state.serverTime) else emptySet()
+        // An entry the server changed for the phone after it built the state keeps its row, as a
+        // change still queued does.
+        val before = if (sent.isEmpty()) since else RunningCheckStart(since.running, since.pendingIds + sent)
         val writes = cache.checkedRunning(before, server) ?: return false
         if (writes.delete.isEmpty() && writes.upsert == null) return false
         recentWrites.add(writes)

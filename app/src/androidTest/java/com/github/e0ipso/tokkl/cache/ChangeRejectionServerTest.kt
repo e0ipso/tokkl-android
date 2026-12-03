@@ -302,6 +302,7 @@ class ChangeRejectionServerTest {
             AccountRefreshRequests(),
             scope,
         ),
+        sentTimes = SentEntryTimes(),
     )
 
     private fun cachedEntry(description: String): Long {

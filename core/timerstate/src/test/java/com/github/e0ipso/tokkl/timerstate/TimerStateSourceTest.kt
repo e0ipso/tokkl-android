@@ -9,6 +9,7 @@ import com.github.e0ipso.tokkl.api.TimerState
 import com.github.e0ipso.tokkl.cache.CurrentEntryCache
 import com.github.e0ipso.tokkl.cache.RunningCheckStart
 import com.github.e0ipso.tokkl.cache.RunningCheckWrites
+import com.github.e0ipso.tokkl.cache.SentEntryTimes
 import com.github.e0ipso.tokkl.cache.runningCheckWrites
 import com.github.e0ipso.tokkl.model.DiscardedPomodoro
 import com.github.e0ipso.tokkl.model.EntryId
@@ -41,6 +42,9 @@ class TimerStateSourceTest {
     private var saves = 0
     private var runningEnded = 0
 
+    /** When the server stored the changes the phone sent, as the change queue's sender records them. */
+    private val sentTimes = SentEntryTimes()
+
     /** A source as a process starts it: from what the disk holds. */
     private fun source() = TimerStateSource(
         initial = disk?.let(::decodeStoredTimerState),
@@ -51,6 +55,7 @@ class TimerStateSourceTest {
         cache = cache,
         clock = device,
         runningEnded = { runningEnded++ },
+        sentAfter = sentTimes::sentAfter,
     )
 
     private fun stored(): StoredTimerState? = disk?.let(::decodeStoredTimerState)
@@ -67,6 +72,69 @@ class TimerStateSourceTest {
         assertEquals(6L, timer.state.value?.revision)
         assertEquals("the disk keeps the newer state", 6L, stored()?.held?.revision)
         assertEquals("the cache keeps the newer running entry", listOf(EntryId(2)), cache.running().map { it.id })
+    }
+
+    @Test
+    fun aLateEventBuiltBeforeTheServerStoredThePhonesEditKeepsTheEdit() {
+        val timer = source()
+        cache.rows[EntryId(2)] = cached(2, "Edited on the phone")
+        // The server stored the edit at SENT_AT plus a fraction it leaves out of `at`, after it had
+        // built the event's state. The phone took the answer before reading the event.
+        sentTimes.record(2, SENT_AT)
+        val read = timer.beginEvent()
+
+        val older = state(
+            revision = 3,
+            serverTime = SENT_AT.plusMillis(100),
+            running = serverEntry(2, "Before the edit"),
+        )
+
+        assertTrue(timer.accept(read, older))
+
+        assertEquals("Edited on the phone", cache.rows.getValue(EntryId(2)).description)
+        assertEquals("the state is still held", 3L, timer.state.value?.revision)
+    }
+
+    @Test
+    fun aLateEventFromBeforeThePhonesStartLeavesTheTimerRunning() {
+        val timer = source()
+        cache.rows[EntryId(2)] = cached(2, "Started on the phone")
+        sentTimes.record(2, SENT_AT)
+
+        timer.accept(timer.beginEvent(), state(revision = 3, serverTime = SENT_AT.minusSeconds(2), running = null))
+
+        assertEquals(listOf(EntryId(2)), cache.running().map { it.id })
+        assertEquals(0, runningEnded)
+    }
+
+    @Test
+    fun anEventBuiltAfterTheServerStoredThePhonesEditTakesItsPlace() {
+        val timer = source()
+        cache.rows[EntryId(2)] = cached(2, "Edited on the phone")
+        sentTimes.record(2, SENT_AT)
+
+        val newer = state(
+            revision = 3,
+            serverTime = SENT_AT.plusSeconds(1),
+            running = serverEntry(2, "Renamed elsewhere"),
+        )
+
+        timer.accept(timer.beginEvent(), newer)
+
+        assertEquals("Renamed elsewhere", cache.rows.getValue(EntryId(2)).description)
+    }
+
+    @Test
+    fun anActionsAnswerReplacesAnEntryThePhoneJustSent() {
+        val timer = source()
+        cache.rows[EntryId(2)] = cached(2, "Edited on the phone")
+        sentTimes.record(2, SENT_AT)
+        // Pause, tapped within the second: the server builds its answer after the request.
+        val read = timer.begin()
+
+        timer.accept(read, state(revision = 3, serverTime = SENT_AT.plusMillis(300), running = null))
+
+        assertEquals("the paused entry leaves the cache", emptyList<TimeEntry>(), cache.running())
     }
 
     @Test
@@ -387,6 +455,9 @@ class TimerStateSourceTest {
         const val WORKSPACE = 7L
         val ENTRY_START: Instant = Instant.parse("2026-10-28T08:00:00Z")
         val DEVICE_T0: Instant = Instant.parse("2026-10-28T09:00:00Z")
+
+        /** The server's `at` for a change the phone sent, in whole seconds. */
+        val SENT_AT: Instant = Instant.parse("2026-10-28T08:30:00Z")
     }
 }
 

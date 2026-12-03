@@ -74,7 +74,8 @@ private fun ApiError.refusesCredential(): Boolean =
 
 /**
  * Reads [body] until it ends and gives each `timer` event's state to [source], against a
- * [TimerStateRead] taken before waiting for that event, starting with [first]. Every event and
+ * [TimerStateRead] taken before waiting for that event ([TimerStateSource.beginEvent]), starting
+ * with [first]. Every event and
  * comment tells [link] the stream is alive. A `keep-alive` event, a comment and an event of another
  * name change nothing else. A timer event whose data is not a state ends the read without touching
  * the held state, so the stream connects again. Once [link] is cancelled, nothing more is taken.
@@ -108,7 +109,8 @@ internal fun readTimerEvents(
                 source.accept(read, state)
             }
             // Before waiting for the next event, so its state cannot undo a change made meanwhile.
-            read = source.begin()
+            // The server may have built it already, so this read also covers the changes it sent since.
+            read = source.beginEvent()
         }
     }
     return StreamEnd.Ended

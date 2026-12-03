@@ -51,6 +51,7 @@ class CapabilitiesTest {
         cache = EmptyCache,
         clock = Clock.systemUTC(),
         runningEnded = {},
+        sentAfter = { emptySet() },
     )
 
     @Before

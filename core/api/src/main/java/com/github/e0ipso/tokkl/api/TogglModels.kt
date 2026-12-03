@@ -50,6 +50,7 @@ class ServerTask(
  * @property allDay true for a no-time entry, which has a day and a duration but no times; the
  *   server keeps its start at local midnight of the account's timezone. Null when the server
  *   leaves the key out, as Toggl Track and Tokkl before 1.11.0 do.
+ * @property at when the server last changed the entry, as an RFC 3339 timestamp in whole seconds.
  */
 @Serializable
 data class ServerTimeEntry(
@@ -65,6 +66,7 @@ data class ServerTimeEntry(
     @SerialName("tag_ids") val tagIds: List<Long>? = null,
     @SerialName("server_deleted_at") val serverDeletedAt: String? = null,
     @SerialName("all_day") val allDay: Boolean? = null,
+    val at: String? = null,
 )
 
 /** `GET /api/v9/me/preferences`. Tokkl leaves `favorites` out until the user saves one. */
