@@ -40,6 +40,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
 import com.github.e0ipso.tokkl.AirplaneMode
 import com.github.e0ipso.tokkl.AppNavHost
@@ -55,7 +56,6 @@ import com.github.e0ipso.tokkl.api.ServerUrl
 import com.github.e0ipso.tokkl.api.TogglApiClient
 import com.github.e0ipso.tokkl.api.api
 import com.github.e0ipso.tokkl.api.app
-import com.github.e0ipso.tokkl.awaitKeyboardShown
 import com.github.e0ipso.tokkl.awaitTimerPage
 import com.github.e0ipso.tokkl.cache.toTimeEntry
 import com.github.e0ipso.tokkl.components.accountRefresh
@@ -975,11 +975,13 @@ class EntryFormServerTest {
     }
 
     /**
-     * Taps Save after typing, as a user does: once the keyboard that typing asked for has opened and
-     * shrunk the form, and Save keeps still where it then is.
+     * Taps Save after typing. Typing asks for the keyboard, which runs in a process of its own and
+     * can slide in seconds later, after Compose has gone idle, and shrink the form under a tap aimed
+     * at Save. Closing it first, until the keyboard answers that it is closed, leaves the form at a
+     * height nothing changes any more, and Save is tapped once it keeps still there.
      */
     private fun tapSave() {
-        composeRule.awaitKeyboardShown()
+        Espresso.closeSoftKeyboard()
         composeRule.tapWhenStill(composeRule.onNode(hasText(string(R.string.entry_save)) and hasClickAction()))
     }
 

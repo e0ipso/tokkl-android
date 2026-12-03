@@ -3,7 +3,6 @@ package com.github.e0ipso.tokkl
 import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -14,11 +13,8 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.test.platform.app.InstrumentationRegistry
 import com.github.e0ipso.tokkl.navigation.topLevelPages
 import java.util.concurrent.ExecutionException
@@ -132,24 +128,6 @@ fun ComposeTestRule.tapWhenStill(node: SemanticsNodeInteraction, timeoutMillis: 
         wholly && SystemClock.uptimeMillis() - since >= STILL_MS
     }
     node.performClick()
-}
-
-/**
- * Waits until the soft keyboard shows. Typing in a field asks for it, but the keyboard runs in a
- * process of its own and can slide in two seconds later, after Compose has gone idle. Until then the
- * screen keeps its full height, so a control that [tapWhenStill] finds in view and still can end up
- * under the keyboard before the tap reaches it. The test emulators show the soft keyboard even with
- * a hardware one, so it always comes.
- */
-fun ComposeTestRule.awaitKeyboardShown(timeoutMillis: Long = KEYBOARD_TIMEOUT_MS) {
-    val view = (onRoot().fetchSemanticsNode().root as ViewRootForTest).view
-    waitUntil("the keyboard shows", timeoutMillis) {
-        var shown = false
-        InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            shown = ViewCompat.getRootWindowInsets(view)?.isVisible(WindowInsetsCompat.Type.ime()) == true
-        }
-        shown
-    }
 }
 
 /**
