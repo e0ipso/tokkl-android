@@ -8,10 +8,11 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * Two monotonic seconds from before a tap through every observation of its visible state. A tap
+ * Five monotonic seconds from before a tap through every observation of its visible state. A tap
  * that waited for the network would run into OkHttp's 10-second timeouts first, so this proves
- * the tap stays on the phone. A debug build on a CI emulator can take a second to draw its first
- * Running frame.
+ * the tap stays on the phone. How fast the tap shows is the macrobenchmark's measure, not this
+ * deadline's: a debug build on a CI emulator can take a second to draw its first Running frame,
+ * and over two seconds to redraw a home screen widget through Glance.
  */
 class TapToVisibleDeadline(private val action: String) {
     private val started = System.nanoTime()
@@ -46,7 +47,7 @@ class TapToVisibleDeadline(private val action: String) {
     }
 
     private companion object {
-        const val LIMIT_SECONDS = 2L
+        const val LIMIT_SECONDS = 5L
     }
 }
 
