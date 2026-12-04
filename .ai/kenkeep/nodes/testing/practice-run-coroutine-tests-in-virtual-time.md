@@ -35,7 +35,7 @@ Virtual time cannot wait for another thread: inside `runTest`, a `withTimeout` a
 
 - Related: [map-shared-test-fixtures-and-module-move-verification](../build-and-tooling/android-build/gradle-and-modules/map-shared-test-fixtures-and-module-move-verification.md)
 - Related: [map-build-conventions-resources-and-android-api-compatibility](../build-and-tooling/android-build/gradle-and-modules/map-build-conventions-resources-and-android-api-compatibility.md)
-- Related: [practice-isolate-all-known-failing-tests-before-full-suite-validation](../practice-isolate-all-known-failing-tests-before-full-suite-validation.md)
+- Related: [practice-isolate-all-known-failing-tests-before-full-suite-validation](practice-isolate-all-known-failing-tests-before-full-suite-validation.md)
 <!-- kk:related:end -->
 
 <!-- kk:citations:start -->

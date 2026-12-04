@@ -17,22 +17,11 @@ okf_version: '0.1'
 - Load [`testing/`](testing/index.md) for more information on JVM coroutine tests in virtual time, and instrumented, screenshot and real-server tests on the plain AOSP emulators; read before writing or running any test.
 
 ## Conventions (how we build)
-- Open [**Isolate all known failing tests before full-suite validation**](practice-isolate-all-known-failing-tests-before-full-suite-validation.md) to learn about: Inventory every failure, reproduce it in a focused run, and iterate there before validating the full suite. #testing #ci #agents
+_None yet._
 
 ## Components (what exists)
 _None yet._
 
 ## By topic
 
-### #agents
-- Open [**Reuse drain checks by content and test configuration**](testing/practice-reuse-drain-checks-by-content-and-test-configuration.md) — Commit IDs and cherry-picks do not invalidate checks when all checked inputs and the test environment are unchanged.
-- Open [**Run drain Gradle and device jobs in the OOM-safe scope, not behind a sitting cap**](build-and-tooling/host-runtime/practice-drain-sittings-gate-on-memory-not-a-sitting-cap.md) — Drain Gradle and device runs start directly in the OOM-safe scope, one heavy job at a time; no fixed cap on sittings. T3 checkpoint refs are not reviewer writes.
-- Open [**T3 restarts daily and ends running agent sessions**](build-and-tooling/host-runtime/map-t3-daily-restart-stops-agent-sessions.md) — t3-update.timer fires daily with up to 1h delay and restarts t3.service even without an update, which stops every agent session.
-### #ci
-- Open [**Compare clean unsigned release builds**](release/reproducible-builds/practice-compare-clean-unsigned-release-builds.md) — Build the same committed tree in isolated clones and compare APK bytes, paths, timestamps and core-count effects.
-- Open [**Release signing key, Actions secrets and signature checks**](release/map-release-signing-key-actions-secrets-and-signature-checks.md) — The owner's PKCS12 key signs releases through four Actions secrets. Fingerprint and apksigcopier commands check what F-Droid checks.
-- Open [**Pin CI actions and run the Android matrix**](release/reproducible-builds/practice-pin-ci-actions-and-run-the-android-matrix.md) — CI checks debug builds, reproducibility, commit messages and six instrumented shards on each supported test API.
-### #testing
-- Open [**Let the runner own emulator boot and settings**](testing/emulator-runtime/practice-let-the-runner-own-emulator-boot-and-settings.md) — The runner owns adb startup, emulator readiness and temporary device settings.
-- Open [**Choose plain AOSP images and compatible renderers**](testing/emulator-runtime/practice-choose-plain-aosp-images-and-compatible-renderers.md) — API 36 references and API 31 compatibility use launcher-capable AOSP images and bounded renderers.
-- Open [**Account for emulator recording and screenshot quirks**](testing/emulator-runtime/practice-account-for-emulator-recording-and-screenshot-quirks.md) — Hold the final video frame and distinguish framebuffer captures from launch splash failures.
+_No tags yet._

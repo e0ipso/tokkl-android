@@ -24,7 +24,7 @@ Drop tests that only exercise upstream behavior, language features, test infrast
 <!-- kk:related:start -->
 # Related
 
-- Related: [practice-isolate-all-known-failing-tests-before-full-suite-validation](../practice-isolate-all-known-failing-tests-before-full-suite-validation.md)
+- Related: [practice-isolate-all-known-failing-tests-before-full-suite-validation](practice-isolate-all-known-failing-tests-before-full-suite-validation.md)
 - Related: [practice-test-against-a-real-tokkl-server](practice-test-against-a-real-tokkl-server.md)
 <!-- kk:related:end -->
 

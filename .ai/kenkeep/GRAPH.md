@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:741803ecdf1c82798c366ac127baa2c1bc5393b118c87da306bcf778314f1e03'
+nodes_hash: 'sha256:033c2a02d1d47371466a26540def5d0872456b624b6b6ddd6330f1a5b2a5f694'
 node_count: 132
 ---
 # kenkeep Graph
@@ -630,8 +630,8 @@ Total nodes: 132
 - **title:** Timer state acceptance and persistence
 - **path:** data-and-offline/timer-state-and-sync/map-timer-state-acceptance-and-persistence.md
 - **tags:** pomodoro, sync, offline
-- **relates_to:** map-account-cache-storage-and-history-window, map-capability-probes-and-persisted-feature-flags, map-runningcheck-guarded-background-current-entry-refresh, map-tokkl-toggl-api, map-account-timer-state-lifetime, map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime
-- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:25
+- **relates_to:** map-account-cache-storage-and-history-window, map-capability-probes-and-persisted-feature-flags, map-runningcheck-guarded-background-current-entry-refresh, map-tokkl-toggl-api, map-account-timer-state-lifetime, map-online-timer-actions-and-native-control-failures, map-timer-event-stream-and-service-lifetime, map-ordered-entry-sending-and-refusals
+- **derived_from:** 10bbbf6f-c8dc-4617-8119-44c0a28505ca:map:25, 076bef94-e667-4d2a-8a0d-3dbc3461d1c8:map:0
 
 ## map-timer-today-and-this-week-totals
 
@@ -834,7 +834,7 @@ Total nodes: 132
 
 - **kind:** practice
 - **title:** Isolate all known failing tests before full-suite validation
-- **path:** practice-isolate-all-known-failing-tests-before-full-suite-validation.md
+- **path:** testing/practice-isolate-all-known-failing-tests-before-full-suite-validation.md
 - **tags:** testing, ci, agents
 - **relates_to:** practice-use-the-instrumented-runner-and-its-device-selection, practice-use-the-pinned-test-server-and-tls-proxies, practice-keep-instrumented-credentials-out-of-process-arguments, practice-pass-class-and-package-lists-through-runner-filter-files, practice-verify-device-test-results-and-process-isolation-receipts, practice-reuse-drain-checks-by-content-and-test-configuration
 

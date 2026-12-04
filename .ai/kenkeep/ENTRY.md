@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-nodes_hash: 'sha256:741803ecdf1c82798c366ac127baa2c1bc5393b118c87da306bcf778314f1e03'
+nodes_hash: 'sha256:033c2a02d1d47371466a26540def5d0872456b624b6b6ddd6330f1a5b2a5f694'
 node_count: 132
 ---
 # kenkeep
@@ -15,6 +15,3 @@ node_count: 132
 - Load [`release/`](nodes/release/index.md) for more information on the app ID, versioning, reproducible signed builds, CI jobs and F-Droid metadata; read before touching versions, signing, CI or store text.
 - Load [`screens/`](nodes/screens/index.md) for more information on sign-in and sign-out, the navigation host with its bar, rail and window sizes, the Timer page, the timer and entry form, Reports, Trash and the catalog pages; read before changing a screen, its model or navigation.
 - Load [`testing/`](nodes/testing/index.md) for more information on JVM coroutine tests in virtual time, and instrumented, screenshot and real-server tests on the plain AOSP emulators; read before writing or running any test.
-
-## Conventions (how we build)
-- Open [**Isolate all known failing tests before full-suite validation**](nodes/practice-isolate-all-known-failing-tests-before-full-suite-validation.md) to learn about: Inventory every failure, reproduce it in a focused run, and iterate there before validating the full suite. #testing #ci #agents
