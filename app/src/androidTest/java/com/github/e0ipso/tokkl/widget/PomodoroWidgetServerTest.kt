@@ -158,8 +158,9 @@ class PomodoroWidgetServerTest {
         host.awaitText(
             context.getString(WidgetR.string.pomodoro_widget_last, "Remote widget focus · Widget focus · Acceptance"),
         )
+        // The native buttons start a worker that waits for the server before Glance redraws.
         host.click(startLabel)
-        host.awaitDescription(nextLabel, 1_000)
+        host.awaitDescription(nextLabel)
         val restarted = api.timerState()
         assertEquals(
             listOf(40, 8, 20, 3),
@@ -172,10 +173,10 @@ class PomodoroWidgetServerTest {
         assertEquals(listOf("focus"), entry.tags)
         assertEquals(true, entry.billable)
         host.click(nextLabel)
-        host.awaitText(context.getString(R.string.pomodoro_short_rest), 1_000)
+        host.awaitText(context.getString(R.string.pomodoro_short_rest))
         assertEquals(PhaseKind.SHORT_REST, api.timerState().pomodoro!!.phase.kind)
         host.click(endLabel)
-        host.awaitDescription(startLabel, 1_000)
+        host.awaitDescription(startLabel)
         assertNull(api.timerState().pomodoro)
     }
 

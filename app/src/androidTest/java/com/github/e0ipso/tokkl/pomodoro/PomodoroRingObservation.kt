@@ -115,14 +115,15 @@ internal object PomodoroRingObservation {
     }
 
     /**
-     * The app's started player with alarm usage, from the players the audio service lists, such as
-     * `AudioPlaybackConfiguration piid:63 ... u/pid:10123/4567 state:started attr:AudioAttributes:
-     * usage=USAGE_ALARM ...`.
+     * The app's started alarm MediaPlayer, which keeps its identity across loops. The audio service
+     * also lists the underlying track, which can briefly stop while the player seeks back to the
+     * start of the sound.
      */
     private fun player(): AlarmPlayer? {
         val uid = Process.myUid()
         val line = DeviceShell.run("dumpsys audio").lineSequence()
-            .filter { "AudioPlaybackConfiguration piid:" in it && "u/pid:$uid/" in it }
+            .filter { "AudioPlaybackConfiguration piid:" in it && "type:android.media.MediaPlayer " in it }
+            .filter { "u/pid:$uid/" in it }
             .firstOrNull { "state:started" in it && "usage=USAGE_ALARM " in it }
             ?: return null
         val id = Regex("piid:(\\d+)").find(line)?.groupValues?.get(1)?.toInt()
