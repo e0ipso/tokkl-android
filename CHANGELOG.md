@@ -1,3 +1,13 @@
+## [0.11.0](https://github.com/e0ipso/tokkl-android/compare/v0.10.0...v0.11.0) (2026-12-04)
+
+### Features
+
+* chime every N minutes while a timer runs ([#62](https://github.com/e0ipso/tokkl-android/issues/62)) ([b5a252a](https://github.com/e0ipso/tokkl-android/commit/b5a252a76ca20227f7ad99192528426c5aab8963))
+
+### Bug Fixes
+
+* stale timer event and entry form Save in CI ([#63](https://github.com/e0ipso/tokkl-android/issues/63)) ([b5ac4e3](https://github.com/e0ipso/tokkl-android/commit/b5ac4e3b5f24f463d276f9d3317dade790fe2478))
+
 ## [0.10.0](https://github.com/e0ipso/tokkl-android/compare/v0.9.1...v0.10.0) (2026-11-25)
 
 ### Features
