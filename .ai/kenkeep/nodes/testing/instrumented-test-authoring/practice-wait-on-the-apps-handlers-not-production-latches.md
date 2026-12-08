@@ -27,7 +27,6 @@ Production code holds nothing that only a test sets or reads: no static `CountDo
 A test waits on what the app already does. Most checks wait for an effect: the alarm in `AlarmManager.nextAlarmClock`, the server's or the held timer state, `app.pomodoroRingingPhase.ringingPhase`, a notification, or a toast through `TimerActionToasts`. A check that nothing happened, such as an old button that must do nothing, needs to know the work finished. For that, a receiver or service hands its work to an interface it resolves from Koin, and `PomodoroWorkWaits` in `app/src/androidTest` puts a counting wrapper around the app's own binding with `GlobalContext.get().declare(..., allowOverride = true)`, then puts the original back:
 
 - `ringingButtons(count) { ... }` and `sessionButtons(count) { ... }` wait until that many presses of `PomodoroRingingButtons` or `PomodoroSessionButtons` have finished, toast included.
-- `RingChecks` counts the ringing service's `PomodoroRingCheck` calls. Open it before the service starts, because a running service keeps the check it resolved.
 
 Work that only a protected broadcast starts, such as BOOT_COMPLETED, runs through its handler: `PomodoroPhaseAlarmRearmTest` calls `app.pomodoroAlarmRearm.rearm(Intent.ACTION_BOOT_COMPLETED)`. A broadcast the app may send itself goes out with `sendOrderedBroadcast` and a result receiver, which hears when the receiver's `goAsync` work has finished, as `PomodoroWidgetRedrawTest` does.
 

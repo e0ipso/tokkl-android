@@ -5,7 +5,6 @@ import org.junit.Assert.assertTrue
 import org.koin.core.Koin
 import org.koin.core.context.GlobalContext
 import java.util.concurrent.CountDownLatch
-import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 
 /**
@@ -65,42 +64,6 @@ object PomodoroWorkWaits {
             assertTrue("$what did not finish", done.await(seconds, TimeUnit.SECONDS))
         } finally {
             koin.declare<PomodoroSessionButtons>(real, allowOverride = true)
-        }
-    }
-
-    /**
-     * Counts the ringing service's checks of a start against the held phase until closed. Open it
-     * before the service starts: a running service keeps the check it resolved.
-     */
-    class RingChecks : AutoCloseable {
-        private val real = koin.get<PomodoroRingCheck>()
-        private val checked = Semaphore(0)
-
-        init {
-            koin.declare<PomodoroRingCheck>(
-                object : PomodoroRingCheck {
-                    override suspend fun withRingingPhase(
-                        expected: PomodoroPhaseKey?,
-                        use: suspend (PomodoroRing) -> Unit,
-                    ): Boolean = try {
-                        real.withRingingPhase(expected, use)
-                    } finally {
-                        checked.release()
-                    }
-                },
-                allowOverride = true,
-            )
-        }
-
-        /** Runs [start], then waits until the service has checked one more start. */
-        fun awaitOne(what: String, seconds: Long = 10, start: () -> Unit) {
-            checked.drainPermits()
-            start()
-            assertTrue("$what was not checked", checked.tryAcquire(seconds, TimeUnit.SECONDS))
-        }
-
-        override fun close() {
-            koin.declare<PomodoroRingCheck>(real, allowOverride = true)
         }
     }
 }

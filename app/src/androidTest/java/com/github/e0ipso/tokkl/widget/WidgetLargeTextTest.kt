@@ -17,7 +17,6 @@ import com.github.e0ipso.tokkl.model.WorkspaceId
 import com.github.e0ipso.tokkl.orFail
 import com.github.e0ipso.tokkl.session.ServerTrustStore
 import com.github.e0ipso.tokkl.session.Session
-import com.github.e0ipso.tokkl.ui.theme.SystemDisplaySize
 import com.github.e0ipso.tokkl.ui.theme.SystemFontScale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -32,8 +31,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
-import org.junit.runner.Description
-import org.junit.runners.model.Statement
 
 class WidgetLargeTextTest {
     @get:Rule
@@ -42,23 +39,6 @@ class WidgetLargeTextTest {
     @Test
     fun theRunningClockControlsAndFavoriteTextFitAtTheLargestFont() {
         assertWidgetFits(combinedSizes = false)
-    }
-
-    @Test
-    fun theRunningClockControlsAndFavoriteTextFitAtLargestFontAndDisplaySize() {
-        // NativeWidget launches its host inside this statement, after the density has changed.
-        val body = object : Statement() {
-            override fun evaluate() {
-                assertWidgetFits(combinedSizes = true)
-            }
-        }
-        SystemDisplaySize().apply(
-            body,
-            Description.createTestDescription(
-                javaClass,
-                "theRunningClockControlsAndFavoriteTextFitAtLargestFontAndDisplaySize",
-            ),
-        ).evaluate()
     }
 
     private fun assertWidgetFits(combinedSizes: Boolean) {

@@ -119,10 +119,7 @@ object QuickSettingsTile {
         }
     }
 
-    /** A single visible-state observation for the shared tap deadline. */
-    fun showsVisibleText(text: String): Boolean = shows(text, visibleOnly = true)
-
-    private fun shows(text: String, visibleOnly: Boolean = false): Boolean {
+    private fun shows(text: String): Boolean {
         val automation = instrumentation.uiAutomation
         val info = automation.serviceInfo
         if (info.flags and AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS == 0) {
@@ -133,7 +130,7 @@ object QuickSettingsTile {
         return roots.any { root ->
             root.findAccessibilityNodeInfosByText(
                 text,
-            ).any { it.says(text) && (!visibleOnly || it.isVisibleToUser) }
+            ).any { it.says(text) }
         }
     }
 
