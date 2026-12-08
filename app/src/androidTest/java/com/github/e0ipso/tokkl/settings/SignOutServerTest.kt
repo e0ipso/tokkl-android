@@ -8,7 +8,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ActivityScenario
@@ -59,6 +58,7 @@ import com.github.e0ipso.tokkl.session.AccountSettingsStore
 import com.github.e0ipso.tokkl.session.ServerConfigStore
 import com.github.e0ipso.tokkl.session.ServerTrustStore
 import com.github.e0ipso.tokkl.session.Session
+import com.github.e0ipso.tokkl.tapWhenStill
 import com.github.e0ipso.tokkl.timer.TimerView
 import com.github.e0ipso.tokkl.timer.TimerViewModel
 import com.github.e0ipso.tokkl.timer.TimerViewStore
@@ -159,7 +159,7 @@ class SignOutServerTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         composeRule.openBarPage(R.string.settings)
         val before = viewModels(timerPageKinds = TIMER_PAGE_VIEW_MODELS)
-        composeRule.onNode(signOutRow()).performScrollTo().performClick()
+        composeRule.tapWhenStill(composeRule.onNode(signOutRow()))
 
         composeRule.awaitText(string(R.string.settings_sign_out_title))
         val warning = context.resources.getQuantityString(R.plurals.settings_sign_out_unsent, 2, 2)
@@ -186,7 +186,7 @@ class SignOutServerTest {
             ServerTrustStore(context, Dispatchers.IO).pinnedSha256(PINNED.host, PINNED.port),
         )
 
-        composeRule.onNode(signOutRow()).performScrollTo().performClick()
+        composeRule.tapWhenStill(composeRule.onNode(signOutRow()))
         composeRule.awaitText(string(R.string.settings_sign_out_title))
         composeRule.onNode(
             hasText(string(R.string.settings_sign_out)) and hasClickAction() and inDialog(),
