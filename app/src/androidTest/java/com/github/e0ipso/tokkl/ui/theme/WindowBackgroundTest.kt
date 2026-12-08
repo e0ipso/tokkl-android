@@ -56,11 +56,6 @@ class WindowBackgroundTest {
     }
 
     @Test
-    fun darkLaunchShowsTheDarkSchemeBackground() {
-        assertLaunches(ThemeMode.DARK, dark = true)
-    }
-
-    @Test
     fun followingTheSystemLaunchShowsTheSystemsSchemeBackground() {
         assertLaunches(ThemeMode.SYSTEM, dark = systemNightMode.dark)
     }

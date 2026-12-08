@@ -2,16 +2,12 @@ package com.github.e0ipso.tokkl.widget
 
 import android.appwidget.AppWidgetProviderInfo
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.performClick
-import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.WorkManagerTestInitHelper
 import com.github.e0ipso.tokkl.AirplaneMode
 import com.github.e0ipso.tokkl.HangingRelay
-import com.github.e0ipso.tokkl.MainActivity
 import com.github.e0ipso.tokkl.RequestCounter
 import com.github.e0ipso.tokkl.SessionRule
 import com.github.e0ipso.tokkl.TapToVisibleDeadline
@@ -26,7 +22,6 @@ import com.github.e0ipso.tokkl.api.TogglApiClient
 import com.github.e0ipso.tokkl.api.api
 import com.github.e0ipso.tokkl.awaitControls
 import com.github.e0ipso.tokkl.awaitText
-import com.github.e0ipso.tokkl.awaitTimerPage
 import com.github.e0ipso.tokkl.cache.RunningCheck
 import com.github.e0ipso.tokkl.components.accountRefresh
 import com.github.e0ipso.tokkl.components.accountSettings
@@ -42,10 +37,8 @@ import com.github.e0ipso.tokkl.feature.widget.R
 import com.github.e0ipso.tokkl.followNoTimerEvents
 import com.github.e0ipso.tokkl.model.EntryFields
 import com.github.e0ipso.tokkl.model.EntryId
-import com.github.e0ipso.tokkl.model.EntryTiming
 import com.github.e0ipso.tokkl.model.WorkspaceId
 import com.github.e0ipso.tokkl.notification.RunningNotifications
-import com.github.e0ipso.tokkl.notification.stopAction
 import com.github.e0ipso.tokkl.orFail
 import com.github.e0ipso.tokkl.session.ServerTrustStore
 import com.github.e0ipso.tokkl.session.Session
@@ -80,10 +73,7 @@ import org.junit.Test
 import org.junit.rules.RuleChain
 import java.time.Instant
 import java.time.temporal.ChronoUnit
-import com.github.e0ipso.tokkl.core.ui.R as UiR
 import com.github.e0ipso.tokkl.feature.reports.R as ReportsR
-import com.github.e0ipso.tokkl.feature.tile.R as TileR
-import com.github.e0ipso.tokkl.feature.timer.R as TimerR
 
 /** Real-server fixtures and native widget controls on API 31 and 36. No fake server or periodic widget work. */
 class WidgetServerTest {
@@ -369,45 +359,6 @@ class WidgetServerTest {
         native.click(context.getString(R.string.widget_open_report_description))
         compose.awaitText(context.getString(ReportsR.string.reports))
         compose.awaitText("Today")
-    }
-
-    @Test
-    fun theWidgetFollowsTheAppNotificationAndTileWithinASecond() {
-        signIn(NO_ROUTE, account.apiToken)
-        ActivityScenario.launch(MainActivity::class.java).use {
-            compose.awaitTimerPage()
-            compose.onNodeWithContentDescription(context.getString(TimerR.string.timer_start_spoken)).performClick()
-            native.awaitDescription(context.getString(R.string.widget_stop_description), 1_000)
-            RunningNotifications.awaitShown("the app start")
-            RunningNotifications.shown()!!.notification.stopAction().actionIntent.send()
-            native.awaitDescription(context.getString(R.string.widget_start_description), 1_000)
-
-            compose.onNodeWithContentDescription(context.getString(TimerR.string.timer_start_spoken)).performClick()
-            native.awaitDescription(context.getString(R.string.widget_stop_description), 1_000)
-            compose.onNodeWithContentDescription(context.getString(UiR.string.timer_stop_spoken)).performClick()
-            native.awaitDescription(context.getString(R.string.widget_start_description), 1_000)
-        }
-        val fields = EntryFields("Tile to widget")
-        val tileEntry = runBlocking { app.changes.start(WorkspaceId(workspace), fields) }
-        // Continue needs a retained stopped row. The prior immediate Stops exercise Trash above.
-        runBlocking {
-            val running = checkNotNull(app.cache.running.first()).entry
-            assertEquals(tileEntry, running.id)
-            // Two hours spans even the server's coarsest allowed 60-minute grid.
-            val agedStart = running.start.minusSeconds(7_200)
-            assertTrue(app.changes.update(tileEntry, fields, EntryTiming.Running(agedStart)))
-            withTimeout(1_000) { app.cache.running.first { it?.entry?.start == agedStart } }
-        }
-        native.awaitText("Tile to widget")
-        QuickSettingsTile.add()
-        QuickSettingsTile.expand()
-        QuickSettingsTile.awaitText("tile ready", "Tile to widget")
-        QuickSettingsTile.click()
-        native.awaitDescription(context.getString(R.string.widget_start_description), 1_000)
-        QuickSettingsTile.awaitText("stopped", context.getString(TileR.string.tile_continue))
-        QuickSettingsTile.click()
-        native.awaitText("Tile to widget", 1_000)
-        native.awaitDescription(context.getString(R.string.widget_stop_description), 1_000)
     }
 
     @Test

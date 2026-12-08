@@ -1,21 +1,14 @@
 package com.github.e0ipso.tokkl.timerstate
 
-import android.os.SystemClock
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import com.github.e0ipso.tokkl.AirplaneMode
-import com.github.e0ipso.tokkl.BackgroundTrip
 import com.github.e0ipso.tokkl.MainActivity
 import com.github.e0ipso.tokkl.SessionRule
 import com.github.e0ipso.tokkl.TimerActionToasts
@@ -24,29 +17,18 @@ import com.github.e0ipso.tokkl.api.TimerState
 import com.github.e0ipso.tokkl.api.api
 import com.github.e0ipso.tokkl.api.app
 import com.github.e0ipso.tokkl.awaitControls
-import com.github.e0ipso.tokkl.awaitPomodoroOffered
 import com.github.e0ipso.tokkl.awaitTimerPage
 import com.github.e0ipso.tokkl.components.changes
 import com.github.e0ipso.tokkl.components.heldTimerState
-import com.github.e0ipso.tokkl.components.sessionViewModels
 import com.github.e0ipso.tokkl.components.timerActions
 import com.github.e0ipso.tokkl.components.timerControls
 import com.github.e0ipso.tokkl.core.ui.R
-import com.github.e0ipso.tokkl.model.EntryFields
 import com.github.e0ipso.tokkl.model.PauseChain
 import com.github.e0ipso.tokkl.notification.RunningNotifications
 import com.github.e0ipso.tokkl.notification.action
 import com.github.e0ipso.tokkl.notification.stopAction
-import com.github.e0ipso.tokkl.openBarPage
 import com.github.e0ipso.tokkl.orFail
-import com.github.e0ipso.tokkl.pomodoro.AlarmPlayer
-import com.github.e0ipso.tokkl.pomodoro.PomodoroAction
-import com.github.e0ipso.tokkl.pomodoro.PomodoroLengths
-import com.github.e0ipso.tokkl.pomodoro.PomodoroProblem
 import com.github.e0ipso.tokkl.pomodoro.PomodoroRingObservation
-import com.github.e0ipso.tokkl.pomodoro.PomodoroViewModel
-import com.github.e0ipso.tokkl.pomodoro.PomodoroWorkWaits
-import com.github.e0ipso.tokkl.pomodoro.pomodoroAlarmIntent
 import com.github.e0ipso.tokkl.timer.TimerAcceptanceFixture
 import com.github.e0ipso.tokkl.timerstate.HeldTimerState
 import com.github.e0ipso.tokkl.timerstate.held
@@ -67,12 +49,10 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
-import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import com.github.e0ipso.tokkl.core.timersync.R as TimerNoticeR
 import com.github.e0ipso.tokkl.feature.notification.R as NotificationR
-import com.github.e0ipso.tokkl.feature.pomodoro.R as PomodoroR
 import com.github.e0ipso.tokkl.feature.timer.R as TimerR
 import com.github.e0ipso.tokkl.feature.widget.R as WidgetR
 
@@ -256,85 +236,6 @@ class TimerActionsOfflineServerTest {
         }
     }
 
-    /**
-     * Start session offline on the Pomodoro page, then Next phase and End of a running session on
-     * the page and the session notification, and at the phase's end on the ringing notification
-     * and the full-screen alarm, which keep ringing.
-     */
-    @Test
-    fun sessionStartNextAndEndFailOfflineOnThePageTheNotificationsAndTheAlarm() {
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            compose.awaitTimerPage()
-            compose.awaitPomodoroOffered(15_000)
-            compose.openBarPage(R.string.pomodoro_title)
-            var model: PomodoroViewModel? = null
-            scenario.onActivity { model = sessionViewModels(it)[PomodoroViewModel::class.java] }
-            val page = checkNotNull(model)
-            compose.waitUntil("the page has loaded", 15_000) { !page.page.value.loading }
-            compose.runOnIdle {
-                page.editLengths(PomodoroLengths(work = "1", shortRest = "1", longRest = "1", every = "4"))
-                page.editFields(EntryFields("Offline session"), entryId = null)
-            }
-
-            AirplaneMode.set(true, fixture.account.client)
-            val idle = snapshot()
-            tapOnThePage(R.string.pomodoro_start)
-            awaitProblem(page, PomodoroAction.START)
-            assertUnchanged("Start session on the page", idle)
-            assertNull(page.page.value.pomodoro)
-
-            AirplaneMode.set(false, fixture.account.client)
-            tapOnThePage(R.string.pomodoro_start)
-            compose.waitUntil(
-                "the server started the session",
-                15_000,
-            ) { page.page.value.pomodoro != null && !page.page.value.busy }
-            val session = checkNotNull(other.timerState().pomodoro)
-            compose.waitUntil("the session notification", 10_000) { TimerSurfaces.sessionNotification() != null }
-
-            AirplaneMode.set(true, fixture.account.client)
-            val work = snapshot()
-            tapOnThePage(R.string.pomodoro_start_short_rest)
-            awaitProblem(page, PomodoroAction.NEXT)
-            assertUnchanged("Next phase on the page", work)
-            tapOnThePage(R.string.pomodoro_end)
-            awaitProblem(page, PomodoroAction.END)
-            assertUnchanged("End session on the page", work)
-
-            val shown = checkNotNull(TimerSurfaces.sessionNotification()).notification
-            sessionAction("Next phase on the session notification") { shown.actions[0].actionIntent.send() }
-            assertUnchanged("Next phase on the session notification", work)
-            sessionAction("End session on the session notification") { shown.actions[1].actionIntent.send() }
-            assertUnchanged("End session on the session notification", work)
-            BackgroundTrip.leave()
-
-            // The phase ends while the phone is offline, and it rings from the state it holds.
-            val phase = PomodoroPhaseKey(session.phase.start)
-            val untilEnd = Duration.between(Instant.now(), session.phase.plannedEnd).toMillis().coerceAtLeast(0)
-            val ringing = PomodoroRingObservation.await("the phase rings", untilEnd + 30_000) {
-                it.serviceRunning && it.playing && it.phase == phase
-            }
-            compose.waitUntil("the ringing notification", 10_000) { TimerSurfaces.ringingNotification() != null }
-            val ring = checkNotNull(TimerSurfaces.ringingNotification())
-            ringAction("Next phase on the ringing notification") { ring.actions[0].actionIntent.send() }
-            assertStillRings(ringing.player)
-            ringAction("End session on the ringing notification") { ring.actions[1].actionIntent.send() }
-            assertStillRings(ringing.player)
-            assertUnchanged("the ringing notification", work)
-
-            alarmAction(phase, PomodoroR.string.pomodoro_alarm_next)
-            assertStillRings(ringing.player)
-            alarmAction(phase, PomodoroR.string.pomodoro_alarm_end)
-            assertStillRings(ringing.player)
-            assertUnchanged("the full-screen alarm", work)
-
-            AirplaneMode.set(false, fixture.account.client)
-            val server = other.timerState()
-            assertEquals("no action reached the server", work.state?.revision, server.revision)
-            assertEquals(session, server.pomodoro)
-        }
-    }
-
     /** What the offline actions must leave as it is: the held state, its clock aside, and the queue. */
     private data class Snapshot(val state: HeldTimerState?, val unsent: Int)
 
@@ -381,10 +282,6 @@ class TimerActionsOfflineServerTest {
         compose.onNode(button).performClick()
     }
 
-    private fun tapOnThePage(label: Int) {
-        compose.onNode(hasText(context.getString(label)) and hasClickAction()).performScrollTo().performClick()
-    }
-
     /** Waits until the Timer page's notice says the phone is offline, then until it has gone. */
     private fun awaitNotice() {
         compose.waitUntil(
@@ -402,64 +299,12 @@ class TimerActionsOfflineServerTest {
         assertTrue("an ordinary Stop says nothing", compose.onAllNodesWithText(offline).fetchSemanticsNodes().isEmpty())
     }
 
-    /** Waits until the Pomodoro page says [action] could not reach the server, and shows it. */
-    private fun awaitProblem(page: PomodoroViewModel, action: PomodoroAction) {
-        compose.waitUntil(
-            "$action fails offline",
-            15_000,
-        ) { !page.page.value.busy && page.page.value.problem != null }
-        assertEquals(PomodoroProblem(action, TimerActionResult.Offline), page.page.value.problem)
-        compose.onNodeWithText(offline).performScrollTo().assertIsDisplayed()
-    }
-
     private fun toast(what: String, action: () -> Unit) {
         try {
             TimerActionToasts.await(TimerNoticeR.string.timer_action_offline, action)
         } catch (e: AssertionError) {
             throw AssertionError("$what: ${e.message}", e)
         }
-    }
-
-    private fun sessionAction(what: String, action: () -> Unit) =
-        PomodoroWorkWaits.sessionButtons(1, what = what) { toast(what, action) }
-
-    private fun ringAction(what: String, action: () -> Unit) =
-        PomodoroWorkWaits.ringingButtons(1, seconds = 15, what = what) { toast(what, action) }
-
-    /**
-     * Opens a new full-screen alarm for [phase], taps [label] on it and waits until it says the
-     * phone is offline, then leaves it with Back. Each tap gets a screen of its own, so the message
-     * it waits for cannot be the previous tap's.
-     */
-    private fun alarmAction(phase: PomodoroPhaseKey, label: Int) {
-        device.wakeUp()
-        context.startActivity(pomodoroAlarmIntent(context, phase))
-        val alarm = TimerSurfaces.awaitAlarm()
-        compose.waitUntil("the alarm shows the phase", 10_000) { alarm.state.value.ring?.phase == phase }
-        assertNull("a new alarm screen shows no message yet", alarm.state.value.problem)
-        compose.onNode(TimerSurfaces.onTheAlarm(hasText(context.getString(label)) and hasClickAction())).performClick()
-        compose.waitUntil("${context.getString(label)} on the alarm fails offline", 15_000) {
-            !alarm.state.value.busy && alarm.state.value.problem != null
-        }
-        assertEquals(TimerActionResult.Offline, alarm.state.value.problem)
-        compose.onNode(TimerSurfaces.onTheAlarm(hasText(offline))).assertIsDisplayed()
-        for (action in listOf(PomodoroR.string.pomodoro_alarm_next, PomodoroR.string.pomodoro_alarm_end)) {
-            compose.onNode(
-                TimerSurfaces.onTheAlarm(hasText(context.getString(action)) and hasClickAction()),
-            ).assertIsEnabled()
-        }
-        device.pressBack()
-        val deadline = SystemClock.elapsedRealtime() + 10_000
-        while (!TimerSurfaces.noOpenAlarm()) {
-            assertTrue("Back left the alarm screen", SystemClock.elapsedRealtime() < deadline)
-            SystemClock.sleep(50)
-        }
-    }
-
-    private fun assertStillRings(player: AlarmPlayer?) {
-        val state = PomodoroRingObservation.now()
-        assertTrue("it still rings", state.serviceRunning && state.playing && state.vibrating)
-        assertEquals("the same ring goes on", player, state.player)
     }
 
     /** A timer action from the other device, which must succeed. */

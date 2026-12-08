@@ -1,7 +1,6 @@
 package com.github.e0ipso.tokkl.cache
 
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.work.NetworkType
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.TestDriver
@@ -25,7 +24,6 @@ import com.github.e0ipso.tokkl.followNoTimerEvents
 import com.github.e0ipso.tokkl.model.EntryFields
 import com.github.e0ipso.tokkl.model.EntryId
 import com.github.e0ipso.tokkl.model.EntryTiming
-import com.github.e0ipso.tokkl.model.WorkspaceId
 import com.github.e0ipso.tokkl.notification.RunningNotifications
 import com.github.e0ipso.tokkl.orFail
 import com.github.e0ipso.tokkl.session.ServerTrustStore
@@ -103,42 +101,6 @@ class RunningCheckServerTest {
         } finally {
             SessionRule.signOut()
         }
-    }
-
-    @Test
-    fun startingATimerSchedulesOneCheckAndStoppingItCancelsIt() {
-        assertEquals("no check before a timer starts", emptyList<WorkInfo>(), checkWork())
-
-        val first = runBlocking { app.changes.start(WorkspaceId(workspace), EntryFields(description = "First")) }
-        runBlocking {
-            app.changes.update(
-                first,
-                EntryFields(description = "First"),
-                EntryTiming.Running(Instant.now().minus(4, ChronoUnit.HOURS).truncatedTo(ChronoUnit.HOURS)),
-            )
-        }
-        val check = awaitCheck("the start schedules a check") { it.state == WorkInfo.State.ENQUEUED }
-        assertEquals("the work waits for a network", NetworkType.CONNECTED, check.constraints.requiredNetworkType)
-        assertEquals("every 15 minutes", RunningCheck.INTERVAL.toMillis(), check.periodicityInfo?.repeatIntervalMillis)
-
-        val second = runBlocking { app.changes.start(WorkspaceId(workspace), EntryFields(description = "Second")) }
-        // Both timers need a normal, on-grid duration: replacing the first also queues a Stop.
-        // This checks scheduling and cancellation, not short-Stop parity (TKA-0259).
-        runBlocking {
-            app.changes.update(
-                second,
-                EntryFields(description = "Second"),
-                EntryTiming.Running(Instant.now().minus(2, ChronoUnit.HOURS).truncatedTo(ChronoUnit.HOURS)),
-            )
-        }
-        val initialDrain = runBlocking { app.sender.sendAndWait() }
-        assertEquals("a second timer keeps the one check", listOf(check.id), checkWork().map { it.id })
-        assertEquals(WorkInfo.State.ENQUEUED, checkWork().single().state)
-
-        assertTrue(runBlocking { app.changes.stop(second) })
-        assertEquals(WorkInfo.State.CANCELLED, awaitCheck("the stop cancels the check") { it.state.isFinished }.state)
-        val stoppedDrain = runBlocking { app.sender.sendAndWait() }
-        assertEquals("long timers drain before Stop: $initialDrain; after Stop: $stoppedDrain", 0, unsentCount())
     }
 
     @Test

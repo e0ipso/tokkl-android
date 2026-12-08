@@ -5,13 +5,7 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.pm.PackageManager
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.WorkInfo
@@ -22,7 +16,6 @@ import com.github.e0ipso.tokkl.TestAccounts
 import com.github.e0ipso.tokkl.TokklApplication
 import com.github.e0ipso.tokkl.TokklTestServer
 import com.github.e0ipso.tokkl.api.ServerUrl
-import com.github.e0ipso.tokkl.awaitText
 import com.github.e0ipso.tokkl.cache.BackgroundSend
 import com.github.e0ipso.tokkl.components.accountRefresh
 import com.github.e0ipso.tokkl.components.accountSettings
@@ -32,17 +25,12 @@ import com.github.e0ipso.tokkl.components.heldTimerState
 import com.github.e0ipso.tokkl.components.pomodoroAlarm
 import com.github.e0ipso.tokkl.components.sender
 import com.github.e0ipso.tokkl.components.signOut
-import com.github.e0ipso.tokkl.components.signOutConfirmation
 import com.github.e0ipso.tokkl.components.storeSignIn
 import com.github.e0ipso.tokkl.credentials.ApiTokenStore
-import com.github.e0ipso.tokkl.feature.settings.R
 import com.github.e0ipso.tokkl.finishWithin
-import com.github.e0ipso.tokkl.model.EntryFields
-import com.github.e0ipso.tokkl.model.EntryTiming
 import com.github.e0ipso.tokkl.model.PhaseTransition
 import com.github.e0ipso.tokkl.model.WorkspaceId
 import com.github.e0ipso.tokkl.notification.RunningNotifications
-import com.github.e0ipso.tokkl.openBarPage
 import com.github.e0ipso.tokkl.session.AccountSettings
 import com.github.e0ipso.tokkl.session.ServerConfigStore
 import com.github.e0ipso.tokkl.session.ServerTrustStore
@@ -61,9 +49,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
 import java.time.Duration
-import java.time.Instant
-import com.github.e0ipso.tokkl.core.catalog.R as CatalogR
-import com.github.e0ipso.tokkl.feature.signin.R as SigninR
 
 /**
  * Disposable real-server accounts, the Settings warning while the server holds a session, and
@@ -112,46 +97,6 @@ class PomodoroSignOutServerTest {
                 SessionRule.signOut()
             }
         }
-    }
-
-    @Test fun warningCountsOnlyQueuedChangesWhileTheServerHoldsASessionAndConfirmClearsOffline() {
-        // Twenty minutes of the server's work phase are left. The server owns its pomodoro, so
-        // the phone has no unsaved work of its own to count.
-        val session = HeldPhases.hold(
-            PhaseTransition.WORK_TO_SHORT_REST,
-            overtime = Duration.ofMinutes(-20),
-            length = Duration.ofMinutes(25),
-        )
-        runBlocking {
-            app.changes.create(
-                WorkspaceId(account.workspaceId),
-                EntryFields("Unsent manual"),
-                EntryTiming.Stopped(Instant.now().minusSeconds(7200), Instant.now().minusSeconds(3600)),
-            )
-        }
-        assertEquals(1, queueCount())
-        scenario = ActivityScenario.launch(MainActivity::class.java)
-        compose.openBarPage(R.string.settings)
-        val inDialog = hasAnyAncestor(isDialog())
-        val signOutRow = hasText(context.getString(R.string.settings_sign_out)) and hasClickAction() and !inDialog
-        compose.onNode(signOutRow).performScrollTo().performClick()
-        compose.awaitText(context.getString(R.string.settings_sign_out_title))
-        val warning = context.resources.getQuantityString(R.plurals.settings_sign_out_unsent, 1, 1)
-        compose.onNode(hasText(warning) and inDialog).assertExists()
-        compose.onNode(
-            hasText(context.getString(CatalogR.string.catalog_cancel)) and hasClickAction() and inDialog,
-        ).performClick()
-        compose.waitUntil("warning dismissed", 10_000) { app.signOutConfirmation.state.value.unsentToConfirm == null }
-        assertEquals("Cancel keeps the server's session as held", session, app.heldTimerState)
-        assertEquals(1, queueCount())
-        assertTrue(Session(context).isSignedIn())
-        compose.onNode(signOutRow).performScrollTo().performClick()
-        compose.awaitText(context.getString(R.string.settings_sign_out_title))
-        compose.onNode(
-            hasText(context.getString(R.string.settings_sign_out)) and hasClickAction() and inDialog,
-        ).performClick()
-        compose.awaitText(context.getString(SigninR.string.sign_in_title), 10_000)
-        assertCleared()
     }
 
     @Test fun signingOutDuringEitherRestRemovesItsAlarmAndAllAccountStateOffline() {

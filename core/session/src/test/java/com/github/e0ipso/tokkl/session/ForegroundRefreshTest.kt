@@ -5,8 +5,7 @@ import org.junit.Test
 
 /**
  * When the app refreshes in the foreground: MainActivity reports each start and stop, and each
- * change of the default network while started. ForegroundRefreshServerTest checks the same on
- * the emulator against the real server.
+ * change of the default network while started.
  */
 class ForegroundRefreshTest {
 
