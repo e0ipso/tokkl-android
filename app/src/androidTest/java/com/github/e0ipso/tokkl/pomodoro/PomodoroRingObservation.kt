@@ -77,11 +77,18 @@ internal object PomodoroRingObservation {
     /**
      * Whether [player] loops: it is still the app's started alarm player once the longest Pomodoro
      * sound has had time to end. MediaPlayer tells the audio service it stopped when a sound that
-     * does not loop ends.
+     * does not loop ends, and it stays stopped. A looping player can show another state for a
+     * moment while it seeks back to the start, so one sample at a loop seam is not enough: look
+     * again for up to [LOOP_SEAM_MS].
      */
     fun loops(player: AlarmPlayer): Boolean {
         SystemClock.sleep(LONGEST_SOUND_MS + POLL_MS)
-        return player() == player
+        val deadline = SystemClock.uptimeMillis() + LOOP_SEAM_MS
+        while (player() != player) {
+            if (SystemClock.uptimeMillis() > deadline) return false
+            SystemClock.sleep(POLL_MS)
+        }
+        return true
     }
 
     fun await(what: String, timeoutMillis: Long = TIMEOUT_MS, condition: (ObservedRing) -> Boolean): ObservedRing {
@@ -156,5 +163,8 @@ internal object PomodoroRingObservation {
     /** The longest bundled sound, pomodoro_work_to_long_rest.wav, lasts 3.0 s. */
     private const val LONGEST_SOUND_MS = 3_000L
     private const val TIMEOUT_MS = 10_000L
+
+    /** Several polls past a loop seam. A player that does not loop never starts again. */
+    private const val LOOP_SEAM_MS = 1_000L
     private const val POLL_MS = 200L
 }
