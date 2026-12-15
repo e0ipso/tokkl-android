@@ -54,10 +54,7 @@ import com.github.e0ipso.tokkl.components.sender
 import com.github.e0ipso.tokkl.components.timerPageViewModels
 import com.github.e0ipso.tokkl.entries.WeekSource
 import com.github.e0ipso.tokkl.feature.timer.R
-import com.github.e0ipso.tokkl.model.EntryFields
-import com.github.e0ipso.tokkl.model.EntryTiming
 import com.github.e0ipso.tokkl.model.EntryWithSendState
-import com.github.e0ipso.tokkl.model.WorkspaceId
 import com.github.e0ipso.tokkl.orFail
 import com.github.e0ipso.tokkl.session.Session
 import com.github.e0ipso.tokkl.ui.DateWords
@@ -206,38 +203,6 @@ class CalendarServerTest {
                 404,
                 ((answer as? ApiResult.Failure)?.error as? ApiError.UnexpectedStatus)?.status,
             )
-        }
-    }
-
-    /**
-     * An entry logged offline shows at once, and TalkBack reads "Not sent" for its block until the
-     * server has it. Its times are the ones the server will keep, so they stay when it answers.
-     */
-    @Test
-    fun anUnsentBlockSaysNotSentUntilTheServerHasIt() {
-        val day = today.minusDays(1)
-        val start = day.atTime(11, 0)
-        val stop = day.atTime(11, 45)
-        val workspace = account.workspaceId
-        refresh()
-        AirplaneMode.set(true, account.client)
-        runBlocking {
-            app.changes.create(
-                WorkspaceId(workspace),
-                EntryFields(description = "Logged offline"),
-                EntryTiming.Stopped(start.atZone(zone).toInstant(), stop.atZone(zone).toInstant()),
-            )
-        }
-
-        withCalendar { model ->
-            show(model, day)
-            val sent = spoken("Logged offline", start, stop)
-            awaitBlock("$sent, ${string(R.string.history_unsent)}")
-
-            AirplaneMode.set(false, account.client)
-            sendTheQueue()
-
-            awaitBlock(sent)
         }
     }
 

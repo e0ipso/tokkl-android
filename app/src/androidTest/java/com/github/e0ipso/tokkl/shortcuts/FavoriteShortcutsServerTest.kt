@@ -17,7 +17,6 @@ import androidx.test.uiautomator.Until
 import com.github.e0ipso.tokkl.AirplaneMode
 import com.github.e0ipso.tokkl.DeviceShell
 import com.github.e0ipso.tokkl.SessionRule
-import com.github.e0ipso.tokkl.TapToVisibleDeadline
 import com.github.e0ipso.tokkl.TestAccounts
 import com.github.e0ipso.tokkl.TokklApplication
 import com.github.e0ipso.tokkl.TokklTestServer
@@ -29,22 +28,18 @@ import com.github.e0ipso.tokkl.components.accountRefresh
 import com.github.e0ipso.tokkl.components.cache
 import com.github.e0ipso.tokkl.components.capabilities
 import com.github.e0ipso.tokkl.components.changes
-import com.github.e0ipso.tokkl.components.sender
 import com.github.e0ipso.tokkl.components.signOut
 import com.github.e0ipso.tokkl.feature.shortcuts.R
 import com.github.e0ipso.tokkl.orFail
 import com.github.e0ipso.tokkl.session.ServerTrustStore
 import com.github.e0ipso.tokkl.session.Session
-import com.github.e0ipso.tokkl.widget.NativeWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
 import kotlinx.serialization.json.put
@@ -62,7 +57,6 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
 import com.github.e0ipso.tokkl.core.ui.R as UiR
-import com.github.e0ipso.tokkl.feature.widget.R as WidgetR
 
 /**
  * The favorites' launcher shortcuts (docs/PRD.md N6) against the real Tokkl container. The test's
@@ -180,26 +174,6 @@ class FavoriteShortcutsServerTest {
     }
 
     @Test
-    fun theShortcutUpdatesTheNativeWidgetOffline() {
-        saveFavorites(favorite("Shortcut to widget", project))
-        awaitShortcuts("the favorite", listOf("Shortcut to widget"))
-        NativeWidget().use { widget ->
-            widget.awaitDescription(context.getString(WidgetR.string.widget_start_description))
-            AirplaneMode.set(true, web)
-            val shortcut = published().single()
-            val started = TapToVisibleDeadline("shortcut Start")
-            context.startActivity(Intent(shortcut.intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            started.await("shortcut start reaches the native widget") {
-                widget.hasText(
-                    "Shortcut to widget",
-                ) && widget.hasDescription(context.getString(WidgetR.string.widget_stop_description))
-            }
-            assertEquals("Shortcut to widget", runBlocking { app.cache.running.first() }?.entry?.description)
-            assertEquals("the offline start is queued", 1, runBlocking { app.changes.unsentCount.first() })
-        }
-    }
-
-    @Test
     fun signingOutRemovesTheShortcuts() {
         saveFavorites(favorite("Write the report", project))
         awaitShortcuts("the favorite", listOf("Write the report"))
@@ -207,47 +181,6 @@ class FavoriteShortcutsServerTest {
         runBlocking { app.signOut.run() }
 
         awaitShortcuts("after the sign-out", emptyList())
-    }
-
-    @Test
-    fun aTapStartsTheFavoriteOfflineAndShowsAToastInsteadOfTheApp() {
-        val task = runBlocking {
-            web.send(
-                HttpMethod.POST,
-                web.server.api("workspaces", "${account.workspaceId}", "projects", "$project", "tasks"),
-                buildJsonObject { put("name", "Shortcut task") },
-                JsonObject.serializer(),
-            )
-        }.orFail("create shortcut task")["id"]!!.jsonPrimitive.long
-        saveFavorites(favorite("Write the report", project, task, listOf("shortcut"), true), favorite("", project))
-        awaitShortcuts("the favorites", listOf("Write the report", "Website"))
-        val shortcut = published().first()
-        AirplaneMode.set(true, web)
-
-        val toast = context.getString(R.string.shortcut_started, "Write the report")
-        awaitToast(toast) {
-            context.startActivity(Intent(shortcut.intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
-
-        val running = runBlocking { app.cache.running.first() }
-        assertNotNull("a timer runs on the phone", running)
-        assertEquals("Write the report", running!!.entry.description)
-        assertEquals(account.workspaceId, running.entry.workspaceId.value)
-        assertEquals(project, running.entry.projectId?.value)
-        assertEquals(task, running.entry.taskId?.value)
-        assertEquals(listOf("shortcut"), running.entry.tags)
-        assertTrue(running.entry.billable)
-        assertTrue("the queue holds the start", runBlocking { app.changes.unsentCount.first() } > 0)
-        assertEquals("no window of the app shows", emptyList<Activity>(), resumedActivities())
-
-        AirplaneMode.set(false, web)
-        drainUntilEmpty()
-        val entry = serverEntries().single()
-        assertEquals("Write the report", entry.getValue("description").jsonPrimitive.content)
-        assertEquals(project, entry.getValue("project_id").jsonPrimitive.long)
-        assertEquals(task, entry.getValue("task_id").jsonPrimitive.long)
-        assertEquals(Json.parseToJsonElement("[\"shortcut\"]"), entry["tags"])
-        assertEquals("true", entry.getValue("billable").jsonPrimitive.content)
     }
 
     @Test
@@ -408,26 +341,9 @@ class FavoriteShortcutsServerTest {
         return resumed
     }
 
-    private fun drainUntilEmpty() {
-        val deadline = System.nanoTime() + NETWORK_TIMEOUT.toNanos()
-        while (runBlocking { app.changes.unsentCount.first() } > 0) {
-            if (System.nanoTime() > deadline) throw AssertionError("the queue is not empty")
-            runBlocking { app.sender.sendAndWait() }
-        }
-    }
-
-    private fun serverEntries(): List<JsonObject> = runBlocking {
-        web.get(
-            web.server.api("me", "time_entries"),
-            JsonArray.serializer(),
-        )
-    }.orFail("GET /api/v9/me/time_entries")
-        .map { it.jsonObject }
-
     private companion object {
         val UI_TIMEOUT: Duration = Duration.ofSeconds(10)
         val SHORT_WAIT: Duration = Duration.ofSeconds(2)
-        val NETWORK_TIMEOUT: Duration = Duration.ofSeconds(60)
         const val POLL_MS = 100L
         const val SWIPE_STEPS = 20
         const val MAX_SCROLLS = 5

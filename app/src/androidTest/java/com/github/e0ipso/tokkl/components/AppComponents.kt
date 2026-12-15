@@ -44,7 +44,6 @@ import com.github.e0ipso.tokkl.session.AccountSettingsSource
 import com.github.e0ipso.tokkl.session.AccountTransition
 import com.github.e0ipso.tokkl.session.CurrentAccount
 import com.github.e0ipso.tokkl.session.SignOut
-import com.github.e0ipso.tokkl.settings.SignOutConfirmation
 import com.github.e0ipso.tokkl.sync.DiscardedChanges
 import com.github.e0ipso.tokkl.sync.LastAnswer
 import com.github.e0ipso.tokkl.timer.TimerViewSetting
@@ -102,7 +101,6 @@ val TokklApplication.sessionTrust: SessionTrust get() = component()
 val TokklApplication.lastAnswer: LastAnswer get() = component()
 val TokklApplication.discarded: DiscardedChanges get() = component()
 val TokklApplication.signOut: SignOut get() = component()
-val TokklApplication.signOutConfirmation: SignOutConfirmation get() = component()
 val TokklApplication.timerActions: TimerActions get() = component()
 val TokklApplication.defaultNetwork: DefaultNetwork get() = component()
 val TokklApplication.timerSync: TimerSync<TimerStateSource> get() = component()

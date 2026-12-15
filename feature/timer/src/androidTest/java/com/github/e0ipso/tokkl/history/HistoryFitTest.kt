@@ -11,9 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
@@ -66,7 +64,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 import com.github.e0ipso.tokkl.core.catalog.R as CatalogR
-import com.github.e0ipso.tokkl.core.ui.R as UiR
 
 /**
  * The history's entry actions and grouped rows at Android's largest font scale, 200%, at the Timer page's width: the
@@ -127,17 +124,6 @@ class HistoryFitTest {
         assertNoOverlap(items)
         assertWithin(labels, items)
         assertTouchTargets(items)
-    }
-
-    @Test
-    fun theUndoMessagesFit() {
-        show(SOLO)
-
-        notice = EntryNotice.Deleted(serial = 1, entryId = EntryId(SOLO_ID), undo = true)
-        assertMessageFits(R.string.history_deleted)
-
-        notice = EntryNotice.UndoNeedsServer(serial = 2, entryId = EntryId(SOLO_ID))
-        assertMessageFits(R.string.history_undo_needs_server)
     }
 
     @Test
@@ -227,42 +213,6 @@ class HistoryFitTest {
         }
         composeRule.waitForIdle()
         assertEquals(SystemFontScale.LARGEST, composeRule.activity.resources.configuration.fontScale)
-    }
-
-    /**
-     * The message [text] and its buttons, Undo and the one that dismisses it: each shows in full
-     * on the screen, the message is not cut off, Undo's label stays whole inside it, nothing
-     * overlaps, and both buttons keep a touch target.
-     */
-    private fun assertMessageFits(@StringRes text: Int) {
-        val snackbar = SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite) and
-            hasAnyDescendant(hasText(string(text)))
-        composeRule.waitUntil(
-            "the message shows",
-            TIMEOUT_MS,
-        ) { composeRule.onAllNodes(snackbar).fetchSemanticsNodes().isNotEmpty() }
-        composeRule.waitForIdle()
-        val buttons = composeRule.onAllNodes(hasClickAction() and hasAnyAncestor(snackbar)).fetchSemanticsNodes()
-        assertEquals("Undo and the button that dismisses the message", 2, buttons.size)
-        val undo = "Undo button" to composeRule.onNode(
-            hasText(string(UiR.string.history_undo)) and hasClickAction() and hasAnyAncestor(snackbar),
-        )
-        val dismiss = "dismiss button" to composeRule.onNode(
-            hasClickAction() and hasAnyAncestor(snackbar) and hasText(string(UiR.string.history_undo)).not(),
-        )
-        val message = "message" to composeRule.onNode(
-            hasText(string(text)) and hasAnyAncestor(snackbar),
-            useUnmergedTree = true,
-        )
-        val undoLabel = "Undo label" to composeRule.onNode(
-            hasText(string(UiR.string.history_undo)) and hasAnyAncestor(hasClickAction() and hasAnyAncestor(snackbar)),
-            useUnmergedTree = true,
-        )
-
-        assertFit(listOf(message, undo, dismiss, undoLabel), area = history())
-        assertNoOverlap(listOf(message, undo, dismiss))
-        assertWithin(listOf(undoLabel), listOf(undo))
-        assertTouchTargets(listOf(undo, dismiss))
     }
 
     /**

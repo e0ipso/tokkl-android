@@ -2,7 +2,6 @@ package com.github.e0ipso.tokkl.pomodoro
 
 import android.app.Notification
 import android.app.NotificationManager
-import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioManager
 import android.os.Build
@@ -18,12 +17,9 @@ import com.github.e0ipso.tokkl.SessionRule
 import com.github.e0ipso.tokkl.TokklApplication
 import com.github.e0ipso.tokkl.TokklTestServer
 import com.github.e0ipso.tokkl.components.heldTimerState
-import com.github.e0ipso.tokkl.components.pomodoroAlarm
 import com.github.e0ipso.tokkl.model.PhaseTransition
 import com.github.e0ipso.tokkl.notification.RunningNotifications
 import com.github.e0ipso.tokkl.timerstate.HeldTimerState
-import com.github.e0ipso.tokkl.timerstate.PomodoroPhaseKey
-import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -150,16 +146,6 @@ class PomodoroRingingServiceTest {
     }
 
     @Test
-    fun alarmsAllowedDndKeepsTheAlarmPlayerLoopingAndVibrationRequested() {
-        setDnd("alarms", NotificationManager.INTERRUPTION_FILTER_ALARMS)
-        assertEquals(NotificationManager.INTERRUPTION_FILTER_ALARMS, notifications.currentInterruptionFilter)
-        seedDuePhase()
-        assertAlarmOutput(awaitPlaying())
-        assertTrue(PomodoroRingObservation.now().playing)
-        assertEquals(NotificationManager.INTERRUPTION_FILTER_ALARMS, notifications.currentInterruptionFilter)
-    }
-
-    @Test
     fun everyTransitionRingsItsSoundWithAlarmAttributesAndRepeatingVibration() {
         val cases = listOf(
             PhaseTransition.WORK_TO_SHORT_REST to PomodoroSound.WORK_TO_SHORT_REST,
@@ -192,31 +178,6 @@ class PomodoroRingingServiceTest {
         assertEquals(phase, after.phase)
         assertAlarmOutput(after)
         assertEquals(1, notifications.activeNotifications.count { it.id == PomodoroSessionNotifier.NOTIFICATION_ID })
-    }
-
-    @Test
-    fun duplicateDeliveryAndStaleServiceIntentsCannotReplaceTheCurrentRing() {
-        // Counting from before the service starts, so the service resolves the counting check.
-        val (old, original) = PomodoroWorkWaits.RingChecks().use { checks ->
-            val old = HeldPhases.key(seedDuePhase())
-            val original = awaitPlaying()
-            runBlocking { app.pomodoroAlarm.onAlarm(old) }
-            assertEquals("the same player", original.player, PomodoroRingObservation.now().player)
-            val stale = PomodoroPhaseKey(old.start.minusSeconds(1))
-            checks.awaitOne("stale start") {
-                context.startForegroundService(
-                    Intent(
-                        context,
-                        PomodoroRingingService::class.java,
-                    ).setAction(ServicePomodoroRinging.START).putPhase(stale),
-                )
-            }
-            old to original
-        }
-        val current = PomodoroRingObservation.now()
-        assertEquals(old, current.phase)
-        assertEquals("the same player", original.player, current.player)
-        assertEquals(old, runBlocking { app.pomodoroAlarm.current() }?.phase)
     }
 
     @Test

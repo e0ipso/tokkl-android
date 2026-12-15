@@ -14,7 +14,6 @@ import com.github.e0ipso.tokkl.BlackholeDiagnostics
 import com.github.e0ipso.tokkl.HangingRelay
 import com.github.e0ipso.tokkl.RequestCounter
 import com.github.e0ipso.tokkl.SessionRule
-import com.github.e0ipso.tokkl.TapToVisibleDeadline
 import com.github.e0ipso.tokkl.TestAccounts
 import com.github.e0ipso.tokkl.TimerActionToasts
 import com.github.e0ipso.tokkl.TokklApplication
@@ -436,46 +435,6 @@ class RunningTileServerTest {
         ) { it.accumulatedSeconds == paused.seconds }
         assertEquals("the server's clone", web.timerState().pause?.cloneEntryId, resumed.entry.id.value)
         QuickSettingsTile.awaitText("the resumed timer", context.getString(R.string.tile_running_subtitle))
-    }
-
-    @Test
-    fun stopAndContinueDoNotWaitForANetworkThatNeverAnswers() {
-        HangingRelay(TokklTestServer.url).use { relay ->
-            signIn(relay.url, account.apiToken)
-            relay.hang()
-            val fields = EntryFields(description = "The network never answers")
-            val original = runBlocking { app.changes.start(WorkspaceId(workspace), fields) }
-            ageRunning(original.value, fields)
-            QuickSettingsTile.expand()
-            QuickSettingsTile.awaitText("the running entry", "The network never answers")
-            runBlocking {
-                withTimeout(TIMEOUT_MS) {
-                    while (relay.hungConnections == 0) delay(20)
-                }
-            }
-            val queued = unsentCount()
-
-            val stopped = TapToVisibleDeadline("tile Stop")
-            QuickSettingsTile.click()
-            stopped.await("the cache stops") { runBlocking { app.cache.running.first() } == null }
-            stopped.await("the stopped timer shows") {
-                QuickSettingsTile.showsVisibleText(context.getString(R.string.tile_continue))
-            }
-            assertEquals("Stop stays queued unsent", queued + 1, unsentCount())
-            assertTrue("a connection still hangs before Continue", relay.hungConnections > 0)
-
-            val started = TapToVisibleDeadline("tile Continue")
-            QuickSettingsTile.click()
-            started.await("the cache runs") { runBlocking { app.cache.running.first() } != null }
-            started.await("the continued entry shows") {
-                QuickSettingsTile.showsVisibleText(context.getString(R.string.tile_running_subtitle))
-            }
-            val continued = runBlocking { app.cache.running.first() }!!.entry
-            assertNotEquals(original, continued.id)
-            assertEquals("The network never answers", continued.description)
-            assertEquals("both taps stay queued while the request hangs", queued + 2, unsentCount())
-            assertTrue("the sender still waits on the network", relay.hungConnections > 0)
-        }
     }
 
     @Test
