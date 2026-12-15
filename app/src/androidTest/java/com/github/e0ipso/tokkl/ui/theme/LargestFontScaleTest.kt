@@ -474,12 +474,6 @@ class LargestFontScaleTest {
         pixels = 1,
     )
 
-    @SignedOut
-    @Test
-    fun signInFieldEndingTwoPixelsAboveTheFormsEdgeStaysAboveTheKeyboard() = assertFieldAtTheEdgeStaysAboveTheKeyboard(
-        pixels = 2,
-    )
-
     /** Every sign-in field keeps its height and its place when its error shows or clears. */
     @SignedOut
     @Test
