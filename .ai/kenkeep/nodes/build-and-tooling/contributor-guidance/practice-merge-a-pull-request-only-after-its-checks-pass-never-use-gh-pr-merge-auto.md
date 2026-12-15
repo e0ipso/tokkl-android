@@ -3,7 +3,8 @@ type: practice
 title: Merge a pull request only after its checks pass; never use gh pr merge --auto
 description: >-
   Auto-merge is off and main has no required checks, so gh pr merge --auto
-  merges at once. Wait for green checks, then merge.
+  merges at once. Wait for green checks, then merge with --body, so GitHub
+  adds no co-author trailer.
 tags:
   - github
   - ci
@@ -25,7 +26,9 @@ The repository has auto-merge turned off (`allow_auto_merge: false`) and `main` 
 
 A push to `main` runs CI, and its `release` job (after `gradle`, `reproducible-release`, `instrumented-tests` and `commitlint`) can publish a release. An early merge puts untested code on `main`.
 
-So "merge on green" means: watch the pull request's checks, confirm that every check passed, then merge with `gh pr merge <N> --squash --match-head-commit <sha>`. Never pass `--auto`. `--match-head-commit` makes the merge fail if someone pushed after the checks you saw.
+So "merge on green" means: watch the pull request's checks, confirm that every check passed, then merge with `gh pr merge <N> --squash --match-head-commit <sha> --body '<one plain line>'`. Never pass `--auto`. `--match-head-commit` makes the merge fail if someone pushed after the checks you saw.
+
+Always pass `--body`. Without it, GitHub fills the squash body with the pull request's commit messages and adds a `Co-authored-by:` trailer for each commit author who is not the merger. For a Dependabot pull request that is `Co-authored-by: dependabot[bot] ...`. The `commitlint` job lints every commit pushed to `main` and rejects any co-author trailer, so `main` goes red. This happened with #70 and #74; #67, merged with its own body, passed. The bad commit cannot be removed without a force push. The next push to `main` lints only its own commits, so the next clean merge makes `main` green again.
 
 <!-- kk:related:start -->
 # Related
