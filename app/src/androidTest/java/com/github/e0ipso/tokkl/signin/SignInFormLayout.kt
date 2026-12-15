@@ -7,14 +7,13 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.ComposeTestRule
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.github.e0ipso.tokkl.feature.signin.R
+import com.github.e0ipso.tokkl.tapWhenStill
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 
@@ -27,15 +26,19 @@ import org.junit.Assert.assertTrue
  * Places count from the server URL field's top, so a scroll or the keyboard moving the whole form
  * does not count. Each is the difference of two positions, which loses float precision, so they
  * match to within half a dp.
+ *
+ * Clearing or typing into a field opens the keyboard, and the form shrinks above it while it slides
+ * in. Each tap waits until its control keeps still, or on API 31 Submit can be tapped mid-slide and
+ * no error shows.
  */
 internal fun ComposeTestRule.assertFieldErrorsLeaveTheFormInPlace() {
     for ((method, fields) in METHODS) {
-        onNode(hasText(string(method)) and isSelectable()).performScrollTo().performClick()
+        tapWhenStill(onNode(hasText(string(method)) and isSelectable()))
         for ((label, _) in fields) field(label).performTextClearance()
         val before = layoutOf(fields)
 
         // Every field is empty, so each shows its error.
-        onNode(hasText(string(R.string.sign_in_submit)) and hasClickAction()).performScrollTo().performClick()
+        tapWhenStill(onNode(hasText(string(R.string.sign_in_submit)) and hasClickAction()))
         waitUntil("the errors show", TIMEOUT_MS) { shows(R.string.sign_in_error_server_url) }
         val withErrors = layoutOf(fields)
 
@@ -82,7 +85,7 @@ internal fun ComposeTestRule.assertServerUrlErrorFitsTheHint() {
     val hintLines = lineCount(R.string.sign_in_server_url_hint)
     field(R.string.sign_in_server_url).performTextClearance()
     field(R.string.sign_in_server_url).performTextInput("https://ana@tokkl.example.com")
-    onNode(hasText(string(R.string.sign_in_submit)) and hasClickAction()).performScrollTo().performClick()
+    tapWhenStill(onNode(hasText(string(R.string.sign_in_submit)) and hasClickAction()))
     waitUntil("the server URL error shows", TIMEOUT_MS) { shows(R.string.sign_in_error_server_url) }
 
     val errorLines = lineCount(R.string.sign_in_error_server_url)
