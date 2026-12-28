@@ -28,7 +28,7 @@ composeRules = "0.6.8"
 # Android API checks for the Kotlin/JVM modules, which Android lint skips: Animal Sniffer (MIT)
 # with the API 31 signature of gummy-bears (Apache-2.0).
 animalsniffer = "2.0.1"
-gummyBears = "0.16.0"
+gummyBears = "0.17.0"
 
 [libraries]
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
