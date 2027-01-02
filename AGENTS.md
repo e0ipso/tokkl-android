@@ -1,13 +1,29 @@
 # Tokkl for Android
 
-Native Android client for the Tokkl server and for Toggl Track, for Android 12 (API 31) and later. The repo holds a Gradle project. After sign-in, a bottom navigation bar, or a navigation rail on wider windows, holds Timer, Pomodoro, Projects, Settings and More, in that order. More opens Reports, Timer templates, Clients, Tags and Trash where supported. Each page shows its title in a top bar. The Timer page starts, stops and edits the running entry. It lists past entries by day, grouping similar ones as the web app does, or shows them on a week calendar, and it duplicates a listed entry or deletes it with Undo. An entry screen edits every field of a past entry or adds one by hand. On Tokkl, its No times switch makes an all-day entry with a day and a duration, which the list shows by duration alone and the calendar puts in an All day row. The Pomodoro page sets work and rest lengths, the long-rest interval and entry fields. Work alternates with short or long rests; Next phase advances it, with overtime until confirmed. At each planned end an alarm loops until Next phase or End session, with a full-screen alarm over the lock screen when permitted. The page shows denied notification, exact-alarm and full-screen access with controls to request it. Reports has the summary, detailed and weekly reports, with the web app's filters. The Projects and Clients pages create, edit, archive and restore projects and clients on the server, and a project's form manages its tasks. The Tags page creates, renames and deletes tags. On a Tokkl server, the Trash page lists deleted entries, restores them and deletes one or all for good. Settings signs out, which clears the account's data from the phone, and opens a Licences screen. On a Tokkl server with the timer API, Pomodoro sessions and pauses belong to the server: the phone shows the server's state, so other devices see and end them too, and starting, advancing or ending a session and Pause, Resume and Stop while paused need a connection. Pomodoro and Pause are hidden on Toggl Track and on older Tokkl. A foreground sync service holds the server's event stream and shows a silent ongoing notification, "Timer sync is on". While a timer runs, an ongoing notification shows it with a ticking clock and a Stop button that works offline. A session notification shows the Pomodoro phase and countdown, with Next phase and End session buttons, when notifications are allowed. Both buttons go to the server. While a non-Pomodoro timer runs, a short chime notification sounds every N minutes of displayed time (5 to 120, 15 by default, set in Settings), woken by one exact alarm. Separate Timer and Pomodoro home screen widgets show the running timer and day report, or the server session and countdown. Timer Start, ordinary Stop and templates use the offline queue; Pause, Resume, Stop while paused and session actions need a connection. Under the screens sit an offline cache of the account's data and a queue that sends time entry changes made on the phone in order, also in the background when the network returns. [docs/PRD.md](docs/PRD.md) is the source of truth for scope and decisions.
+Native Android client for Tokkl and Toggl Track, built with Gradle for Android 12 (API 31) and later.
 
-- The server lives in the sibling repo `../tokkl` (github.com/e0ipso/tokkl). Its `docs/PRD.md` section 6 lists the Toggl API v9 and Reports v3 endpoints Tokkl implements, and section 4 has the visual direction this app borrows from.
-- Commits follow Conventional Commits, as in tokkl. Ticket IDs (`TKA-NNNN`, tracked with sift in `.ai/sift`) go in a `Refs:` trailer, never in the subject. Commits carry no AI or co-author credit lines.
-- `.env` holds `GITHUB_TOKEN` for push and `gh`. It is ignored by git; never print or commit it.
+[Android PRD](docs/PRD.md) governs scope and decisions. Check §5 for screen behavior and navigation, §5.8 for notifications and widgets, and §5.12 for Pomodoro alarms and permissions. Keep each page title in the top bar.
 
 <!-- >>> kenkeep:kk-index >>> -->
 You are required to load [.ai/kenkeep/ENTRY.md](.ai/kenkeep/ENTRY.md), the small curated entry catalog for this repo. Enter there and descend using progressive disclosure principles.
 
 > kenkeep navigation: the injected body above is the root index node, the top-level catalog of branches and root-level leaves. Do not expect the whole knowledge base here; descend on demand. Read the root index node, pick one or more branches whose intent and tags match your task (several branches can be relevant), and read those branch `index.md` nodes. Descend further only where the task needs it, opening only the leaves you have confirmed are relevant. Follow each leaf's `relates_to` and `depends_on` cross edges to reach related leaves in other branches. You decide how deep to go per branch.
 <!-- <<< kenkeep:kk-index <<< -->
+
+Evaluate my claims on their merits. Push back when the evidence warrants it, and explain why.
+
+## Backend and offline behavior
+
+- Gate features by capability (PRD §8.3). Hide Pomodoro and pause controls on Toggl Track and Tokkl without the timer API. Check support separately for No times, Trash and timer templates.
+- Tokkl owns Pomodoro sessions and pause state across devices. The foreground sync service follows the timer API event stream.
+- On every surface, Pause, Resume, Stop while paused, Start session, Next phase and End session require a connection. Never queue them.
+- Ordinary Start and Stop work offline, including Start from a cached template. Queue these and other time entry changes. Send them in order, even in the background when connectivity returns. Editing templates requires a connection.
+- Cache account data for offline use. On sign-out, warn if changes are pending, then clear local account data, including the queue.
+
+For the [Tokkl server](https://github.com/e0ipso/tokkl) (usually `../tokkl`), see its `docs/PRD.md` §6 for supported Toggl API v9 and Reports v3 endpoints and §4 for visual direction.
+
+## Commits and credentials
+
+- Use Conventional Commits. Put ticket IDs in a `Refs:` trailer, never in the subject. Sift tracks `TKA-NNNN` tickets in `.ai/sift`.
+- Omit AI and co-author credits.
+- The git-ignored `.env` supplies `GITHUB_TOKEN` for pushes and `gh` when available. Never print or commit the file or token.
